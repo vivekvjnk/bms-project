@@ -1,0 +1,18 @@
+[
+  {
+    "id": "87c7d081-54e8-4abe-a977-be8c95246fe7",
+    "name": "archy_control_circuit"
+  },
+  {
+    "id": "6d0a4dfa-7422-4e5f-b0b8-d8cb877115d0",
+    "name": "archy_power_circuit"
+  },
+  {
+    "id": "e813c062-a109-4d93-8176-2a27bbad3e0a",
+    "name": "ana_power_circuit"
+  },
+  {
+    "id": "cc548d7e-9295-49f8-8322-d8fc8e29c2d0",
+    "name": "ana_control_circuit"
+  }
+]
