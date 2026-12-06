@@ -1,0 +1,480 @@
+system_id: "stackable-bms"
+version: "1.0.0"
+target_assembly: "top-level-system"
+
+system_domains: {
+  domain_id: "LV_PRIMARY"
+  description: "Primary external 12V aux vehicle supply domain"
+}
+system_domains: {
+  domain_id: "LV_CHASSIS"
+  description: "Secondary digital logic ground and cold-side control domain"
+}
+system_domains: {
+  domain_id: "HV_CELL_STACK"
+  description: "High-voltage 16-cell series stack domain (referenced to cell tap 0)"
+}
+system_domains: {
+  domain_id: "HV_BAT_MINUS"
+  description: "High-voltage traction battery pack negative reference before switches"
+}
+system_domains: {
+  domain_id: "PACK_MINUS"
+  description: "Switched pack negative return after low-side FETs (to load/charger)"
+}
+system_domains: {
+  domain_id: "ISOLATED_DAISY_CHAIN"
+  description: "Galvanically isolated differential communication chain"
+}
+system_domains: {
+  domain_id: "HV_DAISY_CHAIN"
+  description: "Hot-side daisy chain communication domain"
+}
+
+isolation_barriers: {
+  barrier_id: "BARRIER_LV_FLYBACK"
+  domain_a: "LV_PRIMARY"
+  domain_b: "LV_CHASSIS"
+  technology: ISOLATION_MAGNETIC
+  withstand_voltage: { value: 1000000 }
+  min_creepage: { value: 6500 }
+  min_clearance: { value: 5000 }
+  notes: "Isolated flyback transformer separating vehicle 12V battery from BMS logic ground."
+}
+isolation_barriers: {
+  barrier_id: "BARRIER_HV_TO_LV_SENSE"
+  domain_a: "HV_BAT_MINUS"
+  domain_b: "LV_CHASSIS"
+  technology: ISOLATION_CAPACITIVE
+  withstand_voltage: { value: 1000000 }
+  min_creepage: { value: 9100 }
+  min_clearance: { value: 8000 }
+  notes: "AMC1301 reinforced SiO2 capacitive isolation barrier."
+}
+isolation_barriers: {
+  barrier_id: "BARRIER_HV_TO_LV_SWITCH"
+  domain_a: "HV_BAT_MINUS"
+  domain_b: "LV_CHASSIS"
+  technology: ISOLATION_OPTICAL
+  withstand_voltage: { value: 1000000 }
+  min_creepage: { value: 8000 }
+  min_clearance: { value: 7000 }
+  notes: "TLP250 optocoupler isolation for FET gate control and status telemetry."
+}
+isolation_barriers: {
+  barrier_id: "BARRIER_DAISY_CHAIN_COMM"
+  domain_a: "LV_CHASSIS"
+  domain_b: "HV_DAISY_CHAIN"
+  technology: ISOLATION_CAPACITIVE
+  withstand_voltage: { value: 1000000 }
+  min_creepage: { value: 6500 }
+  notes: "BQ79600 isolated differential daisy chain capacitor/transformer coupling."
+}
+isolation_barriers: {
+  barrier_id: "BARRIER_DAISY_CHAIN_TO_STACK"
+  domain_a: "HV_DAISY_CHAIN"
+  domain_b: "ISOLATED_DAISY_CHAIN"
+  technology: ISOLATION_CAPACITIVE
+  withstand_voltage: { value: 1000000 }
+  min_creepage: { value: 6500 }
+  notes: "Differential daisy chain inter-module AC coupling."
+}
+isolation_barriers: {
+  barrier_id: "BARRIER_BAT_TO_PACK"
+  domain_a: "HV_BAT_MINUS"
+  domain_b: "PACK_MINUS"
+  technology: ISOLATION_NON_ISOLATED
+  withstand_voltage: { value: 100000 }
+  min_creepage: { value: 2500 }
+  notes: "Low-side power MOSFET switch plane (100V Vds breakdown rating)."
+}
+isolation_barriers: {
+  barrier_id: "BARRIER_STACK_TO_DAISY"
+  domain_a: "HV_CELL_STACK"
+  domain_b: "ISOLATED_DAISY_CHAIN"
+  technology: ISOLATION_CAPACITIVE
+  withstand_voltage: { value: 1000000 }
+  min_creepage: { value: 6500 }
+  notes: "BQ79616 differential daisy chain internal galvanic isolation barrier."
+}
+isolation_barriers: {
+  barrier_id: "BARRIER_BAT_TO_STACK"
+  domain_a: "HV_BAT_MINUS"
+  domain_b: "HV_CELL_STACK"
+  technology: ISOLATION_NON_ISOLATED
+  withstand_voltage: { value: 100000 }
+  notes: "Direct connection between BAT- traction reference and lowest cell tap (CELL_TAP_0)."
+}
+
+instances: {
+  instance_id: "lvps"
+  module_name: "low-voltage-power-supply"
+  contract_file: "low-voltage-power-supply/low-voltage-power-supply.contract.pbtxt"
+}
+instances: {
+  instance_id: "mcu"
+  module_name: "microcontroller-module"
+  contract_file: "microcontroller-module/microcontroller-module.contract.pbtxt"
+}
+instances: {
+  instance_id: "cb"
+  module_name: "communication-bridge"
+  contract_file: "communication-bridge/communication-bridge.contract.pbtxt"
+}
+instances: {
+  instance_id: "cs"
+  module_name: "current-sensing"
+  contract_file: "current-sensing/current-sensing.contract.pbtxt"
+}
+instances: {
+  instance_id: "hvps"
+  module_name: "high-voltage-power-supply"
+  contract_file: "high-voltage-power-supply/high-voltage-power-supply.contract.pbtxt"
+}
+instances: {
+  instance_id: "swc"
+  module_name: "switching-circuit"
+  contract_file: "switching_circuit/switching-circuit.contract.pbtxt"
+}
+instances: {
+  instance_id: "bmm"
+  module_name: "bms-monitor-module"
+  contract_file: "bms-monitor-module/bms-monitor-module.contract.pbtxt"
+}
+
+# --- SECTION 1: POWER DISTRIBUTION NETS ---
+
+nets: {
+  net_name: "NET_VIN_AUX_12V"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "EXT_12V_AUX_POS" }
+  sinks: { instance_id: "lvps", port_name: "VIN_POS" }
+}
+nets: {
+  net_name: "NET_VIN_AUX_GND"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "EXT_12V_AUX_NEG" }
+  sinks: { instance_id: "lvps", port_name: "VIN_NEG" }
+}
+
+nets: {
+  net_name: "NET_VOUT_3V3_LOGIC"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "lvps", port_name: "VOUT_3V3" }
+  sinks: { instance_id: "mcu", port_name: "VDD_3V3" }
+  sinks: { instance_id: "cb", port_name: "VIO" }
+  sinks: { instance_id: "cs", port_name: "VDD2" }
+  notes: "Central 3.3V logic rail supplying MCU, Communication Bridge, and Current Sense cold side."
+}
+
+nets: {
+  net_name: "NET_VOUT_12V_AUX"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "lvps", port_name: "VOUT_12V" }
+  sinks: { instance_id: "cb", port_name: "BAT" }
+  notes: "Regulated 12V supply powering the Communication Bridge BQ79600."
+}
+
+nets: {
+  net_name: "NET_VDD1_ISO_5V"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "hvps", port_name: "VDD1_5V" }
+  sinks: { instance_id: "cs", port_name: "VDD1" }
+  notes: "5V isolated hot-side supply powering the AMC1301 current sensor front end."
+}
+
+nets: {
+  net_name: "NET_VDD_12V_GATE"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "hvps", port_name: "VDD_12V_GATE" }
+  sinks: { instance_id: "swc", port_name: "VDD_12V_GATE" }
+  notes: "12V supply powering the isolated gate drivers for the CHG/DSG MOSFET switches."
+}
+
+# --- SECTION 2: GROUND DOMAINS ---
+
+nets: {
+  net_name: "NET_GND_LV"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "CHASSIS_GND" }
+  sinks: { instance_id: "lvps", port_name: "GND_SEC" }
+  sinks: { instance_id: "mcu", port_name: "GND" }
+  sinks: { instance_id: "cb", port_name: "GND" }
+  sinks: { instance_id: "cs", port_name: "GND2" }
+  sinks: { instance_id: "swc", port_name: "GND_LV" }
+  notes: "Common low-voltage digital and chassis ground reference."
+}
+
+nets: {
+  net_name: "NET_HV_BUS_NEG"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "TRACTION_BAT_NEG_LUG" }
+  sinks: { instance_id: "hvps", port_name: "HV_IN_NEG" }
+  sinks: { instance_id: "swc", port_name: "BAT_NEG" }
+  sinks: { instance_id: "swc", port_name: "GND_B" }
+  sinks: { instance_id: "cs", port_name: "GND1" }
+  sinks: { instance_id: "bmm", port_name: "AVSS" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_0" }
+  notes: "High-voltage traction pack negative rail, tied to lowest cell tap of the stack."
+}
+
+nets: {
+  net_name: "NET_HV_BUS_POS"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "TRACTION_BAT_POS_LUG" }
+  sinks: { instance_id: "hvps", port_name: "HV_IN_POS" }
+  notes: "High-voltage traction pack positive rail (85V - 400V)."
+}
+
+nets: {
+  net_name: "NET_PACK_NEG"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "swc", port_name: "PACK_NEG" }
+  sinks: { instance_id: "EXTERNAL", port_name: "PACK_NEG_LUG" }
+  notes: "Switched pack return to vehicle load or charger."
+}
+
+# --- SECTION 3: COMMUNICATION & CONTROL SIGNALS ---
+
+nets: {
+  net_name: "NET_UART_MCU_TX"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "mcu", port_name: "UART_TX" }
+  sinks: { instance_id: "cb", port_name: "RX/MOSI" }
+}
+
+nets: {
+  net_name: "NET_UART_MCU_RX"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "cb", port_name: "TX/MISO" }
+  sinks: { instance_id: "mcu", port_name: "UART_RX" }
+}
+
+nets: {
+  net_name: "NET_CB_MODE_SCLK"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "PULL_HIGH_3V3" }
+  sinks: { instance_id: "cb", port_name: "SCLK" }
+  notes: "Tied high to configure BQ79600 in UART mode."
+}
+
+nets: {
+  net_name: "NET_CB_MODE_NCS"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "PULL_HIGH_3V3" }
+  sinks: { instance_id: "cb", port_name: "nCS" }
+  notes: "Tied high to configure BQ79600 in UART mode."
+}
+
+nets: {
+  net_name: "NET_NFAULT"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "cb", port_name: "NFAULT" }
+  sinks: { instance_id: "mcu", port_name: "NFAULT_IN" }
+  notes: "Asynchronous hardware fault line from daisy-chain bridge to MCU."
+}
+
+nets: {
+  net_name: "NET_SYNC_PULSE"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "mcu", port_name: "SYNC_OUT" }
+  sinks: { instance_id: "EXTERNAL", port_name: "EXT_SYNC_HEADER" }
+}
+
+nets: {
+  net_name: "NET_CTRL_DSG"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "mcu", port_name: "CTRL_DSG" }
+  sinks: { instance_id: "swc", port_name: "CTRL_DSG" }
+}
+
+nets: {
+  net_name: "NET_CTRL_CHG"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "mcu", port_name: "CTRL_CHG" }
+  sinks: { instance_id: "swc", port_name: "CTRL_CHG" }
+}
+
+# --- SECTION 4: KELVIN SENSE & ANALOG TELEMETRY ---
+
+nets: {
+  net_name: "NET_CURRENT_SRP"
+  topology: INTERCONNECT_KELVIN_PAIR
+  driver: { instance_id: "swc", port_name: "SRP" }
+  sinks: { instance_id: "cs", port_name: "SRP_IN" }
+  max_trace_length: { value: 25000 }
+  notes: "Precision Kelvin sense positive lead from 1.0mOhm shunt."
+}
+
+nets: {
+  net_name: "NET_CURRENT_SRN"
+  topology: INTERCONNECT_KELVIN_PAIR
+  driver: { instance_id: "swc", port_name: "SRN" }
+  sinks: { instance_id: "cs", port_name: "SRN_IN" }
+  max_trace_length: { value: 25000 }
+  notes: "Precision Kelvin sense negative lead from 1.0mOhm shunt."
+}
+
+nets: {
+  net_name: "NET_ADC_CURRENT_SENSE"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "cs", port_name: "ISOLATED_CURR_OUT" }
+  sinks: { instance_id: "mcu", port_name: "ADC_CURR_IN" }
+  notes: "Conditioned 0-3.3V single-ended analog current measurement."
+}
+
+# --- SECTION 5: BMS MONITOR MODULE CELL TAPS & THERMISTORS ---
+
+nets: {
+  net_name: "NET_BMM_BAT_TOP"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_16_POS_TAP" }
+  sinks: { instance_id: "bmm", port_name: "BAT" }
+  notes: "Top of 16-cell series stack supply."
+}
+
+nets: {
+  net_name: "NET_CELL_TAP_1"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_1_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_1" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_2"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_2_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_2" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_3"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_3_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_3" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_4"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_4_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_4" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_5"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_5_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_5" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_6"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_6_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_6" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_7"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_7_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_7" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_8"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_8_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_8" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_9"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_9_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_9" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_10"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_10_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_10" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_11"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_11_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_11" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_12"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_12_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_12" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_13"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_13_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_13" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_14"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_14_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_14" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_15"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_15_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_15" }
+}
+nets: {
+  net_name: "NET_CELL_TAP_16"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "CELL_TAP_16_IN" }
+  sinks: { instance_id: "bmm", port_name: "CELL_TAP_16" }
+}
+
+nets: {
+  net_name: "NET_NTC_CH1"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "THERMISTOR_1" }
+  sinks: { instance_id: "bmm", port_name: "NTC_CH1" }
+}
+nets: {
+  net_name: "NET_NTC_CH2"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "THERMISTOR_2" }
+  sinks: { instance_id: "bmm", port_name: "NTC_CH2" }
+}
+nets: {
+  net_name: "NET_NTC_CH3"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "THERMISTOR_3" }
+  sinks: { instance_id: "bmm", port_name: "NTC_CH3" }
+}
+nets: {
+  net_name: "NET_NTC_CH4"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "THERMISTOR_4" }
+  sinks: { instance_id: "bmm", port_name: "NTC_CH4" }
+}
+nets: {
+  net_name: "NET_NTC_CH5"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "THERMISTOR_5" }
+  sinks: { instance_id: "bmm", port_name: "NTC_CH5" }
+}
+nets: {
+  net_name: "NET_NTC_CH6"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "THERMISTOR_6" }
+  sinks: { instance_id: "bmm", port_name: "NTC_CH6" }
+}
+nets: {
+  net_name: "NET_NTC_CH7"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "THERMISTOR_7" }
+  sinks: { instance_id: "bmm", port_name: "NTC_CH7" }
+}
+nets: {
+  net_name: "NET_NTC_CH8"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "THERMISTOR_8" }
+  sinks: { instance_id: "bmm", port_name: "NTC_CH8" }
+}
