@@ -17,8 +17,9 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <port name="PACK_NEG" direction="right" connectsTo={["Q1.pin3"]} />
       <port name="SRP" direction="right" connectsTo={["R_FILTER_SRP.pin2"]} />
       <port name="SRN" direction="right" connectsTo={["R_FILTER_SRN.pin2"]} />
-      <port name="VDD_12V" direction="left" connectsTo={["U_CHG.pin8", "U_DSG.pin8"]} />
+      <port name="VDD_12V_GATE" direction="left" connectsTo={["U_CHG.pin8", "U_DSG.pin8"]} />
       <port name="GND_B" direction="left" connectsTo={["U_CHG.pin5", "U_DSG.pin5", "C_FILTER_SRP.pin2", "C_FILTER_SRN.pin2"]} />
+      <port name="GND_LV" direction="left" connectsTo={["U_CHG.pin3", "U_DSG.pin3"]} />
       <port name="CTRL_CHG" direction="left" connectsTo={["U_CHG.pin2"]} />
       <port name="CTRL_DSG" direction="left" connectsTo={["U_DSG.pin2"]} />
 
