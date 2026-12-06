@@ -1,0 +1,141 @@
+module_name: "switching-circuit"
+version: "1.0.0"
+primary_ic: "8x CRSS042N10N, 1.0mOhm Precision Shunt, TLP250"
+description: "Performs low-side power switching (CHG/DSG) and provides integrated precision Kelvin shunt current sensing."
+
+internal_domains: {
+  domain_id: "HV_BAT_MINUS"
+  description: "Traction pack negative reference before switches"
+  reference_ground_port: "P2.4"
+}
+internal_domains: {
+  domain_id: "PACK_MINUS"
+  description: "Switched pack return to load/charger"
+  reference_ground_port: "P1.2"
+}
+internal_domains: {
+  domain_id: "LV_CHASSIS"
+  description: "Opto-isolated low-voltage digital control domain"
+  reference_ground_port: "P3.5"
+}
+
+ports: {
+  port_id: "P1.1"
+  name: "BAT_NEG"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: 0 }, nom: { value: 48000 }, max: { value: 100000 } }
+  current: { continuous_max: { value: 50000 }, peak_max: { value: 500000 }, peak_duration: { value: 10000 } }
+  description: "Connection to battery pack negative pole."
+}
+ports: {
+  port_id: "P1.2"
+  name: "PACK_NEG"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "PACK_MINUS"
+  voltage: { min: { value: 0 }, nom: { value: 48000 }, max: { value: 100000 } }
+  current: { continuous_max: { value: 50000 }, peak_max: { value: 500000 }, peak_duration: { value: 10000 } }
+  description: "System-level return to load or charger."
+}
+ports: {
+  port_id: "P2.1"
+  name: "SRP"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_KELVIN_SENSE
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: -250 }, nom: { value: 0 }, max: { value: 250 } }
+  description: "Current sense positive Kelvin tap."
+}
+ports: {
+  port_id: "P2.2"
+  name: "SRN"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_KELVIN_SENSE
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: -250 }, nom: { value: 0 }, max: { value: 250 } }
+  description: "Current sense negative Kelvin tap."
+}
+ports: {
+  port_id: "P2.3"
+  name: "VDD_12V_GATE"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: 10800 }, nom: { value: 12000 }, max: { value: 13200 } }
+  current: { quiescent_typ: { value: 20 }, continuous_max: { value: 100 } }
+  description: "Isolated supply for MOSFET gate drivers (from HVPS)."
+}
+ports: {
+  port_id: "P2.4"
+  name: "GND_B"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "HV_BAT_MINUS"
+  description: "Local ground reference for HV side of switching circuit."
+}
+ports: {
+  port_id: "P3.1"
+  name: "CTRL_DSG"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  current: { continuous_max: { value: 10 } }
+  description: "MCU command to enable discharge bank."
+}
+ports: {
+  port_id: "P3.2"
+  name: "CTRL_CHG"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  current: { continuous_max: { value: 10 } }
+  description: "MCU command to enable charge bank."
+}
+ports: {
+  port_id: "P3.3"
+  name: "STAT_DSG"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  current: { continuous_max: { value: 5 } }
+  description: "Opto-isolated telemetry for DSG state."
+}
+ports: {
+  port_id: "P3.4"
+  name: "STAT_CHG"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  current: { continuous_max: { value: 5 } }
+  description: "Opto-isolated telemetry for CHG state."
+}
+ports: {
+  port_id: "P3.5"
+  name: "GND_LV"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "LV_CHASSIS"
+  description: "System-level low-voltage digital ground."
+}
+
+lifecycle_contracts: {
+  state_name: "INITIALIZATION"
+  preconditions: "12V Gate Drive supply is stable (> 10.8V)."
+  guarantees: "FETs remain OFF via pull-down resistors until active high command."
+}
+lifecycle_contracts: {
+  state_name: "STEADY_STATE"
+  guarantees: "Conduction loss < 1.0W per MOSFET at 50A continuous load."
+  guarantees: "SRP/SRN Kelvin taps provide unattenuated mV drop proportional to load."
+}
+lifecycle_contracts: {
+  state_name: "FAULT"
+  safe_state_actions: "Pull-down resistors hold gate to 0V upon logic loss."
+  guarantees: "Survives 500A peak current pulse for 10ms within SOA."
+}

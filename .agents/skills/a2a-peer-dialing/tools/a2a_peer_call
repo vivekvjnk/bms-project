@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""
+A2A Peer Dialing CLI Tool (ECP Capability Adapter).
+Enables agents with bash execution capabilities to discover peers, delegate sub-tasks,
+observe real-time execution status, wait for task completion, and stream progressive logs.
+
+Architecture:
+- Standalone / Opaque Binary Forwarder: Delegates strictly to the `mesh a2a` CLI tool.
+- Zero External Python Dependencies: Does not import internal MESH modules, httpx, or pydantic.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+
+def _delegate_to_mesh_binary(argv: list[str]) -> None:
+    """Executes `mesh a2a` using the host's opaque `mesh` binary."""
+    mesh_bin = os.getenv("MESH_BIN")
+    if not mesh_bin:
+        mesh_bin = shutil.which("mesh")
+
+    if not mesh_bin or not (os.path.isfile(mesh_bin) and os.access(mesh_bin, os.X_OK)):
+        err_msg = {
+            "error": (
+                "MESH CLI binary ('mesh') not found on PATH. "
+                "The A2A Peer Dialing capability requires the MESH hypervisor binary to dispatch inter-agent turns. "
+                "Please verify that MESH is installed and on PATH, or set the MESH_BIN environment variable."
+            ),
+            "state": "TASK_STATE_FAILED",
+            "failure_code": "MESH_BINARY_NOT_FOUND",
+            "failure_category": "INFRASTRUCTURE_FAILURE",
+        }
+        sys.stderr.write(json.dumps(err_msg, indent=2) + "\n")
+        sys.exit(127)
+
+    # Normalize implicit send: a2a_peer_call --peer ... -> mesh a2a send --peer ...
+    valid_subcommands = {
+        "send", "status", "wait", "cancel", "log", "list", "peers", "describe", "info", "compact"
+    }
+    sub_args = list(argv)
+    if (
+        sub_args
+        and sub_args[0] not in valid_subcommands
+        and not sub_args[0].startswith("-h")
+        and sub_args[0] != "--help"
+    ):
+        sub_args.insert(0, "send")
+
+    cmd = [mesh_bin, "a2a"] + sub_args
+    try:
+        os.execvp(mesh_bin, cmd)
+    except Exception:
+        sys.exit(subprocess.call(cmd))
+
+
+def main() -> None:
+    _delegate_to_mesh_binary(sys.argv[1:])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,63 @@
+module_name: "high-voltage-power-supply"
+version: "1.0.0"
+primary_ic: "UCC28881 700-V Off-Line Buck Converter"
+description: "Converts HV traction pack bus into stable low-voltage DC rails (5V and 12V) for isolated sensing and gate drivers."
+
+internal_domains: {
+  domain_id: "HV_BAT_MINUS"
+  description: "High-voltage reference ground (non-isolated buck referenced to HV-)"
+  reference_ground_port: "P1.2"
+}
+
+ports: {
+  port_id: "P1.1"
+  name: "HV_IN_POS"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: 85000 }, nom: { value: 350000 }, max: { value: 400000 } }
+  current: { quiescent_typ: { value: 20 }, continuous_max: { value: 50 } }
+  description: "High-voltage bus positive input from traction pack."
+}
+ports: {
+  port_id: "P1.2"
+  name: "HV_IN_NEG"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "HV_BAT_MINUS"
+  description: "High-voltage bus return (HV-)."
+}
+ports: {
+  port_id: "P1.3"
+  name: "VDD1_5V"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: 4750 }, nom: { value: 5000 }, max: { value: 5250 } }
+  current: { continuous_max: { value: 225 } }
+  description: "Regulated 5V hot-side rail to power current-sensing AMC1301 front-end."
+}
+ports: {
+  port_id: "P1.4"
+  name: "VDD_12V_GATE"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: 11400 }, nom: { value: 12000 }, max: { value: 12600 } }
+  current: { continuous_max: { value: 150 } }
+  description: "Regulated 12V rail to power switching-circuit gate drivers."
+}
+
+lifecycle_contracts: {
+  state_name: "INITIALIZATION"
+  preconditions: "HV Bus voltage between 85V and 400V."
+  guarantees: "Outputs stable within 10ms soft-start."
+}
+lifecycle_contracts: {
+  state_name: "STEADY_STATE"
+  guarantees: "Regulates 5V and 12V with >80% efficiency under load."
+}
+lifecycle_contracts: {
+  state_name: "FAULT"
+  safe_state_actions: "Shuts down when HVIN < UVLO (75V) or over-temperature."
+}

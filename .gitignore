@@ -1,5 +1,21 @@
+# Runtime and build artifacts
 .vhl/
 .claude/
 node_modules/
 .tscircuit/
 .conversation/
+dist/
+__pycache__/
+*.pyc
+
+# MESH Multi-Agent Cluster local runtime state
+# Each cluster worktree maintains its own private identity, sessions, and daemon state
+.agents/sessions/
+.agents/*.db
+.agents/*.db-shm
+.agents/*.db-wal
+.agents/tasks/
+.agents/cluster.json
+.agents/cluster_roster.json
+.agents/*.lock
+.agents/.*.lock

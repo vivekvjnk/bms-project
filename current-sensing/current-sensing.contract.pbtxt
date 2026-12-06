@@ -1,0 +1,90 @@
+module_name: "current-sensing"
+version: "1.0.0"
+primary_ic: "AMC1301 Isolated Amplifier"
+description: "Measures pack current via low-side shunt and produces isolated single-ended analog output."
+
+internal_domains: {
+  domain_id: "HV_BAT_MINUS"
+  description: "High-voltage isolated hot side"
+  reference_ground_port: "P1.4"
+}
+internal_domains: {
+  domain_id: "LV_CHASSIS"
+  description: "Low-voltage cold side (logic ground)"
+  reference_ground_port: "P2.3"
+}
+
+ports: {
+  port_id: "P1.1"
+  name: "SRP_IN"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_KELVIN_SENSE
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: -250 }, nom: { value: 0 }, max: { value: 250 } }
+  description: "Kelvin sense positive input from shunt."
+}
+ports: {
+  port_id: "P1.2"
+  name: "SRN_IN"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_KELVIN_SENSE
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: -250 }, nom: { value: 0 }, max: { value: 250 } }
+  description: "Kelvin sense negative input from shunt."
+}
+ports: {
+  port_id: "P1.3"
+  name: "VDD1"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: 3300 }, nom: { value: 5000 }, max: { value: 5500 } }
+  current: { quiescent_typ: { value: 6 }, continuous_max: { value: 10 } }
+  description: "Isolated front-end supply (from HVPS)."
+}
+ports: {
+  port_id: "P1.4"
+  name: "GND1"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "HV_BAT_MINUS"
+  description: "Hot side reference ground (HV-)."
+}
+ports: {
+  port_id: "P2.1"
+  name: "ISOLATED_CURR_OUT"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 1650 }, max: { value: 3300 } }
+  current: { continuous_max: { value: 5 } }
+  description: "Buffered single-ended analog output proportional to shunt current."
+}
+ports: {
+  port_id: "P2.2"
+  name: "VDD2"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 3000 }, nom: { value: 3300 }, max: { value: 5500 } }
+  current: { quiescent_typ: { value: 4 }, continuous_max: { value: 8 } }
+  description: "Logic supply for cold side output stage."
+}
+ports: {
+  port_id: "P2.3"
+  name: "GND2"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "LV_CHASSIS"
+  description: "Cold side digital ground reference."
+}
+
+lifecycle_contracts: {
+  state_name: "STEADY_STATE"
+  guarantees: "Continuous measurement with <0.5% accuracy."
+  guarantees: "Real-time analog output with 210 kHz bandwidth."
+}
+lifecycle_contracts: {
+  state_name: "FAULT"
+  safe_state_actions: "Outputs fail-safe level upon loss of VDD1."
+}

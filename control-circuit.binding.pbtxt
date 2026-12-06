@@ -1,0 +1,141 @@
+system_id: "control-circuit"
+version: "1.0.0"
+target_assembly: "control-circuit"
+
+system_domains: {
+  domain_id: "LV_PRIMARY"
+  description: "Primary auxiliary input supply domain (12V / 64V)"
+}
+system_domains: {
+  domain_id: "LV_CHASSIS"
+  description: "Secondary digital logic ground"
+}
+
+isolation_barriers: {
+  barrier_id: "BARRIER_LV_FLYBACK"
+  domain_a: "LV_PRIMARY"
+  domain_b: "LV_CHASSIS"
+  technology: ISOLATION_MAGNETIC
+  withstand_voltage: { value: 1000000 }
+  min_creepage: { value: 6500 }
+  min_clearance: { value: 5000 }
+  notes: "Isolated flyback transformer barrier separating external aux supply from internal logic ground."
+}
+
+instances: {
+  instance_id: "lvps"
+  module_name: "low-voltage-power-supply"
+  contract_file: "low-voltage-power-supply/low-voltage-power-supply.contract.pbtxt"
+}
+instances: {
+  instance_id: "mcu"
+  module_name: "microcontroller-module"
+  contract_file: "microcontroller-module/microcontroller-module.contract.pbtxt"
+}
+
+# 1. Primary 3.3V Logic Supply to MCU
+nets: {
+  net_name: "NET_VDD_3V3"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "lvps", port_name: "VOUT_3V3" }
+  sinks: { instance_id: "mcu", port_name: "VDD_3V3" }
+  notes: "Direct power coupling between LVPS and STM32 MCU."
+}
+
+# 2. Shared Secondary Logic Ground
+nets: {
+  net_name: "NET_LV_GND"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "SYS_GND_REF" }
+  sinks: { instance_id: "lvps", port_name: "GND_SEC" }
+  sinks: { instance_id: "mcu", port_name: "GND" }
+  notes: "Common digital reference ground."
+}
+
+# 3. External Auxiliary Power Input
+nets: {
+  net_name: "NET_VIN_EXT"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "J_AUX_12V_IN" }
+  sinks: { instance_id: "lvps", port_name: "VIN_POS" }
+}
+
+# 4. External Auxiliary Return
+nets: {
+  net_name: "NET_VIN_GND"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "J_AUX_GND_IN" }
+  sinks: { instance_id: "lvps", port_name: "VIN_NEG" }
+}
+
+# 5. External 12V Auxiliary Supply Output
+nets: {
+  net_name: "NET_VOUT_12V"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "lvps", port_name: "VOUT_12V" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_EXT_12V_OUT" }
+}
+
+# 6. External 5V Supply Output
+nets: {
+  net_name: "NET_VOUT_5V"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "lvps", port_name: "VOUT_5V" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_EXT_5V_OUT" }
+}
+
+# 7. UART TX to Communication Bridge
+nets: {
+  net_name: "NET_UART_TX"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "mcu", port_name: "UART_TX" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_CB_UART_RX" }
+}
+
+# 8. UART RX from Communication Bridge
+nets: {
+  net_name: "NET_UART_RX"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "J_CB_UART_TX" }
+  sinks: { instance_id: "mcu", port_name: "UART_RX" }
+}
+
+# 9. Single-ended Current ADC Input
+nets: {
+  net_name: "NET_ADC_CURR"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "J_CS_ADC_IN" }
+  sinks: { instance_id: "mcu", port_name: "ADC_CURR_IN" }
+}
+
+# 10. Discharge FET Control
+nets: {
+  net_name: "NET_CTRL_DSG"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "mcu", port_name: "CTRL_DSG" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_SWC_CTRL_DSG" }
+}
+
+# 11. Charge FET Control
+nets: {
+  net_name: "NET_CTRL_CHG"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "mcu", port_name: "CTRL_CHG" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_SWC_CTRL_CHG" }
+}
+
+# 12. Hardware Fault Signal from Bridge
+nets: {
+  net_name: "NET_NFAULT"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "J_CB_NFAULT" }
+  sinks: { instance_id: "mcu", port_name: "NFAULT_IN" }
+}
+
+# 13. Synchronization Strobe
+nets: {
+  net_name: "NET_SYNC"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "mcu", port_name: "SYNC_OUT" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_SYS_SYNC" }
+}

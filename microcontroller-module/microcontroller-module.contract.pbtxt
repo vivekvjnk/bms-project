@@ -1,0 +1,103 @@
+module_name: "microcontroller-module"
+version: "1.0.0"
+primary_ic: "STM32F411CEU6 Arm Cortex-M4 MCU"
+description: "Executes safety logic, SOC/SOH estimation, contactor control, and daisy-chain communication."
+
+internal_domains: {
+  domain_id: "LV_CHASSIS"
+  description: "Low-voltage system logic ground"
+  reference_ground_port: "P1.2"
+}
+
+ports: {
+  port_id: "P1.1"
+  name: "VDD_3V3"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 1710 }, nom: { value: 3300 }, max: { value: 3600 } }
+  current: { quiescent_typ: { value: 35 }, continuous_max: { value: 80 } }
+  description: "Primary 3.3V logic supply from LVPS."
+}
+ports: {
+  port_id: "P1.2"
+  name: "GND"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "LV_CHASSIS"
+  description: "Digital logic ground reference."
+}
+ports: {
+  port_id: "P2.1"
+  name: "UART_TX"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_BUS_SERIAL
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  description: "Serial transmit to Communication Bridge."
+}
+ports: {
+  port_id: "P2.2"
+  name: "UART_RX"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_BUS_SERIAL
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  description: "Serial receive from Communication Bridge."
+}
+ports: {
+  port_id: "P2.3"
+  name: "ADC_CURR_IN"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 1650 }, max: { value: 3300 } }
+  description: "Conditioned analog current sample from Current Sensing module."
+}
+ports: {
+  port_id: "P2.4"
+  name: "CTRL_DSG"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  description: "Discharge FET bank control command."
+}
+ports: {
+  port_id: "P2.5"
+  name: "CTRL_CHG"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  description: "Charge FET bank control command."
+}
+ports: {
+  port_id: "P2.6"
+  name: "NFAULT_IN"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  digital_spec: { active_low: true, is_open_drain: true }
+  description: "Hardware fault interrupt input from Communication Bridge."
+}
+ports: {
+  port_id: "P2.7"
+  name: "SYNC_OUT"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_CLOCK_SYNC
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  description: "ADC synchronization strobe to system."
+}
+
+lifecycle_contracts: {
+  state_name: "STEADY_STATE"
+  guarantees: "Executes safety state loop at 100 Hz deterministic rate."
+  guarantees: "Calculates SOC and SOH using continuous coulomb counting."
+}
+lifecycle_contracts: {
+  state_name: "FAULT"
+  safe_state_actions: "De-asserts CTRL_CHG and CTRL_DSG immediately upon NFAULT or over-current."
+}

@@ -1,0 +1,179 @@
+system_id: "power-circuit"
+version: "1.0.0"
+target_assembly: "power-circuit"
+
+system_domains: {
+  domain_id: "HV_BAT_MINUS"
+  description: "High-voltage traction pack negative reference"
+}
+system_domains: {
+  domain_id: "PACK_MINUS"
+  description: "Switched pack negative return (to load/charger)"
+}
+system_domains: {
+  domain_id: "LV_CHASSIS"
+  description: "Low-voltage logic and control ground"
+}
+
+isolation_barriers: {
+  barrier_id: "BARRIER_HV_TO_LV"
+  domain_a: "HV_BAT_MINUS"
+  domain_b: "LV_CHASSIS"
+  technology: ISOLATION_CAPACITIVE
+  withstand_voltage: { value: 1000000 }
+  min_creepage: { value: 9100 }
+  min_clearance: { value: 8000 }
+  notes: "Reinforced 1000V DC barrier implemented via AMC1301 SiO2 capacitive barrier and optocouplers."
+}
+isolation_barriers: {
+  barrier_id: "BARRIER_BAT_TO_PACK"
+  domain_a: "HV_BAT_MINUS"
+  domain_b: "PACK_MINUS"
+  technology: ISOLATION_NON_ISOLATED
+  withstand_voltage: { value: 100000 }
+  min_creepage: { value: 2500 }
+  notes: "Low-side power MOSFET switch plane (100V Vds breakdown rating)."
+}
+
+instances: {
+  instance_id: "swc"
+  module_name: "switching-circuit"
+  contract_file: "switching_circuit/switching-circuit.contract.pbtxt"
+}
+instances: {
+  instance_id: "cs"
+  module_name: "current-sensing"
+  contract_file: "current-sensing/current-sensing.contract.pbtxt"
+}
+instances: {
+  instance_id: "hvps"
+  module_name: "high-voltage-power-supply"
+  contract_file: "high-voltage-power-supply/high-voltage-power-supply.contract.pbtxt"
+}
+
+# 1. Hot-side 5V isolated logic supply from HVPS to Current Sensing
+nets: {
+  net_name: "NET_VDD1_ISO"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "hvps", port_name: "VDD1_5V" }
+  sinks: { instance_id: "cs", port_name: "VDD1" }
+  notes: "Powers AMC1301 hot-side front end."
+}
+
+# 2. Hot-side 12V gate drive supply from HVPS to Switching Circuit
+nets: {
+  net_name: "NET_VDD12V_GATE"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "hvps", port_name: "VDD_12V_GATE" }
+  sinks: { instance_id: "swc", port_name: "VDD_12V_GATE" }
+  notes: "Supplies gate drivers for CRSS042N10N MOSFET banks."
+}
+
+# 3. Precision Kelvin Sense positive tap
+nets: {
+  net_name: "NET_CURRENT_SRP"
+  topology: INTERCONNECT_KELVIN_PAIR
+  driver: { instance_id: "swc", port_name: "SRP" }
+  sinks: { instance_id: "cs", port_name: "SRP_IN" }
+  max_trace_length: { value: 25000 }
+  notes: "Kelvin sense positive lead. Must be routed in parallel with SRN."
+}
+
+# 4. Precision Kelvin Sense negative tap
+nets: {
+  net_name: "NET_CURRENT_SRN"
+  topology: INTERCONNECT_KELVIN_PAIR
+  driver: { instance_id: "swc", port_name: "SRN" }
+  sinks: { instance_id: "cs", port_name: "SRN_IN" }
+  max_trace_length: { value: 25000 }
+  notes: "Kelvin sense negative lead. Must be routed in parallel with SRP."
+}
+
+# 5. High-voltage Traction Negative Bus Net
+nets: {
+  net_name: "HV_BUS_NEG"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "HV_BUS_NEG_LUG" }
+  sinks: { instance_id: "hvps", port_name: "HV_IN_NEG" }
+  sinks: { instance_id: "swc", port_name: "BAT_NEG" }
+  sinks: { instance_id: "swc", port_name: "GND_B" }
+  sinks: { instance_id: "cs", port_name: "GND1" }
+  notes: "Common HV reference plane for the battery negative terminal."
+}
+
+# 6. High-voltage Traction Positive Bus Net
+nets: {
+  net_name: "HV_BUS_POS"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "HV_BUS_POS_LUG" }
+  sinks: { instance_id: "hvps", port_name: "HV_IN_POS" }
+  notes: "Traction pack positive rail (85V - 400V)."
+}
+
+# 7. Switched Pack Negative Return
+nets: {
+  net_name: "PACK_NEG"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "swc", port_name: "PACK_NEG" }
+  sinks: { instance_id: "EXTERNAL", port_name: "PACK_NEG_LUG" }
+  notes: "Heavy copper path to load / charger connector."
+}
+
+# 8. Cold-side digital ground
+nets: {
+  net_name: "GND_LV"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "J_CTRL_GND" }
+  sinks: { instance_id: "swc", port_name: "GND_LV" }
+  sinks: { instance_id: "cs", port_name: "GND2" }
+  notes: "Low-voltage system ground from control board."
+}
+
+# 9. Cold-side 3.3V power supply
+nets: {
+  net_name: "VIO_3V3"
+  topology: INTERCONNECT_POWER_BUS
+  driver: { instance_id: "EXTERNAL", port_name: "J_CTRL_3V3" }
+  sinks: { instance_id: "cs", port_name: "VDD2" }
+  notes: "Cold-side logic supply for AMC1301 output stage."
+}
+
+# 10. MCU Discharge Control Command
+nets: {
+  net_name: "CTRL_DSG"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "J_CTRL_DSG_IN" }
+  sinks: { instance_id: "swc", port_name: "CTRL_DSG" }
+}
+
+# 11. MCU Charge Control Command
+nets: {
+  net_name: "CTRL_CHG"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "EXTERNAL", port_name: "J_CTRL_CHG_IN" }
+  sinks: { instance_id: "swc", port_name: "CTRL_CHG" }
+}
+
+# 12. DSG State Telemetry to MCU
+nets: {
+  net_name: "STAT_DSG"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "swc", port_name: "STAT_DSG" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_CTRL_STAT_DSG_OUT" }
+}
+
+# 13. CHG State Telemetry to MCU
+nets: {
+  net_name: "STAT_CHG"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "swc", port_name: "STAT_CHG" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_CTRL_STAT_CHG_OUT" }
+}
+
+# 14. Isolated Current Telemetry to MCU ADC
+nets: {
+  net_name: "ISOLATED_CURRENT_ADC"
+  topology: INTERCONNECT_POINT_TO_POINT
+  driver: { instance_id: "cs", port_name: "ISOLATED_CURR_OUT" }
+  sinks: { instance_id: "EXTERNAL", port_name: "J_CTRL_ADC_CURR_OUT" }
+}

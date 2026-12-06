@@ -1,0 +1,86 @@
+module_name: "low-voltage-power-supply"
+version: "1.0.0"
+primary_ic: "UCC28750 Isolated Flyback Controller"
+description: "Converts 12V Aux or 64V pack bus into regulated logic rails (12V, 5V, 3.3V) with 1000V DC galvanic isolation."
+
+internal_domains: {
+  domain_id: "LV_PRIMARY"
+  description: "Primary side return for external 12V aux / 64V source"
+  reference_ground_port: "P1.2"
+}
+internal_domains: {
+  domain_id: "LV_CHASSIS"
+  description: "Secondary side digital logic ground"
+  reference_ground_port: "P2.4"
+}
+
+ports: {
+  port_id: "P1.1"
+  name: "VIN_POS"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_PRIMARY"
+  voltage: { min: { value: 9000 }, nom: { value: 12000 }, max: { value: 64000 } }
+  current: { continuous_max: { value: 3000 } }
+  description: "Main DC input from external 12V aux or pack bus."
+}
+ports: {
+  port_id: "P1.2"
+  name: "VIN_NEG"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "LV_PRIMARY"
+  description: "Primary side input return."
+}
+ports: {
+  port_id: "P2.1"
+  name: "VOUT_12V"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 11400 }, nom: { value: 12000 }, max: { value: 12600 } }
+  current: { continuous_max: { value: 2000 } }
+  description: "Primary 12V regulated rail for communication bridge and aux loads."
+}
+ports: {
+  port_id: "P2.2"
+  name: "VOUT_5V"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 4750 }, nom: { value: 5000 }, max: { value: 5250 } }
+  current: { continuous_max: { value: 500 } }
+  description: "Regulated 5V rail for peripherals."
+}
+ports: {
+  port_id: "P2.3"
+  name: "VOUT_3V3"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 3135 }, nom: { value: 3300 }, max: { value: 3465 } }
+  current: { continuous_max: { value: 800 } }
+  description: "Primary 3.3V logic rail for MCU and cold-side peripherals."
+}
+ports: {
+  port_id: "P2.4"
+  name: "GND_SEC"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "LV_CHASSIS"
+  description: "Secondary side system logic ground reference."
+}
+
+lifecycle_contracts: {
+  state_name: "INITIALIZATION"
+  preconditions: "Input voltage within 9V - 64V range."
+  guarantees: "All secondary rails stable within 4ms soft-start."
+}
+lifecycle_contracts: {
+  state_name: "STEADY_STATE"
+  guarantees: "Maintains efficiency > 89% at nominal loads."
+}
+lifecycle_contracts: {
+  state_name: "FAULT"
+  safe_state_actions: "Enters auto-restart mode on secondary short-circuit or thermal trip."
+}
