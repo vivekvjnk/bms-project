@@ -1,0 +1,232 @@
+module_name: "communication-bridge"
+version: "1.0.0"
+primary_ic: "BQ79600-Q1 Automotive SPI/UART Communication Bridge"
+description: "Translates standard UART/SPI logic signals from the Microcontroller into isolated differential daisy-chain communication signals for BQ79616 battery monitors, providing galvanic isolation and host wakeup capabilities."
+
+internal_domains: {
+  domain_id: "LV_CHASSIS"
+  description: "Low-voltage cold side logic ground"
+  reference_ground_port: "P2.3"
+}
+internal_domains: {
+  domain_id: "HV_DAISY_CHAIN"
+  description: "High-voltage isolated daisy chain communication domain"
+  reference_ground_port: "ISOLATED_DIFF"
+}
+
+ports: {
+  port_id: "P1.1"
+  name: "COMHP/N"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
+  domain_id: "HV_DAISY_CHAIN"
+  voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
+  current: { quiescent_typ: { value: 10 }, continuous_max: { value: 25 } }
+  digital_spec: { max_toggle_rate: { value: 1000000 } }
+  description: "High-side isolated differential daisy chain interface (COMHP/COMHN to battery monitor stack)."
+}
+ports: {
+  port_id: "P1.2"
+  name: "COMLP/N"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
+  domain_id: "HV_DAISY_CHAIN"
+  voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
+  current: { quiescent_typ: { value: 10 }, continuous_max: { value: 25 } }
+  digital_spec: { max_toggle_rate: { value: 1000000 } }
+  description: "Low-side isolated differential daisy chain interface (COMLP/COMLN for reverse ring architecture)."
+}
+ports: {
+  port_id: "P1.3"
+  name: "CVDD"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_DAISY_CHAIN"
+  voltage: { min: { value: 4750 }, nom: { value: 5000 }, max: { value: 5250 } }
+  current: { quiescent_typ: { value: 5 }, continuous_max: { value: 30 } }
+  description: "Dedicated 5V regulated output for isolated daisy chain communication transceiver circuits."
+}
+ports: {
+  port_id: "P2.1"
+  name: "BAT"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 4750 }, nom: { value: 12000 }, max: { value: 40000 } }
+  current: { quiescent_typ: { value: 5 }, continuous_max: { value: 50 } }
+  description: "Main DC supply input derived from low-voltage power supply (nominal 12V aux rail)."
+}
+ports: {
+  port_id: "P2.2"
+  name: "VIO"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 1710 }, nom: { value: 3300 }, max: { value: 5500 } }
+  current: { quiescent_typ: { value: 1 }, continuous_max: { value: 10 } }
+  description: "Digital IO power supply for host SPI/UART interface (nominal 3.3V / 5V rail)."
+}
+ports: {
+  port_id: "P2.3"
+  name: "GND"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "LV_CHASSIS"
+  description: "Low-voltage system digital ground reference."
+}
+ports: {
+  port_id: "P2.4"
+  name: "SCLK"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_CLOCK_SYNC
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  digital_spec: {
+    v_high_min: { value: 2475 }
+    v_low_max: { value: 825 }
+    is_open_drain: false
+    active_low: false
+    max_toggle_rate: { value: 12000000 }
+  }
+  description: "SPI clock input from microcontroller (up to 12 MHz)."
+}
+ports: {
+  port_id: "P2.5"
+  name: "nCS"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  digital_spec: {
+    v_high_min: { value: 2475 }
+    v_low_max: { value: 825 }
+    is_open_drain: false
+    active_low: true
+    max_toggle_rate: { value: 12000000 }
+  }
+  description: "Active-low SPI chip select / interface mode select input from MCU."
+}
+ports: {
+  port_id: "P2.6"
+  name: "RX/MOSI"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_BUS_SERIAL
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  digital_spec: {
+    v_high_min: { value: 2475 }
+    v_low_max: { value: 825 }
+    is_open_drain: false
+    active_low: false
+    max_toggle_rate: { value: 12000000 }
+  }
+  description: "UART receiver input or SPI Master-Out-Slave-In (MOSI) data line from MCU."
+}
+ports: {
+  port_id: "P2.7"
+  name: "TX/MISO"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_BUS_SERIAL
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  current: { continuous_max: { value: 5 } }
+  digital_spec: {
+    v_high_min: { value: 2970 }
+    v_low_max: { value: 400 }
+    is_open_drain: false
+    active_low: false
+    max_toggle_rate: { value: 12000000 }
+  }
+  description: "UART transmitter output or SPI Master-In-Slave-Out (MISO) data line to MCU."
+}
+ports: {
+  port_id: "P2.8"
+  name: "SPI_RDY"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  current: { continuous_max: { value: 5 } }
+  digital_spec: {
+    v_high_min: { value: 2475 }
+    v_low_max: { value: 825 }
+    is_open_drain: false
+    active_low: false
+    max_toggle_rate: { value: 1000000 }
+  }
+  description: "Hardware interface mode selection input during power-up / SPI Ready status output to host."
+}
+ports: {
+  port_id: "P2.9"
+  name: "NFAULT"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
+  current: { continuous_max: { value: 10 } }
+  digital_spec: {
+    v_high_min: { value: 2475 }
+    v_low_max: { value: 400 }
+    is_open_drain: true
+    active_low: true
+    max_toggle_rate: { value: 100000 }
+  }
+  description: "Active-low open-drain fault indicator output to MCU interrupt line."
+}
+ports: {
+  port_id: "P2.10"
+  name: "INH"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 0 }, nom: { value: 12000 }, max: { value: 40000 } }
+  current: { continuous_max: { value: 10 } }
+  digital_spec: {
+    v_high_min: { value: 8000 }
+    v_low_max: { value: 1000 }
+    is_open_drain: true
+    active_low: false
+    max_toggle_rate: { value: 10000 }
+  }
+  description: "High-voltage open-drain inhibit/enable output to control PMIC/regulator system wakeup."
+}
+ports: {
+  port_id: "P2.11"
+  name: "DVDD"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "LV_CHASSIS"
+  voltage: { min: { value: 1680 }, nom: { value: 1800 }, max: { value: 1980 } }
+  current: { quiescent_typ: { value: 2 }, continuous_max: { value: 10 } }
+  description: "Internal 1.8V regulated digital core supply bypass output."
+}
+
+thermal: {
+  operating_min: { value: -40 }
+  operating_max: { value: 125 }
+  dissipation_typ: { value: 50 }
+  dissipation_max: { value: 250 }
+}
+
+lifecycle_contracts: {
+  state_name: "INITIALIZATION"
+  preconditions: "BAT supply voltage stable within 4.75V - 40V."
+  preconditions: "VIO logic supply stable within 1.71V - 5.5V prior to driving digital IO."
+  guarantees: "Internal CVDD (5V) and DVDD (1.8V) LDOs reach regulation within 3.5ms."
+  guarantees: "Asserts SPI_RDY indicating device ready for host MCU communication."
+}
+lifecycle_contracts: {
+  state_name: "STEADY_STATE"
+  guarantees: "Bidirectional protocol translation between MCU SPI/UART and isolated differential daisy chain."
+  guarantees: "Differential communication bandwidth up to 1 Mbps on COMH/COML."
+  guarantees: "Maintains 400V galvanic isolation barrier across daisy chain transformers."
+}
+lifecycle_contracts: {
+  state_name: "FAULT"
+  guarantees: "Asserts NFAULT low upon daisy chain communication loss, frame error, or IC thermal trip."
+  safe_state_actions: "Asserts INH wake-up signal to PMIC if unmasked ring fault detected in low-power mode."
+  safe_state_actions: "Drives SPI_RDY low during internal reset or power-on cycle."
+}
+
+open_items: "Verify differential impedance matching and termination network on COMHP/N and COMLP/N for target cable harness."
+open_items: "Validate MCU SPI baud rate timing margins up to 12 MHz under worst-case cable capacitance."
