@@ -28,13 +28,13 @@ export const ControlCircuit = ({ name, schX, schY, showAsSchematicBox }: ModuleP
 
         {/* 3. Inter-Module Routing (Power & Ground) */}
         <trace name="t_v3v3_link" path={[".lvps .VOUT_3V3", ".mcu .3V3"]} />
-        <trace name="t_gnd_link" path={[".lvps .SEC_GND", ".mcu .GND"]} />
+        <trace name="t_gnd_link" path={[".lvps .GND_SEC", ".mcu .GND"]} />
 
         {/* 4. External Connectivity (Module to Header Traces) */}
         
         {/* Power Input Header Traces */}
-        <trace name="t_vin_p" path={[".lvps .VIN_P", ".J_PWR_IN .pin1"]} />
-        <trace name="t_pri_gnd" path={[".lvps .PRI_GND", ".J_PWR_IN .pin2"]} />
+        <trace name="t_vin_p" path={[".lvps .VIN_POS", ".J_PWR_IN .pin1"]} />
+        <trace name="t_pri_gnd" path={[".lvps .VIN_NEG", ".J_PWR_IN .pin2"]} />
 
         {/* System Interface Header Traces (Power Rails) */}
         <trace name="t_vout_12v" path={[".lvps .VOUT_12V", ".J_SYSTEM .pin1"]} />
@@ -52,7 +52,7 @@ export const ControlCircuit = ({ name, schX, schY, showAsSchematicBox }: ModuleP
         <trace name="t_spi_miso" path={[".mcu .SPI_MISO", ".J_SYSTEM .pin11"]} />
         <trace name="t_spi_mosi" path={[".mcu .SPI_MOSI", ".J_SYSTEM .pin12"]} />
         <trace name="t_spi_cs" path={[".mcu .SPI_CS", ".J_SYSTEM .pin13"]} />
-        <trace name="t_system_gnd" path={[".lvps .SEC_GND", ".J_SYSTEM .pin14"]} />
+        <trace name="t_system_gnd" path={[".lvps .GND_SEC", ".J_SYSTEM .pin14"]} />
         <trace name="t_nfault" path={[".mcu .NFAULT", ".J_SYSTEM .pin15"]} />
 
         {/* Debug Header Traces */}
