@@ -20,14 +20,14 @@ export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:M
   return (
     <subcircuit exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
       {/* Ports replacing physical input/output connectors */}
-      <port name="VIN_P" direction="left" connectsTo={["C_in.pin1"]} />
-      <port name="PRI_GND" direction="left" connectsTo={["C_in.pin2"]} />
+      <port name="VIN_POS" direction="left" connectsTo={["C_in.pin1"]} />
+      <port name="VIN_NEG" direction="left" connectsTo={["C_in.pin2"]} />
 
       <port name="VOUT_12V" direction="right" connectsTo={["C13.pin1"]} />
       <port name="VOUT_5V" direction="right" connectsTo={["C_5v_2.pin1"]} />
       <port name="VOUT_3V3" direction="right" connectsTo={["C18.pin1"]} />
       <port name="VOUT_1V2" direction="right" connectsTo={["C19.pin1"]} />
-      <port name="SEC_GND" direction="right" connectsTo={["C19.pin2"]} />
+      <port name="GND_SEC" direction="right" connectsTo={["C19.pin2"]} />
 
       {/* Input Filtering */}
       <capacitor name="C_in" capacitance="10uF" voltageRating="450V" footprint="1206" schX={2} schY={5} />
@@ -38,7 +38,7 @@ export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:M
       <resistor name="R_startup3" resistance="2M" footprint="0603" schX={5} schY={9} />
 
       {/* Transformer T1 */}
-      <Transformer name="T1" footprint="SUOT-EE16V-12" schX={10} schY={10} />
+      <Transformer name="T1" schX={10} schY={10} />
 
       {/* Primary Side Active Components */}
       <UCC287506DBVR name="U1" schX={8} schY={15} />
@@ -66,7 +66,7 @@ export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:M
       <resistor name="R7" resistance="4.99" footprint="0603" schX={5} schY={19} rotation={180} />
       <capacitor name="C6" capacitance="1uF" footprint="0603" schX={3} schY={13} />
       <capacitor name="C7" capacitance="47uF" footprint="0603" schX={3} schY={17} />
-      <diode name="ZD1" zenerVoltage="33V" footprint="SOD123" schX={3} schY={19} />
+      <diode name="D_ZD1" zenerVoltage="33V" footprint="SOD123" schX={3} schY={19} />
       
       {/* Fault Divider & OVP */}
       <resistor name="R8" resistance="2M" footprint="0603" schX={0} schY={15} rotation={90} />
@@ -96,7 +96,7 @@ export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:M
 
       {/* Voltage Feedback */}
       <ATL431LIBQDBZR name="U3" schX={18} schY={20} />
-      <resistor name="R21" resistance="86.6k" footprint="0603" schX={18} schY={22} />
+      <resistor name="R21" resistance="38.3k" footprint="0603" schX={18} schY={22} />
       <resistor name="R24" resistance="10k" footprint="0603" schX={18} schY={24} />
       <resistor name="R_led" resistance="10k" footprint="0603" schX={15} schY={23} />
       <resistor name="R23" resistance="133k" footprint="0603" schX={15} schY={22} />
@@ -228,8 +228,8 @@ export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:M
       <trace name="tr_aux_r7_u1" from=".R7 .pin2" to=".U1 .VDD" />
 
       <trace name="tr_aux_u1_c6" from=".U1 .VDD" to=".C6 .pin1" />
-      <trace name="tr_aux_u1_zd1" from=".U1 .VDD" to=".ZD1 .pin2" />
-      <trace name="tr_pgnd_zd1" from=".ZD1 .pin1" to=".U1 .GND" />
+      <trace name="tr_aux_u1_zd1" from=".U1 .VDD" to=".D_ZD1 .pin2" />
+      <trace name="tr_pgnd_zd1" from=".D_ZD1 .pin1" to=".U1 .GND" />
       <trace name="tr_aux_u1_c7" from=".U1 .VDD" to=".C7 .pin1" />
 
       {/* Opto Feedback on Primary */}
