@@ -16,8 +16,8 @@ export const HighVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:
     {/* Ports replacing physical pinheaders */}
     <port name="HV_IN_POS" direction="left" connectsTo={["F1.pin1"]} />
     <port name="HV_IN_NEG" direction="left" connectsTo={["C1.pin2", "C2.pin2", "D4.anode", "C5.pin2", "D5.anode"]} />
-    <port name="VDD12V" direction="right" connectsTo={["L2.pin2", "C5.pin1", "D3.anode", "D5.cathode"]} />
-    <port name="VDD1" direction="right" connectsTo={["LDO1.pin1"]} />
+    <port name="VDD_12V_GATE" direction="right" connectsTo={["L2.pin2", "C5.pin1", "D3.anode", "D5.cathode"]} />
+    <port name="VDD1_5V" direction="right" connectsTo={["LDO1.pin1"]} />
 
     {/* Primary Controller */}
     <UCC28881DR name="U1" schX={17} schY={0} />

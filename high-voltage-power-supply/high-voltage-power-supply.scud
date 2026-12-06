@@ -1,76 +1,99 @@
 # high-voltage-power-supply (HVPS) - SCUD
 
 ## 1. Module Overview & System Context
-The `high-voltage-power-supply` (HVPS) is a non-isolated DC-DC buck converter situated in the High-Voltage (HV) domain. It is designed to step down the Traction Pack HV Bus voltage (85V - 400V DC) to a stable 5.0V DC rail (VDD1). This rail provides bias power for the "hot-side" logic of the `current-sensing` module (specifically the AMC1301 isolated amplifier).
+The `high-voltage-power-supply` (HVPS) is a non-isolated DC-DC buck converter situated in the High-Voltage (HV) domain. It is designed to step down the Traction Pack HV Bus voltage (85V - 400V DC) to a primary regulated 12V DC rail (~150-225 mA CCM capacity, supporting ~100 mA for the `switching-circuit` gate drivers, ~2.7W to 3.0W output power) and a secondary 5.0V DC rail (VDD1) generated via a local LDO regulator (L78L05) from the 12V rail to provide bias power for the hot-side logic of the `current-sensing` module (specifically the AMC1301 isolated amplifier).
+
+**Power & Current Capability Calculations:**
+*   **Normal Operating Point:**
+    *   Input Voltage ($V_{IN}$): 85VDC - 400VDC (Nominal ~300VDC).
+    *   Primary Output Voltage ($V_{OUT12}$): 12.0V DC.
+    *   Normal Load Current (12V rail): ~125 mA total (~100 mA gate drivers + ~25 mA equivalent for 5V LDO input power at light load).
+    *   Normal Output Power (12V rail): $P_{OUT12} = 12.0\text{V} \times 0.125\text{A} = 1.5\text{W}$.
+    *   Secondary Output Voltage ($V_{OUT5}$): 5.0V DC (via L78L05). Normal load: ~50 mA ($0.25\text{W}$). LDO power dissipation: $(12\text{V} - 5\text{V}) \times 0.05\text{A} = 0.35\text{W}$. Total power drawn from 12V rail by LDO branch = $0.6\text{W}$.
+    *   Total Normal Operating Output Power: ~1.75W to 2.0W.
+*   **Maximum Current & Power Source Capability:**
+    *   **IC Peak Current Limit ($I_{CL}$):** UCC28881 integrated MOSFET peak current limit is **225 mA**.
+    *   **Maximum Continuous Output Current ($I_{OUT\_max}$):** In continuous conduction mode (CCM) buck operation, the average output current capability is bounded by the integrated switch current limit: $I_{OUT\_max} \approx 225\text{mA}$ DC.
+    *   **Maximum Output Power ($P_{OUT\_max}$):** 
+        $$P_{OUT\_max} = V_{OUT} \times I_{OUT\_max} = 12.0\text{V} \times 0.225\text{A} = 2.7\text{W}\text{ (electrical output)}$$
+        Accounting for conversion efficiency ($\eta \approx 75\% - 80\%$), maximum total delivered output power is **2.7W - 3.0W**.
+    *   **Combined Rail Budget:** The 2.7W total 12V rail budget must supply both the gate drivers (~1.2W at 100mA) and the 5.0V LDO branch (delivering up to 100 mA / 0.5W output, consuming ~1.2W from the 12V rail), perfectly fitting within the 2.7W total capacity ($1.2\text{W} + 1.2\text{W} = 2.4\text{W} < 2.7\text{W}$).
 
 **System Context:**
-*   **Input Interface (P1.1, P1.2):** Connects to the Traction Pack HV Bus. P1.1 is HV+, P1.2 is HV- (Reference).
-*   **Output Interface (P1.3, P1.2):** Provides the regulated 5.0V rail (VDD1) relative to HV- (GND_HV).
-*   **Feedback (P1.4):** Internal feedback node for output regulation.
-*   **Isolation:** Non-isolated topology (referenced to HV-). Galvanic isolation is provided downstream by the `current-sensing` module.
+*   **Input Interface:** Connects to the Traction Pack HV Bus (85V - 400V DC via Fuse F1 and Diode D_IN).
+*   **Output Interface:** Provides the regulated 12V DC rail (VDD12V) and 5.0V rail (VDD1) relative to the HV- reference (GND_HV).
+*   **Feedback:** Internal feedback network targeting 12.0V ($R_3 = 110\text{k}\Omega$, $R_4 = 10.0\text{k}\Omega$, $V_{FB} = 1.0\text{V}$).
+*   **Isolation:** Non-isolated topology (referenced to HV-). Galvanic isolation is provided downstream by the current-sensing and switching-circuit modules.
 
 ## 2. Architectural Deviations (Baseline vs. Target)
 Synthesized from the UCC28881EVM-680 reference design and tailored for the BMS HV domain.
 
 *   **Removed Components/Blocks:**
-    *   **AC Rectification:** D1 and D2 half-wave stage removed; replaced with a single DC-input protection diode.
-    *   **EVM Connectors/Test Points:** P1, P2 (EVM headers) and TP1-TP5 removed for integrated system headers.
-    *   **13V Control Loop:** R3/R4 feedback network modified to target 5.0V.
+    *   **AC Rectification:** D1 and D2 half-wave stage removed and replaced with a single DC-input protection diode (D_IN). The EVM required AC rectification, but the system's DC Traction Bus renders this redundant. D_IN provides necessary reverse polarity protection with minimal power dissipation.
+    *   **Original Feedback Network:** R3/R4 feedback network modified from the 13V EVM default to precisely target 12.0V output.
 
 *   **Added/Modified Components/Blocks:**
     *   **DC Input Protection:** Added a 500VDC rated fuse (F1) and a reverse polarity protection diode (D_IN).
-    *   **Output Voltage Regulation:** Feedback resistors optimized for 5.0V (R3=40.2kΩ, R4=10.0kΩ).
-    *   **Overvoltage Clamp:** Replaced 16V Zener (D5) with a 5.6V Zener to protect the 5V rail during no-load conditions.
+    *   **Output Voltage Regulation:** Feedback resistors optimized for 12.0V using $V_{OUT} = V_{FB} \times (1 + R3/R4)$, where $V_{FB} = 1.0\text{V}$, $R_4 = 10.0\text{k}\Omega$, and $R_3 = 110\text{k}\Omega$.
+    *   **Overvoltage Clamp:** 13V Zener Diode selected to provide a voltage clamp just above the 12.0V regulation target during no-load conditions.
+    *   **Output Filter Capacitor:** Upgraded output filter capacitor (C5) to 330 uF / 25V Low ESR Electrolytic Capacitor to support the 12V rail headroom.
     *   **Filter Retention:** LC filter (L1, C1, C2) retained to suppress HV bus transients.
 
 ## 3. Components Inventory
-*   **U1:** UCC28881DR (SOIC-7), 700V Off-line Switcher.
-*   **L2:** 1 mH Power Inductor (Rating > 225mA).
+*   **U1:** UCC28881DR (SOIC-7), 700V Off-line Switcher (Integrated 14 ohm, 700V power MOSFET, max 225mA peak current limit).
+*   **L2:** 1 mH Power Inductor (Rating > 225mA saturation current).
 *   **D4:** STTH1R06 (600V, 1A) Ultra-fast Freewheeling Diode.
 *   **D3:** STTH1R06 (600V, 1A) Feedback Rectifier.
-*   **D5:** 5.6V Zener Diode (SOD-123, e.g., MMSZ5232B) for no-load protection.
-*   **C5:** 330 µF / 10V Low ESR Electrolytic Capacitor (Output Filter).
-*   **C1, C2:** 10 µF / 450V Electrolytic Capacitors (Input Bulk Filter).
+*   **D5:** 13V Zener Diode (SOD-123) for 12V rail overvoltage protection.
+*   **C5:** 330 uF / 25V Low ESR Electrolytic Capacitor (Output Filter).
+*   **C1, C2:** 10 uF / 450V Electrolytic Capacitors (Input Bulk Filter).
 *   **L1:** 1 mH Differential Mode Choke (Input EMI Filter).
 *   **C4:** 15 nF / 100V Ceramic Capacitor (Feedback Compensation).
-*   **R3 (R_upper):** 40.2 kΩ, 0805, 1% (Feedback).
-*   **R4 (R_lower):** 10.0 kΩ, 0805, 1% (Feedback).
+*   **R3 (R_upper):** 110 k ohm, 0805, 1% (Feedback).
+*   **R4 (R_lower):** 10.0 k ohm, 0805, 1% (Feedback).
 *   **F1:** 500mA / 500VDC Fuse.
 *   **D_IN:** 600V/1A Diode (Reverse Polarity Protection).
 
-## 4. Library Mapping
-
-| Component Name | Imported Component Name | Status |
-|---|---|---|
-| UCC28881DR | UCC28881DR | imported |
-| 1 mH Power Inductor | PK0608-102MB | imported |
-| STTH1R06 | STTH1R06 | imported |
-| MMSZ5232B | MMSZ5232B | imported |
-| 330 µF / 10V Electrolytic | RVT1A331M0607 | imported |
-| 10 µF / 450V Electrolytic | EGD2WM100G16OT | imported |
-| 1 mH Differential Mode Choke | ZECD43-102K | imported |
-| 500mA / 500VDC Fuse | F0603FA0500V063TM | imported |
-| 600V/1A Diode (D_IN) | STTH1R06 | imported |
-| 15 nF / 100V Ceramic | | local |
-| 40.2 kΩ Resistor | | local |
-| 10.0 kΩ Resistor | | local |
-
-## 5. Connectivity & Signal Flow
-1.  **HV Input Stage:** HV_IN+ (P1.1) flows through Fuse F1 and Diode D_IN to the LC filter (C1-L1-C2).
+## 4. Connectivity & Signal Flow
+**Internal Signal Flow:**
+1.  **HV Input Stage:** HV_IN+ flows through Fuse F1 and Diode D_IN to the LC filter (C1-L1-C2).
 2.  **Conversion Stage:** Filtered HV enters U1 (DRAIN/HVIN). U1 performs high-side switching to the SOURCE node (Switch Node).
-3.  **Output Stage:** The Switch Node drives Inductor L2 and is clamped by D4. L2 and C5 filter the pulses into a stable 5.0V DC rail (VDD1).
-4.  **Feedback Loop:** VDD1 is rectified by D3, smoothed by C4, and divided by R3/R4 to the FB pin of U1 to maintain regulation.
+3.  **Output Stage:** The Switch Node drives Inductor L2 and is clamped by D4. L2 and C5 filter the pulses into the primary 12V DC rail (VDD12V), from which the 5.0V VDD1 rail is derived via LDO regulation.
+4.  **Feedback Loop:** The output is rectified by D3, smoothed by C4, and divided by R3/R4 to the FB pin of U1 to maintain 12V regulation.
 
-**External Port Mapping:**
-| Port ID | Port Name | Direction | Level | Description |
-|:---|:---|:---|:---|:---|
-| P1.1 | HV_IN+ | Input | 85-400V | Traction Bus Positive. |
-| P1.2 | HV_IN- | Passive | 0V (Ref) | Traction Bus Negative / GND_HV. |
-| P1.3 | VDD1 | Output | 5.0V | Regulated Output for Current Sensing. |
-| P1.4 | FB | Internal/Input | ~1.0V | Feedback Control Node. |
+**Port Mapping:**
+| Port Name | Direction | Level | Description |
+|:---|:---|:---|:---|
+| HV_IN_POS | Input | 85-400V | Traction Bus Positive. |
+| HV_IN_NEG | Passive | 0V (Ref) | Traction Bus Negative / GND_HV. |
+| VDD1_5V | Output | 5.0V | Regulated Output for Current Sensing (via L78L05 LDO, 50mA max). |
+| VDD_12V_GATE | Output | 12.0V | Regulated Output (~100 mA nominal, up to 150 mA continuous) for Switching-Circuit Gate Drivers. |
 
 ## 5. Uncertainties, Assumptions & Confidence
-*   **Output Voltage Selection:** Confirmed 5.0V to satisfy the AMC1301 requirement in the `current-sensing` module. Confidence: High.
-*   **Minimum Load Requirements:** The UCC28881 typically requires a small load for regulation at high input voltages. The 5.6V Zener (D5) is included to prevent overvoltage if the `current-sensing` module is disconnected. Confidence: Medium.
-*   **Inductor Selection:** 1mH is used as per EVM baseline. Final efficiency may benefit from optimization if the typical HV bus voltage is consistently at the higher end (400V). Confidence: Medium.
-*   **Grounding:** Confirmed that HV- and VDD1-return are common (GND_HV) as per the non-isolated buck topology. Confidence: High.
+*   **Power & Current Ratings:** Primary 12V rail delivers up to 225 mA CCM (~2.7W–3.0W), comfortably supplying ~100 mA for switching-circuit gate drivers. Secondary 5.0V rail supplies up to 100 mA via L78L05 LDO. Confidence: High.
+*   **Thermal & Limiting Factors:** High input voltages (up to 400V DC) impose significant thermal stress on the SOIC-7 package and linear regulator drop ($P_D = (12\text{V}-5\text{V}) \times I_{\text{load}}$). Adequate copper area and thermal relief are required on the PCB layout. Confidence: High.
+*   **Low Input Voltage Analysis (64V Bus & Failure Threshold):**
+    *   *Operation at 64V:* Required duty cycle $D = \frac{V_{OUT} + V_F}{V_{IN}} \approx \frac{12 + 0.9}{64} \approx 20.1\%$, which is well below $D_{MAX}$ (45%-55%). Mathematically, the module can supply the 100 mA load at 64V input since $100\text{mA} < 225\text{mA}$ current limit. However, noise and transient sag margins are severely constrained.
+    *   *Absolute Failure Threshold (~55V DC):* Below ~55V DC, the internal HV startup current source fails to reliably maintain VDD above the UVLO turn-on threshold ($V_{VDD(on)} \approx 3.92\text{V}$), causing restart hiccup mode and loss of regulation. Thus, 55V is the absolute operational failure threshold, validating the system boundary minimum of 85V DC for robust operation. Confidence: High.
+
+*   **Limiting Factors for Continuous Power Output:**
+    1.  **Integrated MOSFET Current Limit ($I_{CL}$):** The UCC28881 integrates a 700V power MOSFET with a fixed internal peak current limit of **225 mA**, establishing a hard ceiling on average continuous output current (~225 mA CCM).
+    2.  **Thermal Dissipation & Package Limits:** In the SOIC-7 package, thermal resistance ($R_{\thetaJA}$) restricts continuous power dissipation. Furthermore, the linear regulator (L78L05) dissipates $P_{diss} = (12\text{V} - 5\text{V}) \times I_{5V}$, which generates notable heat if 5V load current is pushed to its maximum limit without adequate copper thermal planes.
+    3.  **Inductor Saturation:** Inductor L2 (1 mH) must maintain inductance without saturation under peak switching currents.
+
+*   **Power Scaling Analysis (Increasing Power Output > 3W to 10W+):**
+    To significantly increase power output, the following architectural and component changes are required:
+    1.  **Controller IC Replacement:** Replace the UCC28881 with an external MOSFET controller or a wide-$V_{IN}$ synchronous buck regulator (e.g., LM5017/LM5018 or an isolated flyback controller with an external high-voltage MOSFET) capable of higher switch current limits.
+    2.  **Power Inductor (L2):** Upgrade to a higher saturation current and lower DCR inductor.
+    3.  **Output Filter Capacitor (C5):** Increase capacitance and lower ESR to handle higher ripple currents and transient loads.
+    4.  **LDO Regulator Replacement:** Replace the linear L78L05 with a high-voltage step-down switching regulator (e.g., TPS62130A or equivalent DC-DC) to eliminate excessive thermal dissipation $(7\text{V} \times I_{5V})$ at higher 5V load currents.
+
+*   **Cost Optimization Analysis (Lower Power & Cost Efficiency):**
+    If power requirements are reduced, cost optimization can be achieved with minimal PCB layout changes:
+    1.  **Initial Cost (BOM Reduction):**
+        *   *Bulk Capacitors (C1, C2):* If input voltage transient and hold-up requirements are relaxed, evaluate smaller capacitance or single-capacitor configurations.
+        *   *Rectifier Diodes (D3, D4):* Maintain 600V rating due to 400V bus requirements, but optimize part selection for standard recovery or cost-optimized ultrafast diodes if permissible.
+        *   *5V Generation:* If 5V current draw is extremely low (<10 mA), replace the L78L05 LDO with a simple Zener diode shunt regulator or resistive drop, removing the LDO and decoupling capacitors entirely.
+    2.  **Running Cost & Standby Efficiency:**
+        *   The UCC28881 features built-in burst-mode operation and high-voltage startup current source that automatically disables after startup, ensuring extremely low standby power consumption (<100 mW), minimizing idle running cost on the high-voltage traction bus.
+

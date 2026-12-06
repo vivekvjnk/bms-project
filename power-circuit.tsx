@@ -125,10 +125,10 @@ export const PowerCircuit = () => {
       <trace name="t_hv_neg_5" path={["CS.GND1", "BMM.CELL_TAP_0"]} />
       
       {/* Isolated 5V Rail for Current Sensing Hot-side */}
-      <trace name="t_vdd1_iso" path={["HVPS.VDD1", "CS.VDD1"]} />
+      <trace name="t_vdd1_iso" path={["HVPS.VDD1_5V", "CS.VDD1"]} />
       
       {/* Gate Drive Supply */}
-      <trace name="t_vdd12v_iso" path={["HVPS.VDD12V", "SWC.VDD_12V"]} />
+      <trace name="t_vdd12v_iso" path={["HVPS.VDD_12V_GATE", "SWC.VDD_12V"]} />
 
       {/* Logic Power Rails (Shared with Communication Bridge and Current Sense Cold-side) */}
       <trace name="t_bat_12v" path={["J_CTRL.pin1", "CB.BAT"]} />
