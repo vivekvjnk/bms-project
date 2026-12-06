@@ -5,8 +5,8 @@ The `switching_circuit` module acts as a critical interface between the Battery 
 
 Primary interfaces include:
 - HV side: Battery negative terminal (BAT-), System return (PACK-).
-- LV side: Control signals from the microcontroller (CTRL_CHG/DSG, STAT_CHG/DSG).
-- Power: Isolated 12V gate drive from HVPS.
+- LV side: Control signals from the microcontroller (CTRL_CHG/DSG), return ground (GND_LV). Note: Status feedback (STAT_CHG/DSG) is deferred per master system contract.
+- Power: Isolated 12V gate drive (VDD_12V_GATE) from HVPS, referenced to GND_B.
 - Sense: Precision current sensing via a shunt resistor (SRP/SRN) provided to the `current-sensing` module.
 
 ## 2. Architectural Deviations (Baseline vs. Target)
@@ -35,8 +35,8 @@ Primary interfaces include:
 ## 4. Connectivity & Signal Flow
 - HV Power Path: BAT- -> [Switching Array] -> PACK-.
 - Current Sensing: Shunt placed in the path, with Kelvin taps (SRP/SRN) routed to the `current-sensing` module.
-- Control Flow: MCU (LV) -> [Opto-Isolation] -> Gate Drivers (HV) -> MOSFET Gates.
-- Status Flow: MOSFET Gates -> [Opto-Isolation] -> MCU (LV).
+- Control Flow: MCU (LV) -> [Opto-Isolation] -> Gate Drivers (HV) -> MOSFET Gates. (Cathode return via GND_LV).
+- Status Flow: Deferred in this revision to match open-loop control-circuit architecture.
 
 ## 5. Uncertainties, Assumptions & Confidence
 - Status logic threshold levels need definition.
