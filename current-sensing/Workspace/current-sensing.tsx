@@ -13,22 +13,22 @@ interface ModuleProps {
  * Measures pack current via an external shunt resistor using the AMC1301 isolated amplifier.
  * 
  * Port Mapping:
- * INP / INN: Kelvin sense connection to External Shunt.
+ * SRP_IN / SRN_IN: Kelvin sense connection to External Shunt.
  * VDD1 / GND1: Isolated supply domain (High-Voltage side).
- * OUTP / OUTN: Differential analog output to MCU.
+ * ISOLATED_CURR_OUT: Conditioned single-ended analog output to MCU ADC.
  * VDD2 / GND2: Low-voltage supply domain (System Low-Voltage side).
  */
 export const CurrentSensing = ({ name, schX, schY, showAsSchematicBox }:ModuleProps) => {
   return (
     <subcircuit exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
       {/* High-Voltage (HV) Side Ports */}
-      <port name="INP" direction="left" connectsTo={["R1.pin1"]} />
-      <port name="INN" direction="left" connectsTo={["R2.pin1"]} />
+      <port name="SRP_IN" direction="left" connectsTo={["R1.pin1"]} />
+      <port name="SRN_IN" direction="left" connectsTo={["R2.pin1"]} />
       <port name="VDD1" direction="left" connectsTo={["U2.pin1", "C7.pin1", "C10.pin1"]} />
       <port name="GND1" direction="left" connectsTo={["U2.pin4", "C7.pin2", "C10.pin2", "C4.pin2", "C8.pin2"]} />
 
       {/* Low-Voltage (LV) Side Ports */}
-      <port name="OUT" direction="right" connectsTo={["U3.pin1"]} />
+      <port name="ISOLATED_CURR_OUT" direction="right" connectsTo={["U3.pin1"]} />
       <port name="VDD2" direction="right" connectsTo={["U2.pin8", "U3.pin5", "C9.pin1", "C11.pin1"]} />
       <port name="GND2" direction="right" connectsTo={["U2.pin5", "U3.pin2", "C9.pin2", "C11.pin2"]} />
 
@@ -74,8 +74,6 @@ export const CurrentSensing = ({ name, schX, schY, showAsSchematicBox }:ModulePr
       <capacitor name="C11" capacitance="10uF" footprint="0603" schX="2mm" schY="2.5mm" />
 
       {/* Connectivity: HV Domain Power internal nodes */}
-      <trace name="INP_to_R1" from="INP" to="R1.pin1" />
-      <trace name="INN_to_R2" from="INN" to="R2.pin1" />
       <trace name="VDD1_U2_C7" from="U2.pin1" to="C7.pin1" />
       <trace name="VDD1_C7_C10" from="C7.pin1" to="C10.pin1" />
 

@@ -148,8 +148,8 @@ export const PowerCircuit = () => {
       <trace name="t_daisy_n" path={["CB.COMH_N", "BMM.COM_LN"]} />
 
       {/* Integrated Shunt Sensing */}
-      <trace name="t_shunt_p" path={["SWC.SRP", "CS.INP"]} />
-      <trace name="t_shunt_n" path={["SWC.SRN", "CS.INN"]} />
+      <trace name="t_shunt_p" path={["SWC.SRP", "CS.SRP_IN"]} />
+      <trace name="t_shunt_n" path={["SWC.SRN", "CS.SRN_IN"]} />
 
       {/* Cell Tap Voltage Sensing & Balancing Paths */}
       {Array.from({ length: 17 }).map((_, i) => (
@@ -167,7 +167,7 @@ export const PowerCircuit = () => {
       <trace name="t_bmm_pwr" path={["BMM.BAT", "BMM.CELL_TAP_16"]} />
 
       {/* --- System Controller / MCU Interface Breakouts --- */}
-      <trace name="t_cs_analog_out" path={["CS.OUT", "J_CTRL.pin4"]} />
+      <trace name="t_cs_analog_out" path={["CS.ISOLATED_CURR_OUT", "J_CTRL.pin4"]} />
       <trace name="t_spi_sclk" path={["CB.SCLK", "J_CTRL.pin5"]} />
       <trace name="t_spi_ncs" path={["CB.nCS", "J_CTRL.pin6"]} />
       <trace name="t_spi_mosi" path={["CB.MOSI", "J_CTRL.pin7"]} />

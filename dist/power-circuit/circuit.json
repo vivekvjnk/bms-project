@@ -7657,10 +7657,10 @@
   {
     "type": "source_port",
     "source_port_id": "source_port_371",
-    "name": "INP",
+    "name": "SRP_IN",
     "pin_number": 1,
     "port_hints": [
-      "INP",
+      "SRP_IN",
       "pin1",
       "1"
     ],
@@ -7671,10 +7671,10 @@
   {
     "type": "source_port",
     "source_port_id": "source_port_372",
-    "name": "INN",
+    "name": "SRN_IN",
     "pin_number": 2,
     "port_hints": [
-      "INN",
+      "SRN_IN",
       "pin2",
       "2"
     ],
@@ -7713,10 +7713,10 @@
   {
     "type": "source_port",
     "source_port_id": "source_port_375",
-    "name": "OUT",
+    "name": "ISOLATED_CURR_OUT",
     "pin_number": 5,
     "port_hints": [
-      "OUT",
+      "ISOLATED_CURR_OUT",
       "pin5",
       "5"
     ],
@@ -8585,9 +8585,9 @@
     "name": "C10",
     "supplier_part_numbers": {
       "jlcpcb": [
-        "C1623",
-        "C162281",
-        "C386150"
+        "C15849",
+        "C393692",
+        "C6119860"
       ]
     },
     "capacitance": 0.000001,
@@ -8724,10 +8724,10 @@
   {
     "type": "source_port",
     "source_port_id": "source_port_423",
-    "name": "VDD12V",
+    "name": "VDD_12V_GATE",
     "pin_number": 3,
     "port_hints": [
-      "VDD12V",
+      "VDD_12V_GATE",
       "pin3",
       "3"
     ],
@@ -8738,10 +8738,10 @@
   {
     "type": "source_port",
     "source_port_id": "source_port_424",
-    "name": "VDD1",
+    "name": "VDD1_5V",
     "pin_number": 4,
     "port_hints": [
-      "VDD1",
+      "VDD1_5V",
       "pin4",
       "4"
     ],
@@ -62367,7 +62367,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_0",
-    "message": "<trace#4020(from:.BMM > .CVDD to:U1.pin45) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4018(from:.BMM > .CVDD to:U1.pin45) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_126",
     "subcircuit_id": "subcircuit_source_group_42",
     "warning_type": "source_unnamed_trace_warning"
@@ -62387,7 +62387,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_1",
-    "message": "<trace#4021(from:.BMM > .NFAULT to:U1.pin62) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4019(from:.BMM > .NFAULT to:U1.pin62) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_127",
     "subcircuit_id": "subcircuit_source_group_42",
     "warning_type": "source_unnamed_trace_warning"
@@ -62407,7 +62407,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_2",
-    "message": "<trace#4022(from:.BMM > .PAD to:U1.pin65) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4020(from:.BMM > .PAD to:U1.pin65) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_128",
     "subcircuit_id": "subcircuit_source_group_42",
     "warning_type": "source_unnamed_trace_warning"
@@ -62427,7 +62427,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_3",
-    "message": "<trace#4023(from:.BMM > .VREF_NTC to:U1.pin51) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4021(from:.BMM > .VREF_NTC to:U1.pin51) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_129",
     "subcircuit_id": "subcircuit_source_group_42",
     "warning_type": "source_unnamed_trace_warning"
@@ -62837,7 +62837,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_4",
-    "message": "<trace#4024(from:.CB > .COMH_P to:R4.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4022(from:.CB > .COMH_P to:R4.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_160",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -62857,7 +62857,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_5",
-    "message": "<trace#4025(from:.CB > .COMH_P to:C3.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4023(from:.CB > .COMH_P to:C3.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_161",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -62877,7 +62877,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_6",
-    "message": "<trace#4026(from:.CB > .COMH_P to:D1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4024(from:.CB > .COMH_P to:D1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_162",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -62897,7 +62897,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_7",
-    "message": "<trace#4027(from:.CB > .COMH_N to:R5.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4025(from:.CB > .COMH_N to:R5.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_163",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -62917,7 +62917,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_8",
-    "message": "<trace#4028(from:.CB > .COMH_N to:C4.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4026(from:.CB > .COMH_N to:C4.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_164",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -62937,7 +62937,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_9",
-    "message": "<trace#4029(from:.CB > .COMH_N to:D1.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4027(from:.CB > .COMH_N to:D1.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_165",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -62957,7 +62957,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_10",
-    "message": "<trace#4030(from:.CB > .COML_P to:R6.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4028(from:.CB > .COML_P to:R6.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_166",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -62977,7 +62977,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_11",
-    "message": "<trace#4031(from:.CB > .COML_P to:C5.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4029(from:.CB > .COML_P to:C5.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_167",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -62997,7 +62997,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_12",
-    "message": "<trace#4032(from:.CB > .COML_P to:D3.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4030(from:.CB > .COML_P to:D3.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_168",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63017,7 +63017,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_13",
-    "message": "<trace#4033(from:.CB > .COML_N to:R7.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4031(from:.CB > .COML_N to:R7.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_169",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63037,7 +63037,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_14",
-    "message": "<trace#4034(from:.CB > .COML_N to:C6.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4032(from:.CB > .COML_N to:C6.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_170",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63057,7 +63057,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_15",
-    "message": "<trace#4035(from:.CB > .COML_N to:D3.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4033(from:.CB > .COML_N to:D3.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_171",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63077,7 +63077,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_16",
-    "message": "<trace#4036(from:.CB > .BAT to:R15.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4034(from:.CB > .BAT to:R15.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_172",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63097,7 +63097,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_17",
-    "message": "<trace#4037(from:.CB > .INH to:R20.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4035(from:.CB > .INH to:R20.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_173",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63117,7 +63117,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_18",
-    "message": "<trace#4038(from:.CB > .INH to:U1.pin16) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4036(from:.CB > .INH to:U1.pin16) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_174",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63137,7 +63137,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_19",
-    "message": "<trace#4039(from:.CB > .VIO to:R12.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4037(from:.CB > .VIO to:R12.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_175",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63157,7 +63157,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_20",
-    "message": "<trace#4040(from:.CB > .VIO to:R13.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4038(from:.CB > .VIO to:R13.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_176",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63177,7 +63177,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_21",
-    "message": "<trace#4041(from:.CB > .GND to:R3.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4039(from:.CB > .GND to:R3.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_177",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63197,7 +63197,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_22",
-    "message": "<trace#4042(from:.CB > .GND to:C3.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4040(from:.CB > .GND to:C3.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_178",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63217,7 +63217,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_23",
-    "message": "<trace#4043(from:.CB > .GND to:D1.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4041(from:.CB > .GND to:D1.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_179",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63237,7 +63237,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_24",
-    "message": "<trace#4044(from:.CB > .GND to:C4.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4042(from:.CB > .GND to:C4.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_180",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63257,7 +63257,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_25",
-    "message": "<trace#4045(from:.CB > .GND to:R5.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4043(from:.CB > .GND to:R5.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_181",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63277,7 +63277,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_26",
-    "message": "<trace#4046(from:.CB > .GND to:C5.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4044(from:.CB > .GND to:C5.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_182",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63297,7 +63297,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_27",
-    "message": "<trace#4047(from:.CB > .GND to:D3.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4045(from:.CB > .GND to:D3.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_183",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63317,7 +63317,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_28",
-    "message": "<trace#4048(from:.CB > .GND to:C6.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4046(from:.CB > .GND to:C6.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_184",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63337,7 +63337,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_29",
-    "message": "<trace#4049(from:.CB > .GND to:R7.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4047(from:.CB > .GND to:R7.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_185",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63357,7 +63357,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_30",
-    "message": "<trace#4050(from:.CB > .GND to:R20.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4048(from:.CB > .GND to:R20.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_186",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63377,7 +63377,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_31",
-    "message": "<trace#4051(from:.CB > .SCLK to:U1.pin6) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4049(from:.CB > .SCLK to:U1.pin6) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_187",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63397,7 +63397,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_32",
-    "message": "<trace#4052(from:.CB > .nCS to:U1.pin7) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4050(from:.CB > .nCS to:U1.pin7) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_188",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63417,7 +63417,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_33",
-    "message": "<trace#4053(from:.CB > .MOSI to:U1.pin4) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4051(from:.CB > .MOSI to:U1.pin4) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_189",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63437,7 +63437,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_34",
-    "message": "<trace#4054(from:.CB > .MISO to:U1.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4052(from:.CB > .MISO to:U1.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_190",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63457,7 +63457,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_35",
-    "message": "<trace#4055(from:.CB > .nUART_SPI to:R12.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4053(from:.CB > .nUART_SPI to:R12.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_191",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63477,7 +63477,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_36",
-    "message": "<trace#4056(from:.CB > .NFAULT to:U1.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4054(from:.CB > .NFAULT to:U1.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_192",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63497,7 +63497,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_37",
-    "message": "<trace#4057(from:.CB > .NFAULT to:R13.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4055(from:.CB > .NFAULT to:R13.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_193",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
@@ -63517,32 +63517,10 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_38",
-    "message": "<trace#4058(from:.CB > .DVDD to:C12.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4056(from:.CB > .DVDD to:C12.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_194",
     "subcircuit_id": "subcircuit_source_group_43",
     "warning_type": "source_unnamed_trace_warning"
-  },
-  {
-    "type": "source_trace_not_connected_error",
-    "source_trace_not_connected_error_id": "source_trace_not_connected_error_52",
-    "error_type": "source_trace_not_connected_error",
-    "message": "Could not find port for selector \"INP\"",
-    "subcircuit_id": "subcircuit_source_group_44",
-    "source_group_id": "source_group_44",
-    "selectors_not_found": [
-      "INP"
-    ]
-  },
-  {
-    "type": "source_trace_not_connected_error",
-    "source_trace_not_connected_error_id": "source_trace_not_connected_error_53",
-    "error_type": "source_trace_not_connected_error",
-    "message": "Could not find port for selector \"INN\"",
-    "subcircuit_id": "subcircuit_source_group_44",
-    "source_group_id": "source_group_44",
-    "selectors_not_found": [
-      "INN"
-    ]
   },
   {
     "type": "source_trace",
@@ -63930,13 +63908,13 @@
     ],
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_44",
-    "display_name": ".CS > .INP to R1.pin1",
+    "display_name": ".CS > .SRP_IN to R1.pin1",
     "subcircuit_connectivity_map_key": "CS_connectivity_net12"
   },
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_39",
-    "message": "<trace#4059(from:.CS > .INP to:R1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4057(from:.CS > .SRP_IN to:R1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_224",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -63950,13 +63928,13 @@
     ],
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_44",
-    "display_name": ".CS > .INN to R2.pin1",
+    "display_name": ".CS > .SRN_IN to R2.pin1",
     "subcircuit_connectivity_map_key": "CS_connectivity_net13"
   },
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_40",
-    "message": "<trace#4060(from:.CS > .INN to:R2.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4058(from:.CS > .SRN_IN to:R2.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_225",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -63976,7 +63954,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_41",
-    "message": "<trace#4061(from:.CS > .VDD1 to:U2.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4059(from:.CS > .VDD1 to:U2.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_226",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -63996,7 +63974,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_42",
-    "message": "<trace#4062(from:.CS > .VDD1 to:C7.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4060(from:.CS > .VDD1 to:C7.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_227",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64016,7 +63994,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_43",
-    "message": "<trace#4063(from:.CS > .VDD1 to:C10.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4061(from:.CS > .VDD1 to:C10.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_228",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64036,7 +64014,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_44",
-    "message": "<trace#4064(from:.CS > .GND1 to:U2.pin4) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4062(from:.CS > .GND1 to:U2.pin4) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_229",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64056,7 +64034,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_45",
-    "message": "<trace#4065(from:.CS > .GND1 to:C7.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4063(from:.CS > .GND1 to:C7.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_230",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64076,7 +64054,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_46",
-    "message": "<trace#4066(from:.CS > .GND1 to:C10.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4064(from:.CS > .GND1 to:C10.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_231",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64096,7 +64074,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_47",
-    "message": "<trace#4067(from:.CS > .GND1 to:C4.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4065(from:.CS > .GND1 to:C4.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_232",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64116,7 +64094,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_48",
-    "message": "<trace#4068(from:.CS > .GND1 to:C8.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4066(from:.CS > .GND1 to:C8.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_233",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64130,13 +64108,13 @@
     ],
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_44",
-    "display_name": ".CS > .OUT to U3.pin1",
+    "display_name": ".CS > .ISOLATED_CURR_OUT to U3.pin1",
     "subcircuit_connectivity_map_key": "CS_connectivity_net9"
   },
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_49",
-    "message": "<trace#4069(from:.CS > .OUT to:U3.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4067(from:.CS > .ISOLATED_CURR_OUT to:U3.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_234",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64156,7 +64134,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_50",
-    "message": "<trace#4070(from:.CS > .VDD2 to:U2.pin8) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4068(from:.CS > .VDD2 to:U2.pin8) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_235",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64176,7 +64154,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_51",
-    "message": "<trace#4071(from:.CS > .VDD2 to:U3.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4069(from:.CS > .VDD2 to:U3.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_236",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64196,7 +64174,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_52",
-    "message": "<trace#4072(from:.CS > .VDD2 to:C9.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4070(from:.CS > .VDD2 to:C9.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_237",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64216,7 +64194,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_53",
-    "message": "<trace#4073(from:.CS > .VDD2 to:C11.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4071(from:.CS > .VDD2 to:C11.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_238",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64236,7 +64214,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_54",
-    "message": "<trace#4074(from:.CS > .GND2 to:U2.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4072(from:.CS > .GND2 to:U2.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_239",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64256,7 +64234,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_55",
-    "message": "<trace#4075(from:.CS > .GND2 to:U3.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4073(from:.CS > .GND2 to:U3.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_240",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64276,7 +64254,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_56",
-    "message": "<trace#4076(from:.CS > .GND2 to:C9.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4074(from:.CS > .GND2 to:C9.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_241",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64296,7 +64274,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_57",
-    "message": "<trace#4077(from:.CS > .GND2 to:C11.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4075(from:.CS > .GND2 to:C11.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_242",
     "subcircuit_id": "subcircuit_source_group_44",
     "warning_type": "source_unnamed_trace_warning"
@@ -64693,7 +64671,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_58",
-    "message": "<trace#4078(from:.HVPS > .HV_IN_POS to:F1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4076(from:.HVPS > .HV_IN_POS to:F1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_272",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64713,7 +64691,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_59",
-    "message": "<trace#4079(from:.HVPS > .HV_IN_NEG to:C1.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4077(from:.HVPS > .HV_IN_NEG to:C1.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_273",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64733,7 +64711,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_60",
-    "message": "<trace#4080(from:.HVPS > .HV_IN_NEG to:C2.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4078(from:.HVPS > .HV_IN_NEG to:C2.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_274",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64753,7 +64731,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_61",
-    "message": "<trace#4081(from:.HVPS > .HV_IN_NEG to:D4.anode) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4079(from:.HVPS > .HV_IN_NEG to:D4.anode) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_275",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64773,7 +64751,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_62",
-    "message": "<trace#4082(from:.HVPS > .HV_IN_NEG to:C5.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4080(from:.HVPS > .HV_IN_NEG to:C5.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_276",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64793,7 +64771,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_63",
-    "message": "<trace#4083(from:.HVPS > .HV_IN_NEG to:D5.anode) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4081(from:.HVPS > .HV_IN_NEG to:D5.anode) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_277",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64807,13 +64785,13 @@
     ],
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_45",
-    "display_name": ".HVPS > .VDD12V to L2.pin2",
+    "display_name": ".HVPS > .VDD_12V_GATE to L2.pin2",
     "subcircuit_connectivity_map_key": "HVPS_connectivity_net5"
   },
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_64",
-    "message": "<trace#4084(from:.HVPS > .VDD12V to:L2.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4082(from:.HVPS > .VDD_12V_GATE to:L2.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_278",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64827,13 +64805,13 @@
     ],
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_45",
-    "display_name": ".HVPS > .VDD12V to C5.pin1",
+    "display_name": ".HVPS > .VDD_12V_GATE to C5.pin1",
     "subcircuit_connectivity_map_key": "HVPS_connectivity_net5"
   },
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_65",
-    "message": "<trace#4085(from:.HVPS > .VDD12V to:C5.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4083(from:.HVPS > .VDD_12V_GATE to:C5.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_279",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64847,13 +64825,13 @@
     ],
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_45",
-    "display_name": ".HVPS > .VDD12V to D3.anode",
+    "display_name": ".HVPS > .VDD_12V_GATE to D3.anode",
     "subcircuit_connectivity_map_key": "HVPS_connectivity_net5"
   },
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_66",
-    "message": "<trace#4086(from:.HVPS > .VDD12V to:D3.anode) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4084(from:.HVPS > .VDD_12V_GATE to:D3.anode) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_280",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64867,13 +64845,13 @@
     ],
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_45",
-    "display_name": ".HVPS > .VDD12V to D5.cathode",
+    "display_name": ".HVPS > .VDD_12V_GATE to D5.cathode",
     "subcircuit_connectivity_map_key": "HVPS_connectivity_net5"
   },
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_67",
-    "message": "<trace#4087(from:.HVPS > .VDD12V to:D5.cathode) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4085(from:.HVPS > .VDD_12V_GATE to:D5.cathode) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_281",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -64887,13 +64865,13 @@
     ],
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_45",
-    "display_name": ".HVPS > .VDD1 to LDO1.pin1",
+    "display_name": ".HVPS > .VDD1_5V to LDO1.pin1",
     "subcircuit_connectivity_map_key": "HVPS_connectivity_net10"
   },
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_68",
-    "message": "<trace#4088(from:.HVPS > .VDD1 to:LDO1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4086(from:.HVPS > .VDD1_5V to:LDO1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_282",
     "subcircuit_id": "subcircuit_source_group_45",
     "warning_type": "source_unnamed_trace_warning"
@@ -65472,7 +65450,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_69",
-    "message": "<trace#4089(from:.SWC > .BAT_NEG to:R_SHUNT.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4087(from:.SWC > .BAT_NEG to:R_SHUNT.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_326",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65492,7 +65470,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_70",
-    "message": "<trace#4090(from:.SWC > .PACK_NEG to:Q1.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4088(from:.SWC > .PACK_NEG to:Q1.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_327",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65512,7 +65490,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_71",
-    "message": "<trace#4091(from:.SWC > .SRP to:R_FILTER_SRP.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4089(from:.SWC > .SRP to:R_FILTER_SRP.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_328",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65532,7 +65510,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_72",
-    "message": "<trace#4092(from:.SWC > .SRN to:R_FILTER_SRN.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4090(from:.SWC > .SRN to:R_FILTER_SRN.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_329",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65552,7 +65530,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_73",
-    "message": "<trace#4093(from:.SWC > .VDD_12V_GATE to:U_CHG.pin8) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4091(from:.SWC > .VDD_12V_GATE to:U_CHG.pin8) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_330",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65572,7 +65550,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_74",
-    "message": "<trace#4094(from:.SWC > .VDD_12V_GATE to:U_DSG.pin8) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4092(from:.SWC > .VDD_12V_GATE to:U_DSG.pin8) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_331",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65592,7 +65570,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_75",
-    "message": "<trace#4095(from:.SWC > .GND_B to:U_CHG.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4093(from:.SWC > .GND_B to:U_CHG.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_332",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65612,7 +65590,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_76",
-    "message": "<trace#4096(from:.SWC > .GND_B to:U_DSG.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4094(from:.SWC > .GND_B to:U_DSG.pin5) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_333",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65632,7 +65610,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_77",
-    "message": "<trace#4097(from:.SWC > .GND_B to:C_FILTER_SRP.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4095(from:.SWC > .GND_B to:C_FILTER_SRP.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_334",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65652,7 +65630,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_78",
-    "message": "<trace#4098(from:.SWC > .GND_B to:C_FILTER_SRN.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4096(from:.SWC > .GND_B to:C_FILTER_SRN.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_335",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65672,7 +65650,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_79",
-    "message": "<trace#4099(from:.SWC > .GND_LV to:U_CHG.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4097(from:.SWC > .GND_LV to:U_CHG.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_336",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65692,7 +65670,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_80",
-    "message": "<trace#4100(from:.SWC > .GND_LV to:U_DSG.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4098(from:.SWC > .GND_LV to:U_DSG.pin3) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_337",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65712,7 +65690,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_81",
-    "message": "<trace#4101(from:.SWC > .CTRL_CHG to:U_CHG.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4099(from:.SWC > .CTRL_CHG to:U_CHG.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_338",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65732,7 +65710,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_82",
-    "message": "<trace#4102(from:.SWC > .CTRL_DSG to:U_DSG.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#4100(from:.SWC > .CTRL_DSG to:U_DSG.pin2) /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_339",
     "subcircuit_id": "subcircuit_source_group_46",
     "warning_type": "source_unnamed_trace_warning"
@@ -65825,12 +65803,12 @@
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_47",
     "name": "t_vdd1_iso",
-    "display_name": "HVPS.VDD1 to CS.VDD1",
+    "display_name": "HVPS.VDD1_5V to CS.VDD1",
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net2"
   },
   {
     "type": "source_trace_not_connected_error",
-    "source_trace_not_connected_error_id": "source_trace_not_connected_error_54",
+    "source_trace_not_connected_error_id": "source_trace_not_connected_error_52",
     "error_type": "source_trace_not_connected_error",
     "message": "Could not find port for selector \"SWC.VDD_12V\". Component \"SWC\" not found",
     "subcircuit_id": "subcircuit_source_group_47",
@@ -65966,7 +65944,7 @@
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_47",
     "name": "t_shunt_p",
-    "display_name": "SWC.SRP to CS.INP",
+    "display_name": "SWC.SRP to CS.SRP_IN",
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net9"
   },
   {
@@ -65979,7 +65957,7 @@
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_47",
     "name": "t_shunt_n",
-    "display_name": "SWC.SRN to CS.INN",
+    "display_name": "SWC.SRN to CS.SRN_IN",
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net10"
   },
   {
@@ -65997,7 +65975,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_83",
-    "message": "<trace#2393 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2391 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_358",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66017,7 +65995,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_84",
-    "message": "<trace#2394 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2392 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_359",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66037,7 +66015,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_85",
-    "message": "<trace#2395 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2393 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_360",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66057,7 +66035,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_86",
-    "message": "<trace#2396 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2394 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_361",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66077,7 +66055,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_87",
-    "message": "<trace#2397 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2395 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_362",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66097,7 +66075,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_88",
-    "message": "<trace#2398 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2396 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_363",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66117,7 +66095,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_89",
-    "message": "<trace#2399 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2397 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_364",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66137,7 +66115,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_90",
-    "message": "<trace#2400 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2398 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_365",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66157,7 +66135,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_91",
-    "message": "<trace#2401 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2399 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_366",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66177,7 +66155,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_92",
-    "message": "<trace#2402 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2400 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_367",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66197,7 +66175,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_93",
-    "message": "<trace#2403 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2401 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_368",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66217,7 +66195,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_94",
-    "message": "<trace#2404 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2402 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_369",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66237,7 +66215,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_95",
-    "message": "<trace#2405 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2403 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_370",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66257,7 +66235,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_96",
-    "message": "<trace#2406 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2404 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_371",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66277,7 +66255,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_97",
-    "message": "<trace#2407 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2405 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_372",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66297,7 +66275,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_98",
-    "message": "<trace#2408 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2406 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_373",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66317,7 +66295,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_99",
-    "message": "<trace#2409 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2407 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_374",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66337,7 +66315,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_100",
-    "message": "<trace#2410 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2408 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_375",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66357,7 +66335,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_101",
-    "message": "<trace#2411 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2409 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_376",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66377,7 +66355,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_102",
-    "message": "<trace#2412 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2410 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_377",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66397,7 +66375,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_103",
-    "message": "<trace#2413 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2411 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_378",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66417,7 +66395,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_104",
-    "message": "<trace#2414 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2412 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_379",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66437,7 +66415,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_105",
-    "message": "<trace#2415 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2413 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_380",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66457,7 +66435,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_106",
-    "message": "<trace#2416 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2414 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_381",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66477,7 +66455,7 @@
   {
     "type": "source_unnamed_trace_warning",
     "source_unnamed_trace_warning_id": "source_unnamed_trace_warning_107",
-    "message": "<trace#2417 /> is missing a name. Add a name prop to make the trace easier to identify.",
+    "message": "<trace#2415 /> is missing a name. Add a name prop to make the trace easier to identify.",
     "source_trace_id": "source_trace_382",
     "subcircuit_id": "subcircuit_source_group_47",
     "warning_type": "source_unnamed_trace_warning"
@@ -66531,7 +66509,7 @@
     "connected_source_net_ids": [],
     "subcircuit_id": "subcircuit_source_group_47",
     "name": "t_cs_analog_out",
-    "display_name": "CS.OUT to J_CTRL.pin4",
+    "display_name": "CS.ISOLATED_CURR_OUT to J_CTRL.pin4",
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net37"
   },
   {
@@ -66614,7 +66592,7 @@
   },
   {
     "type": "source_trace_not_connected_error",
-    "source_trace_not_connected_error_id": "source_trace_not_connected_error_55",
+    "source_trace_not_connected_error_id": "source_trace_not_connected_error_53",
     "error_type": "source_trace_not_connected_error",
     "message": "Could not find port for selector \"SWC.STAT_CHG\". Component \"SWC\" not found",
     "subcircuit_id": "subcircuit_source_group_47",
@@ -66625,7 +66603,7 @@
   },
   {
     "type": "source_trace_not_connected_error",
-    "source_trace_not_connected_error_id": "source_trace_not_connected_error_56",
+    "source_trace_not_connected_error_id": "source_trace_not_connected_error_54",
     "error_type": "source_trace_not_connected_error",
     "message": "Could not find port for selector \"SWC.STAT_DSG\". Component \"SWC\" not found",
     "subcircuit_id": "subcircuit_source_group_47",
@@ -67517,7 +67495,7 @@
       "x": 0,
       "y": -5
     },
-    "width": 1.5,
+    "width": 2.8000000000000003,
     "height": 1,
     "schematic_component_ids": [
       "schematic_component_2"
@@ -67533,7 +67511,7 @@
       "y": -5
     },
     "size": {
-      "width": 1.5,
+      "width": 2.8000000000000003,
       "height": 1
     },
     "source_group_id": "source_group_44",
@@ -67562,11 +67540,11 @@
     },
     "pin_spacing": 0.2,
     "port_labels": {
-      "pin1": "INP",
-      "pin2": "INN",
+      "pin1": "SRP_IN",
+      "pin2": "SRN_IN",
       "pin3": "VDD1",
       "pin4": "GND1",
-      "pin5": "OUT",
+      "pin5": "ISOLATED_CURR_OUT",
       "pin6": "VDD2",
       "pin7": "GND2"
     }
@@ -67579,7 +67557,7 @@
     "anchor": "left",
     "rotation": 0,
     "position": {
-      "x": -0.75,
+      "x": -1.4000000000000001,
       "y": -4.37
     },
     "color": "#006464",
@@ -67595,7 +67573,7 @@
       "x": -5,
       "y": -5
     },
-    "width": 2,
+    "width": 2.3000000000000003,
     "height": 0.6000000000000001,
     "schematic_component_ids": [
       "schematic_component_3"
@@ -67611,7 +67589,7 @@
       "y": -5
     },
     "size": {
-      "width": 2,
+      "width": 2.3000000000000003,
       "height": 0.6000000000000001
     },
     "source_group_id": "source_group_45",
@@ -67639,8 +67617,8 @@
     "port_labels": {
       "pin1": "HV_IN_POS",
       "pin2": "HV_IN_NEG",
-      "pin3": "VDD12V",
-      "pin4": "VDD1"
+      "pin3": "VDD_12V_GATE",
+      "pin4": "VDD1_5V"
     }
   },
   {
@@ -67651,7 +67629,7 @@
     "anchor": "left",
     "rotation": 0,
     "position": {
-      "x": -6,
+      "x": -6.15,
       "y": -4.57
     },
     "color": "#006464",
@@ -69031,7 +69009,7 @@
     "schematic_port_id": "schematic_port_51",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": -1.15,
+      "x": -1.8000000000000003,
       "y": -4.7
     },
     "source_port_id": "source_port_371",
@@ -69040,7 +69018,7 @@
     "side_of_component": "left",
     "pin_number": 1,
     "true_ccw_index": 0,
-    "display_pin_label": "INP",
+    "display_pin_label": "SRP_IN",
     "is_connected": false
   },
   {
@@ -69048,7 +69026,7 @@
     "schematic_port_id": "schematic_port_52",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": -1.15,
+      "x": -1.8000000000000003,
       "y": -4.9
     },
     "source_port_id": "source_port_372",
@@ -69057,7 +69035,7 @@
     "side_of_component": "left",
     "pin_number": 2,
     "true_ccw_index": 1,
-    "display_pin_label": "INN",
+    "display_pin_label": "SRN_IN",
     "is_connected": false
   },
   {
@@ -69065,7 +69043,7 @@
     "schematic_port_id": "schematic_port_53",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": -1.15,
+      "x": -1.8000000000000003,
       "y": -5.1
     },
     "source_port_id": "source_port_373",
@@ -69082,7 +69060,7 @@
     "schematic_port_id": "schematic_port_54",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": -1.15,
+      "x": -1.8000000000000003,
       "y": -5.3
     },
     "source_port_id": "source_port_374",
@@ -69099,7 +69077,7 @@
     "schematic_port_id": "schematic_port_55",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": 1.15,
+      "x": 1.8000000000000003,
       "y": -4.8
     },
     "source_port_id": "source_port_375",
@@ -69108,7 +69086,7 @@
     "side_of_component": "right",
     "pin_number": 5,
     "true_ccw_index": 4,
-    "display_pin_label": "OUT",
+    "display_pin_label": "ISOLATED_CURR_OUT",
     "is_connected": false
   },
   {
@@ -69116,7 +69094,7 @@
     "schematic_port_id": "schematic_port_56",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": 1.15,
+      "x": 1.8000000000000003,
       "y": -5
     },
     "source_port_id": "source_port_376",
@@ -69133,7 +69111,7 @@
     "schematic_port_id": "schematic_port_57",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": 1.15,
+      "x": 1.8000000000000003,
       "y": -5.2
     },
     "source_port_id": "source_port_377",
@@ -69150,7 +69128,7 @@
     "schematic_port_id": "schematic_port_58",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": -6.4,
+      "x": -6.550000000000001,
       "y": -4.9
     },
     "source_port_id": "source_port_421",
@@ -69167,7 +69145,7 @@
     "schematic_port_id": "schematic_port_59",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": -6.4,
+      "x": -6.550000000000001,
       "y": -5.1
     },
     "source_port_id": "source_port_422",
@@ -69184,7 +69162,7 @@
     "schematic_port_id": "schematic_port_60",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": -3.6,
+      "x": -3.4499999999999997,
       "y": -4.9
     },
     "source_port_id": "source_port_423",
@@ -69193,7 +69171,7 @@
     "side_of_component": "right",
     "pin_number": 3,
     "true_ccw_index": 2,
-    "display_pin_label": "VDD12V",
+    "display_pin_label": "VDD_12V_GATE",
     "is_connected": false
   },
   {
@@ -69201,7 +69179,7 @@
     "schematic_port_id": "schematic_port_61",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": -3.6,
+      "x": -3.4499999999999997,
       "y": -5.1
     },
     "source_port_id": "source_port_424",
@@ -69210,7 +69188,7 @@
     "side_of_component": "right",
     "pin_number": 4,
     "true_ccw_index": 3,
-    "display_pin_label": "VDD1",
+    "display_pin_label": "VDD1_5V",
     "is_connected": true
   },
   {
@@ -70108,27 +70086,108 @@
           "y": -4
         },
         "to": {
-          "x": -6.475,
+          "x": -3.249999999999999,
           "y": -4
         }
       },
       {
         "from": {
-          "x": -6.475,
+          "x": -3.249999999999999,
           "y": -4
         },
         "to": {
-          "x": -6.475,
+          "x": -3.249999999999999,
+          "y": -4.550000000000001
+        }
+      },
+      {
+        "from": {
+          "x": -3.249999999999999,
+          "y": -4.550000000000001
+        },
+        "to": {
+          "x": -3.3499999999999996,
+          "y": -4.550000000000001
+        }
+      },
+      {
+        "from": {
+          "x": -3.3499999999999996,
+          "y": -4.550000000000001
+        },
+        "to": {
+          "x": -3.3499999999999996,
+          "y": -5.199999999999999
+        }
+      },
+      {
+        "from": {
+          "x": -3.3499999999999996,
+          "y": -5.199999999999999
+        },
+        "to": {
+          "x": -3.249999999999999,
+          "y": -5.199999999999999
+        }
+      },
+      {
+        "from": {
+          "x": -3.249999999999999,
+          "y": -5.199999999999999
+        },
+        "to": {
+          "x": -3.249999999999999,
+          "y": -5.3100000000000005
+        }
+      },
+      {
+        "from": {
+          "x": -3.249999999999999,
+          "y": -5.3100000000000005
+        },
+        "to": {
+          "x": -6.612499999999999,
+          "y": -5.3100000000000005
+        }
+      },
+      {
+        "from": {
+          "x": -6.612499999999999,
+          "y": -5.3100000000000005
+        },
+        "to": {
+          "x": -6.687499999999999,
+          "y": -5.3100000000000005
+        },
+        "is_crossing": true
+      },
+      {
+        "from": {
+          "x": -6.687499999999999,
+          "y": -5.3100000000000005
+        },
+        "to": {
+          "x": -6.8500000000000005,
+          "y": -5.3100000000000005
+        }
+      },
+      {
+        "from": {
+          "x": -6.8500000000000005,
+          "y": -5.3100000000000005
+        },
+        "to": {
+          "x": -6.8500000000000005,
           "y": -4.9
         }
       },
       {
         "from": {
-          "x": -6.475,
+          "x": -6.8500000000000005,
           "y": -4.9
         },
         "to": {
-          "x": -6.4,
+          "x": -6.550000000000001,
           "y": -4.9
         }
       }
@@ -70186,27 +70245,27 @@
           "y": -5.55
         },
         "to": {
-          "x": -6.6000000000000005,
+          "x": -6.650000000000001,
           "y": -5.55
         }
       },
       {
         "from": {
-          "x": -6.6000000000000005,
+          "x": -6.650000000000001,
           "y": -5.55
         },
         "to": {
-          "x": -6.6000000000000005,
+          "x": -6.650000000000001,
           "y": -5.1
         }
       },
       {
         "from": {
-          "x": -6.6000000000000005,
+          "x": -6.650000000000001,
           "y": -5.1
         },
         "to": {
-          "x": -6.4,
+          "x": -6.550000000000001,
           "y": -5.1
         }
       }
@@ -70256,6 +70315,46 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_4",
+    "source_trace_id": "schematic_port_61-schematic_port_53",
+    "edges": [
+      {
+        "from": {
+          "x": -3.4499999999999993,
+          "y": -5.1
+        },
+        "to": {
+          "x": -3.3874999999999993,
+          "y": -5.1
+        }
+      },
+      {
+        "from": {
+          "x": -3.3874999999999993,
+          "y": -5.1
+        },
+        "to": {
+          "x": -3.312499999999999,
+          "y": -5.1
+        },
+        "is_crossing": true
+      },
+      {
+        "from": {
+          "x": -3.312499999999999,
+          "y": -5.1
+        },
+        "to": {
+          "x": -1.8000000000000003,
+          "y": -5.1
+        }
+      }
+    ],
+    "junctions": [],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net2"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_5",
     "source_trace_id": "schematic_port_75-schematic_port_42",
     "edges": [
       {
@@ -70294,7 +70393,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_5",
+    "schematic_trace_id": "schematic_trace_6",
     "source_trace_id": "schematic_port_88-schematic_port_2",
     "edges": [
       {
@@ -70313,7 +70412,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_6",
+    "schematic_trace_id": "schematic_trace_7",
     "source_trace_id": "schematic_port_89-schematic_port_3",
     "edges": [
       {
@@ -70332,7 +70431,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_7",
+    "schematic_trace_id": "schematic_trace_8",
     "source_trace_id": "schematic_port_90-schematic_port_4",
     "edges": [
       {
@@ -70351,7 +70450,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_8",
+    "schematic_trace_id": "schematic_trace_9",
     "source_trace_id": "schematic_port_91-schematic_port_5",
     "edges": [
       {
@@ -70370,7 +70469,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_9",
+    "schematic_trace_id": "schematic_trace_10",
     "source_trace_id": "schematic_port_92-schematic_port_6",
     "edges": [
       {
@@ -70389,7 +70488,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_10",
+    "schematic_trace_id": "schematic_trace_11",
     "source_trace_id": "schematic_port_93-schematic_port_7",
     "edges": [
       {
@@ -70408,7 +70507,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_11",
+    "schematic_trace_id": "schematic_trace_12",
     "source_trace_id": "schematic_port_94-schematic_port_8",
     "edges": [
       {
@@ -70427,7 +70526,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_12",
+    "schematic_trace_id": "schematic_trace_13",
     "source_trace_id": "schematic_port_95-schematic_port_9",
     "edges": [
       {
@@ -70446,7 +70545,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_13",
+    "schematic_trace_id": "schematic_trace_14",
     "source_trace_id": "schematic_port_96-schematic_port_10",
     "edges": [
       {
@@ -70465,7 +70564,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_14",
+    "schematic_trace_id": "schematic_trace_15",
     "source_trace_id": "schematic_port_97-schematic_port_11",
     "edges": [
       {
@@ -70484,7 +70583,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_15",
+    "schematic_trace_id": "schematic_trace_16",
     "source_trace_id": "schematic_port_98-schematic_port_12",
     "edges": [
       {
@@ -70503,7 +70602,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_16",
+    "schematic_trace_id": "schematic_trace_17",
     "source_trace_id": "schematic_port_99-schematic_port_13",
     "edges": [
       {
@@ -70522,7 +70621,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_17",
+    "schematic_trace_id": "schematic_trace_18",
     "source_trace_id": "schematic_port_100-schematic_port_14",
     "edges": [
       {
@@ -70541,7 +70640,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_18",
+    "schematic_trace_id": "schematic_trace_19",
     "source_trace_id": "schematic_port_101-schematic_port_15",
     "edges": [
       {
@@ -70560,7 +70659,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_19",
+    "schematic_trace_id": "schematic_trace_20",
     "source_trace_id": "schematic_port_102-schematic_port_16",
     "edges": [
       {
@@ -70579,7 +70678,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_20",
+    "schematic_trace_id": "schematic_trace_21",
     "source_trace_id": "schematic_port_17-schematic_port_103",
     "edges": [
       {
@@ -70598,7 +70697,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_21",
+    "schematic_trace_id": "schematic_trace_22",
     "source_trace_id": "schematic_port_44-schematic_port_78",
     "edges": [
       {
@@ -70617,7 +70716,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_22",
+    "schematic_trace_id": "schematic_trace_23",
     "source_trace_id": "schematic_port_45-schematic_port_79",
     "edges": [
       {
@@ -70636,7 +70735,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_23",
+    "schematic_trace_id": "schematic_trace_24",
     "source_trace_id": "schematic_port_46-schematic_port_80",
     "edges": [
       {
@@ -70655,7 +70754,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_24",
+    "schematic_trace_id": "schematic_trace_25",
     "source_trace_id": "schematic_port_47-schematic_port_81",
     "edges": [
       {
@@ -70674,51 +70773,32 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_25",
-    "source_trace_id": "schematic_port_61-schematic_port_53",
-    "edges": [
-      {
-        "from": {
-          "x": -3.5999999999999996,
-          "y": -5.1
-        },
-        "to": {
-          "x": -1.15,
-          "y": -5.1
-        }
-      }
-    ],
-    "junctions": [],
-    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net2"
-  },
-  {
-    "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_26",
     "source_trace_id": "schematic_port_57-schematic_port_68",
     "edges": [
       {
         "from": {
-          "x": 1.15,
+          "x": 1.8000000000000003,
           "y": -5.2
         },
         "to": {
-          "x": 2.9000000000000004,
+          "x": 3.2250000000000005,
           "y": -5.2
         }
       },
       {
         "from": {
-          "x": 2.9000000000000004,
+          "x": 3.2250000000000005,
           "y": -5.2
         },
         "to": {
-          "x": 2.9000000000000004,
+          "x": 3.2250000000000005,
           "y": -5.1
         }
       },
       {
         "from": {
-          "x": 2.9000000000000004,
+          "x": 3.2250000000000005,
           "y": -5.1
         },
         "to": {
@@ -70938,11 +71018,11 @@
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net1",
     "anchor_position": {
       "x": 3.8200000000000003,
-      "y": -4.9
+      "y": -4.53
     },
     "center": {
       "x": 3.16,
-      "y": -4.9
+      "y": -4.53
     },
     "anchor_side": "right"
   },
@@ -70952,11 +71032,11 @@
     "text": "t_hv_neg_1",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net1",
     "anchor_position": {
-      "x": -1.15,
+      "x": -1.8000000000000003,
       "y": -5.3
     },
     "center": {
-      "x": -1.8099999999999998,
+      "x": -2.46,
       "y": -5.3
     },
     "anchor_side": "right"
@@ -71342,11 +71422,11 @@
     "text": "t_vio_3v3_1",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net4",
     "anchor_position": {
-      "x": 1.15,
+      "x": 1.8000000000000003,
       "y": -5
     },
     "center": {
-      "x": 1.8699999999999999,
+      "x": 2.5200000000000005,
       "y": -5
     },
     "anchor_side": "left"
@@ -71357,11 +71437,11 @@
     "text": "t_gnd_lv_1",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net5",
     "anchor_position": {
-      "x": 1.3499999999999999,
+      "x": 2.0000000000000004,
       "y": -5.2
     },
     "center": {
-      "x": 1.3499999999999999,
+      "x": 2.0000000000000004,
       "y": -5.29
     },
     "anchor_side": "top"
@@ -71399,14 +71479,14 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_34",
-    "text": "CS_INP",
+    "text": "CS_SRP_IN",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net9",
     "anchor_position": {
       "x": 7.75,
       "y": -5
     },
     "center": {
-      "x": 8.17,
+      "x": 8.35,
       "y": -5
     },
     "anchor_side": "left"
@@ -71414,14 +71494,14 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_35",
-    "text": "CS_INP",
+    "text": "CS_SRP_IN",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net9",
     "anchor_position": {
-      "x": -1.15,
+      "x": -1.8000000000000003,
       "y": -4.7
     },
     "center": {
-      "x": -1.5699999999999998,
+      "x": -2.4000000000000004,
       "y": -4.7
     },
     "anchor_side": "right"
@@ -71429,14 +71509,14 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_36",
-    "text": "CS_INN",
+    "text": "CS_SRN_IN",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net10",
     "anchor_position": {
       "x": 7.75,
       "y": -5.2
     },
     "center": {
-      "x": 8.17,
+      "x": 8.35,
       "y": -5.2
     },
     "anchor_side": "left"
@@ -71444,14 +71524,14 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_37",
-    "text": "CS_INN",
+    "text": "CS_SRN_IN",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net10",
     "anchor_position": {
-      "x": -1.15,
+      "x": -1.8000000000000003,
       "y": -4.9
     },
     "center": {
-      "x": -1.5699999999999998,
+      "x": -2.4000000000000004,
       "y": -4.9
     },
     "anchor_side": "right"
@@ -71462,11 +71542,11 @@
     "text": "t_cs_analog_out",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net37",
     "anchor_position": {
-      "x": 1.15,
+      "x": 1.8000000000000003,
       "y": -4.8
     },
     "center": {
-      "x": 2.11,
+      "x": 2.7600000000000002,
       "y": -4.8
     },
     "anchor_side": "left"
@@ -71492,14 +71572,14 @@
     "text": "t_hv_pos",
     "source_net_id": "unnamedsubcircuitsubcircuit_source_group_47_connectivity_net0",
     "anchor_position": {
-      "x": -6.475,
+      "x": -4.8999999999999995,
       "y": -4
     },
     "center": {
-      "x": -5.935,
-      "y": -4
+      "x": -4.8999999999999995,
+      "y": -3.91
     },
-    "anchor_side": "left"
+    "anchor_side": "bottom"
   },
   {
     "type": "schematic_net_label",
@@ -88236,69 +88316,9 @@
   },
   {
     "type": "source_part_not_found_warning",
-    "source_part_not_found_warning_id": "source_part_not_found_warning_am6wyqbd9L",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_yNHqRKIp2U",
     "warning_type": "source_part_not_found_warning",
-    "message": "Failed to fetch supplier footprint for <chip#1279(.CB>.T1) /> (jlcpcb:C47575020): Failed to search for the component (HTTP 429)",
-    "source_component_id": "source_component_89",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C47575020"
-  },
-  {
-    "type": "source_part_not_found_warning",
-    "source_part_not_found_warning_id": "source_part_not_found_warning_Quxw5MCMAK",
-    "warning_type": "source_part_not_found_warning",
-    "message": "Failed to fetch supplier footprint for <resistor#1341(.CB>.R1) /> (jlcpcb:C25744): Failed to search for the component (HTTP 429)",
-    "source_component_id": "source_component_95",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C25744"
-  },
-  {
-    "type": "source_part_not_found_warning",
-    "source_part_not_found_warning_id": "source_part_not_found_warning_sA4BSJlguo",
-    "warning_type": "source_part_not_found_warning",
-    "message": "Failed to fetch supplier footprint for <capacitor#1771(.CS>.C8) /> (jlcpcb:C14858): Failed to search for the component (HTTP 429)",
-    "source_component_id": "source_component_128",
-    "subcircuit_id": "subcircuit_source_group_44",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C14858"
-  },
-  {
-    "type": "source_part_not_found_warning",
-    "source_part_not_found_warning_id": "source_part_not_found_warning_EXSls6q1v1",
-    "warning_type": "source_part_not_found_warning",
-    "message": "Failed to fetch supplier footprint for <resistor#1445(.CB>.R17) /> (jlcpcb:C25125): Failed to search for the component (HTTP 429)",
-    "source_component_id": "source_component_103",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C25125"
-  },
-  {
-    "type": "source_part_not_found_warning",
-    "source_part_not_found_warning_id": "source_part_not_found_warning_gEcmu81Q4Z",
-    "warning_type": "source_part_not_found_warning",
-    "message": "Failed to fetch supplier footprint for <chip#1262(.CB>.U1) /> (jlcpcb:C2869947): Failed to search for the component (HTTP 429)",
-    "source_component_id": "source_component_88",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C2869947"
-  },
-  {
-    "type": "source_part_not_found_warning",
-    "source_part_not_found_warning_id": "source_part_not_found_warning_zasCCZtem2",
-    "warning_type": "source_part_not_found_warning",
-    "message": "Failed to fetch supplier footprint for <resistor#1354(.CB>.R2) /> (jlcpcb:C25744): Failed to search for the component (HTTP 429)",
-    "source_component_id": "source_component_96",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C25744"
-  },
-  {
-    "type": "source_part_not_found_warning",
-    "source_part_not_found_warning_id": "source_part_not_found_warning_gkujw2ufhb",
-    "warning_type": "source_part_not_found_warning",
-    "message": "Failed to fetch supplier footprint for <capacitor#1915(.HVPS>.C4) /> (jlcpcb:C880625): Component not found",
+    "message": "Failed to fetch supplier footprint for <capacitor#1913(.HVPS>.C4) /> (jlcpcb:C880625): Component not found",
     "source_component_id": "source_component_144",
     "subcircuit_id": "subcircuit_source_group_45",
     "supplier_name": "jlcpcb",
@@ -88306,7 +88326,7 @@
   },
   {
     "type": "source_part_not_found_warning",
-    "source_part_not_found_warning_id": "source_part_not_found_warning_oAHXDhigRL",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_7NRzqxDFzO",
     "warning_type": "source_part_not_found_warning",
     "message": "Failed to fetch supplier footprint for <capacitor#1329(.CB>.C12) /> (jlcpcb:C778725): Component not found",
     "source_component_id": "source_component_94",
@@ -88315,151 +88335,188 @@
     "supplier_part_number": "C778725"
   },
   {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_u5YzSgtBxP",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1484(.CB>.R4) /> footprint \"0402\" does not match supplier footprint jlcpcb:C4125 (copper IoU 0.2353).",
-    "source_component_id": "source_component_106",
-    "pcb_component_id": "pcb_component_106",
-    "pcb_group_id": "pcb_group_43",
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_wyXby1LPJs",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <resistor#163 name=\".R_CB2\" /> (jlcpcb:C23345): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_7",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C23345"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_5eWyQ8Mvh6",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <chip#128 name=\".F1\" /> (jlcpcb:C883090): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_4",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C883090"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_s8QxGllDP4",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <resistor#232 name=\".R_VC3\" /> (jlcpcb:C21190): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_13",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C21190"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_bgK391i82s",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <capacitor#147 name=\".C_VC1\" /> (jlcpcb:C14663): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_6",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C14663"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_vBTgZN8RBe",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <resistor#382 name=\".R_VC6\" /> (jlcpcb:C21190): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_25",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C21190"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_k0IvAtl7yS",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <chip#478 name=\".F8\" /> (jlcpcb:C883090): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_32",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C883090"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_YXrksdodXY",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <resistor#432 name=\".R_VC7\" /> (jlcpcb:C21190): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_29",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C21190"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_uziTQ1O6Tk",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <chip#178 name=\".F2\" /> (jlcpcb:C883090): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_8",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C883090"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_tegJTfLy5l",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <chip#278 name=\".F4\" /> (jlcpcb:C883090): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_16",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C883090"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_TP4BMz6NkR",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <chip#1588(.CB>.D3) /> (jlcpcb:C314265): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_115",
     "subcircuit_id": "subcircuit_source_group_43",
     "supplier_name": "jlcpcb",
-    "supplier_part_number": "C4125",
-    "footprint_copper_intersection_over_union": 0.2353
+    "supplier_part_number": "C314265"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_Rjafk3H0VA",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <capacitor#797 name=\".C_VC14\" /> (jlcpcb:C14663): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_58",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C14663"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_rXXgHW1Wvr",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <capacitor#197 name=\".C_VC2\" /> (jlcpcb:C14663): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_10",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C14663"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_iB6dummZ8r",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <resistor#132 name=\".R_VC1\" /> (jlcpcb:C21190): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_5",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C21190"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_U1iHddX2AG",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <resistor#332 name=\".R_VC5\" /> (jlcpcb:C21190): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_21",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C21190"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_1l4g7tRhhs",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <resistor#282 name=\".R_VC4\" /> (jlcpcb:C21190): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_17",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C21190"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_6V4HgAVdWt",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <chip#36(.BMM>.U1) /> (jlcpcb:C3682338): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_0",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C3682338"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_9bs9l7R419",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <capacitor#247 name=\".C_VC3\" /> (jlcpcb:C14663): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_14",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C14663"
+  },
+  {
+    "type": "source_part_not_found_warning",
+    "source_part_not_found_warning_id": "source_part_not_found_warning_v1ZoifIv5c",
+    "warning_type": "source_part_not_found_warning",
+    "message": "Failed to fetch supplier footprint for <resistor#182 name=\".R_VC2\" /> (jlcpcb:C21190): Failed to search for the component (HTTP 429)",
+    "source_component_id": "source_component_9",
+    "subcircuit_id": "subcircuit_source_group_42",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C21190"
   },
   {
     "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_n8qjmzjfgj",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1523(.CB>.R7) /> footprint \"0402\" does not match supplier footprint jlcpcb:C4125 (copper IoU 0.0127).",
-    "source_component_id": "source_component_109",
-    "pcb_component_id": "pcb_component_109",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C4125",
-    "footprint_copper_intersection_over_union": 0.0127
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_ArHWJE3iCG",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1497(.CB>.R5) /> footprint \"0402\" does not match supplier footprint jlcpcb:C4125 (copper IoU 0.2353).",
-    "source_component_id": "source_component_107",
-    "pcb_component_id": "pcb_component_107",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C4125",
-    "footprint_copper_intersection_over_union": 0.2353
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_2aX2l7vPpW",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1367(.CB>.R3) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25744 (copper IoU 0.7741).",
-    "source_component_id": "source_component_97",
-    "pcb_component_id": "pcb_component_97",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C25744",
-    "footprint_copper_intersection_over_union": 0.7741
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_ZwaPpktGb7",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1380(.CB>.R12) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25744 (copper IoU 0.7741).",
-    "source_component_id": "source_component_98",
-    "pcb_component_id": "pcb_component_98",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C25744",
-    "footprint_copper_intersection_over_union": 0.7741
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_pdizeaNatr",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<capacitor#1548(.CB>.C4) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1546 (copper IoU 0.7249).",
-    "source_component_id": "source_component_111",
-    "pcb_component_id": "pcb_component_111",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C1546",
-    "footprint_copper_intersection_over_union": 0.7249
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_o9XldK51bp",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<capacitor#1536(.CB>.C3) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1546 (copper IoU 0.7249).",
-    "source_component_id": "source_component_110",
-    "pcb_component_id": "pcb_component_110",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C1546",
-    "footprint_copper_intersection_over_union": 0.7249
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_eVbpARKEHL",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1432(.CB>.R16) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25125 (copper IoU 0.7741).",
-    "source_component_id": "source_component_102",
-    "pcb_component_id": "pcb_component_102",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C25125",
-    "footprint_copper_intersection_over_union": 0.7741
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_SRJkcvJuBH",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<capacitor#1560(.CB>.C5) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1546 (copper IoU 0.7249).",
-    "source_component_id": "source_component_112",
-    "pcb_component_id": "pcb_component_112",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C1546",
-    "footprint_copper_intersection_over_union": 0.7249
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_57RLVQTzop",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1510(.CB>.R6) /> footprint \"0402\" does not match supplier footprint jlcpcb:C4125 (copper IoU 0.0127).",
-    "source_component_id": "source_component_108",
-    "pcb_component_id": "pcb_component_108",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C4125",
-    "footprint_copper_intersection_over_union": 0.0127
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_VNyTl6eGzy",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<capacitor#1317(.CB>.C11) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1525 (copper IoU 0.7249).",
-    "source_component_id": "source_component_93",
-    "pcb_component_id": "pcb_component_93",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C1525",
-    "footprint_copper_intersection_over_union": 0.7249
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_AXS8VvWgrc",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_RUcvlT2cH7",
     "warning_type": "supplier_footprint_mismatch_warning",
     "message": "<resistor#1406(.CB>.R15) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25077 (copper IoU 0.7741).",
     "source_component_id": "source_component_100",
@@ -88472,7 +88529,72 @@
   },
   {
     "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_d0driCp8mv",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_tc9bFruyvG",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<capacitor#1536(.CB>.C3) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1546 (copper IoU 0.7249).",
+    "source_component_id": "source_component_110",
+    "pcb_component_id": "pcb_component_110",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C1546",
+    "footprint_copper_intersection_over_union": 0.7249
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_fxrcwlgoyf",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1458(.CB>.R18) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25125 (copper IoU 0.7741).",
+    "source_component_id": "source_component_104",
+    "pcb_component_id": "pcb_component_104",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C25125",
+    "footprint_copper_intersection_over_union": 0.7741
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_aTQW6yNrMB",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1341(.CB>.R1) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25744 (copper IoU 0.7741).",
+    "source_component_id": "source_component_95",
+    "pcb_component_id": "pcb_component_95",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C25744",
+    "footprint_copper_intersection_over_union": 0.7741
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_gFOHr0KJQ3",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<capacitor#1548(.CB>.C4) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1546 (copper IoU 0.7249).",
+    "source_component_id": "source_component_111",
+    "pcb_component_id": "pcb_component_111",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C1546",
+    "footprint_copper_intersection_over_union": 0.7249
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_0TVcFn2ERD",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1354(.CB>.R2) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25744 (copper IoU 0.7741).",
+    "source_component_id": "source_component_96",
+    "pcb_component_id": "pcb_component_96",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C25744",
+    "footprint_copper_intersection_over_union": 0.7741
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_Ox65JTmI0t",
     "warning_type": "supplier_footprint_mismatch_warning",
     "message": "<resistor#1471(.CB>.R19) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25125 (copper IoU 0.7741).",
     "source_component_id": "source_component_105",
@@ -88485,33 +88607,7 @@
   },
   {
     "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_WK5k1tR3pv",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<capacitor#1572(.CB>.C6) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1546 (copper IoU 0.7249).",
-    "source_component_id": "source_component_113",
-    "pcb_component_id": "pcb_component_113",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C1546",
-    "footprint_copper_intersection_over_union": 0.7249
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_5Bv7UNAZX7",
-    "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1419(.CB>.R20) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25741 (copper IoU 0.7741).",
-    "source_component_id": "source_component_101",
-    "pcb_component_id": "pcb_component_101",
-    "pcb_group_id": "pcb_group_43",
-    "subcircuit_id": "subcircuit_source_group_43",
-    "supplier_name": "jlcpcb",
-    "supplier_part_number": "C25741",
-    "footprint_copper_intersection_over_union": 0.7741
-  },
-  {
-    "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_3OMcGNm6nk",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_Eu9wU9pYZW",
     "warning_type": "supplier_footprint_mismatch_warning",
     "message": "<resistor#1393(.CB>.R13) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25741 (copper IoU 0.7741).",
     "source_component_id": "source_component_99",
@@ -88524,11 +88620,37 @@
   },
   {
     "type": "supplier_footprint_mismatch_warning",
-    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_5u2VooKEeY",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_l1Dxg3aOou",
     "warning_type": "supplier_footprint_mismatch_warning",
-    "message": "<resistor#1458(.CB>.R18) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25125 (copper IoU 0.7741).",
-    "source_component_id": "source_component_104",
-    "pcb_component_id": "pcb_component_104",
+    "message": "<resistor#1419(.CB>.R20) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25741 (copper IoU 0.7741).",
+    "source_component_id": "source_component_101",
+    "pcb_component_id": "pcb_component_101",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C25741",
+    "footprint_copper_intersection_over_union": 0.7741
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_Vr8KUGYAom",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1367(.CB>.R3) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25744 (copper IoU 0.7741).",
+    "source_component_id": "source_component_97",
+    "pcb_component_id": "pcb_component_97",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C25744",
+    "footprint_copper_intersection_over_union": 0.7741
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_0QK8XbKOYB",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1445(.CB>.R17) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25125 (copper IoU 0.7741).",
+    "source_component_id": "source_component_103",
+    "pcb_component_id": "pcb_component_103",
     "pcb_group_id": "pcb_group_43",
     "subcircuit_id": "subcircuit_source_group_43",
     "supplier_name": "jlcpcb",
@@ -88536,7 +88658,124 @@
     "footprint_copper_intersection_over_union": 0.7741
   },
   {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_xU8mOgKaxT",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1432(.CB>.R16) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25125 (copper IoU 0.7741).",
+    "source_component_id": "source_component_102",
+    "pcb_component_id": "pcb_component_102",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C25125",
+    "footprint_copper_intersection_over_union": 0.7741
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_yWtPKbmilC",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1380(.CB>.R12) /> footprint \"0402\" does not match supplier footprint jlcpcb:C25744 (copper IoU 0.7741).",
+    "source_component_id": "source_component_98",
+    "pcb_component_id": "pcb_component_98",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C25744",
+    "footprint_copper_intersection_over_union": 0.7741
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_xz5fVgltv2",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<capacitor#1560(.CB>.C5) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1546 (copper IoU 0.7249).",
+    "source_component_id": "source_component_112",
+    "pcb_component_id": "pcb_component_112",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C1546",
+    "footprint_copper_intersection_over_union": 0.7249
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_WslXCU4rW0",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1510(.CB>.R6) /> footprint \"0402\" does not match supplier footprint jlcpcb:C4125 (copper IoU 0.2353).",
+    "source_component_id": "source_component_108",
+    "pcb_component_id": "pcb_component_108",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C4125",
+    "footprint_copper_intersection_over_union": 0.2353
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_wuuT4SrhnF",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<capacitor#1317(.CB>.C11) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1525 (copper IoU 0.7249).",
+    "source_component_id": "source_component_93",
+    "pcb_component_id": "pcb_component_93",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C1525",
+    "footprint_copper_intersection_over_union": 0.7249
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_sXld9OuRnL",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1497(.CB>.R5) /> footprint \"0402\" does not match supplier footprint jlcpcb:C4125 (copper IoU 0.0127).",
+    "source_component_id": "source_component_107",
+    "pcb_component_id": "pcb_component_107",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C4125",
+    "footprint_copper_intersection_over_union": 0.0127
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_zbonpvoUn4",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1523(.CB>.R7) /> footprint \"0402\" does not match supplier footprint jlcpcb:C4125 (copper IoU 0.2353).",
+    "source_component_id": "source_component_109",
+    "pcb_component_id": "pcb_component_109",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C4125",
+    "footprint_copper_intersection_over_union": 0.2353
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_gNOVb0rSlM",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<resistor#1484(.CB>.R4) /> footprint \"0402\" does not match supplier footprint jlcpcb:C4125 (copper IoU 0.2353).",
+    "source_component_id": "source_component_106",
+    "pcb_component_id": "pcb_component_106",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C4125",
+    "footprint_copper_intersection_over_union": 0.2353
+  },
+  {
+    "type": "supplier_footprint_mismatch_warning",
+    "supplier_footprint_mismatch_warning_id": "supplier_footprint_mismatch_warning_RV2AlXbKiQ",
+    "warning_type": "supplier_footprint_mismatch_warning",
+    "message": "<capacitor#1572(.CB>.C6) /> footprint \"0402\" does not match supplier footprint jlcpcb:C1546 (copper IoU 0.7249).",
+    "source_component_id": "source_component_113",
+    "pcb_component_id": "pcb_component_113",
+    "pcb_group_id": "pcb_group_43",
+    "subcircuit_id": "subcircuit_source_group_43",
+    "supplier_name": "jlcpcb",
+    "supplier_part_number": "C1546",
+    "footprint_copper_intersection_over_union": 0.7249
+  },
+  {
     "type": "source_project_metadata",
-    "source_filesystem_md5_hash": "88ce970a391ccd897daf60d246c0d4df"
+    "source_filesystem_md5_hash": "f6253233abfda8a52723ea023bb9d3dc"
   }
 ]
