@@ -1,9 +1,8 @@
 # Module Boundary: bms-monitor-module
 
-> **System:** BMS High Level Design (MVP Architecture)  
-> **Document Version:** 1.1  
-> **Source Documents Ingested:** [BMS-design.md, bq79616-datasheet.md, BQ79616-eval-board.md]  
-> **Last Updated:** 2026-07-16  
+> **System:** VHL Compiled Contract  
+> **Document Version:** 1.0.0  
+> **Primary Component(s):** BQ79616 16-Series Battery Monitor and Balancer IC  
 
 ---
 
@@ -11,159 +10,79 @@
 
 | Field | Value |
 |:---|:---|
-| **Module Name** | bms-monitor-module |
-| **Role** | Performs synchronized individual cell voltage measurement, passive balancing, and local temperature sensing for a 16-cell battery stack. |
-| **Domain / Zone** | High-Voltage (HV) Domain |
-| **Instantiation** | Stackable (minimum 6 modules for 400V battery pack) |
-| **Primary Component(s)** | BQ79616 (16-Series Battery Monitor and Balancer IC) |
+| **Module Name** | `bms-monitor-module` |
+| **Role / Description** | Performs synchronized 16-cell series voltage measurement, passive cell balancing, 8-channel NTC temperature sensing, and isolated differential daisy-chain communication. |
+| **Primary Component(s)** | BQ79616 16-Series Battery Monitor and Balancer IC |
 
 ---
 
+## 2. Port Definitions & Electrical Envelope
 
-## 2. Port Definition & Pin Mapping
-
-### 2.1 Domain: High-Voltage (Cell Interface)
-| Port ID | Direction | Signal Type | Voltage Level | Mapped Resource | Function & Logic |
-|:---|:---|:---|:---|:---|:---|
-| **P1.1** | Input | Power | 0V - 80V (Max) | BAT | Main power supply input from the top of the 16-cell stack. |
-| **P1.2** | Input/Output | Analog/Power | 0V - 5V per cell | CELL_TAP_0 - CELL_TAP_16 | Unified cell interface for both voltage sensing and passive balancing. |
-| **P1.3** | Passive | Ground | HV- Ref | AVSS / CVSS | Local module ground reference (negative of the lowest cell). |
-| **P1.4** | Input | Analog | 0V - 5V | NTC_CH1 - NTC_CH8 | External thermistor (NTC) temperature sensing inputs. |
-| **P1.5** | Output | Power | 5V | VREF_NTC | Precision bias voltage for external NTC thermistor networks. |
-| **P1.6** | Passive | Ground | HV- Ref | GND_NTC | Ground reference for thermistor network. |
-| **P1.7** | Passive | Ground | HV- Ref | PAD / GND_ANCILLARY | Thermal pad and ancillary ground connections. |
-
-### 2.2 Domain: High-Voltage (Communication Daisy Chain)
-| Port ID | Direction | Signal Type | Voltage Level | Mapped Resource | Function & Logic |
-|:---|:---|:---|:---|:---|:---|
-| **P2.1** | I/O | Diff Signal | Isolated | COM_HP, COM_HN | High-side isolated differential daisy chain interface. |
-| **P2.2** | I/O | Diff Signal | Isolated | COM_LP, COM_LN | Low-side isolated differential daisy chain interface. |
-
-### 2.3 Domain: Module Internal/Supporting
-| Port ID | Direction | Signal Type | Voltage Level | Mapped Resource | Function & Logic |
-|:---|:---|:---|:---|:---|:---|
-| **P3.1** | Output | Power | 5V | CVDD | Regulated 5V output; can be used to power AMC1301 "hot side". |
-| **P3.2** | Output | Digital | 0V - 5V | NFAULT | Hardware fault indicator signal. |
+| Port ID | Name | Direction | Nature | Domain Ref | Voltage Envelope | Current Rating | Description |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| **P1.1** | `BAT` | INPUT | POWER | `HV_CELL_STACK` | 59.2V nom (16.0V - 80.0V) | 250 mA max | Main high-voltage power input from top of 16-cell battery stack. |
+| **P1.2** | `AVSS` | PASSIVE | GROUND | `HV_CELL_STACK` | N/A | TBD | Local module analog and digital ground reference (connected to negative of lowest battery cell). |
+| **P1.3** | `CELL_TAP_0` | BIDIRECTIONAL | GROUND | `HV_CELL_STACK` | N/A | 240 mA max | Cell tap 0 connection (cell 1 negative / stack bottom reference) with 100mA fuse protection and balancing return. |
+| **P1.4** | `CELL_TAP_1` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 3.7V nom (0.0V - 5.0V) | 240 mA max | Cell tap 1 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.5** | `CELL_TAP_2` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 7.4V nom (0.0V - 10.0V) | 240 mA max | Cell tap 2 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.6** | `CELL_TAP_3` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 11.1V nom (0.0V - 15.0V) | 240 mA max | Cell tap 3 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.7** | `CELL_TAP_4` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 14.8V nom (0.0V - 20.0V) | 240 mA max | Cell tap 4 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.8** | `CELL_TAP_5` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 18.5V nom (0.0V - 25.0V) | 240 mA max | Cell tap 5 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.9** | `CELL_TAP_6` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 22.2V nom (0.0V - 30.0V) | 240 mA max | Cell tap 6 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.10** | `CELL_TAP_7` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 25.9V nom (0.0V - 35.0V) | 240 mA max | Cell tap 7 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.11** | `CELL_TAP_8` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 29.6V nom (0.0V - 40.0V) | 240 mA max | Cell tap 8 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.12** | `CELL_TAP_9` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 33.3V nom (0.0V - 45.0V) | 240 mA max | Cell tap 9 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.13** | `CELL_TAP_10` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 37.0V nom (0.0V - 50.0V) | 240 mA max | Cell tap 10 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.14** | `CELL_TAP_11` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 40.7V nom (0.0V - 55.0V) | 240 mA max | Cell tap 11 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.15** | `CELL_TAP_12` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 44.4V nom (0.0V - 60.0V) | 240 mA max | Cell tap 12 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.16** | `CELL_TAP_13` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 48.1V nom (0.0V - 65.0V) | 240 mA max | Cell tap 13 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.17** | `CELL_TAP_14` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 51.8V nom (0.0V - 70.0V) | 240 mA max | Cell tap 14 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.18** | `CELL_TAP_15` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 55.5V nom (0.0V - 75.0V) | 240 mA max | Cell tap 15 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path). |
+| **P1.19** | `CELL_TAP_16` | BIDIRECTIONAL | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 59.2V nom (0.0V - 80.0V) | 240 mA max | Cell tap 16 interface (top cell positive terminal) for voltage sensing and passive balancing. |
+| **P2.1** | `COM_HP` | BIDIRECTIONAL | DIFF_COMM_DAISY_CHAIN | `ISOLATED_DAISY_CHAIN` | -2.5V - 2.5V | 10 mA max | High-side isolated daisy-chain positive differential communication line (AC-coupled via 100nF 2kV capacitor). |
+| **P2.2** | `COM_HN` | BIDIRECTIONAL | DIFF_COMM_DAISY_CHAIN | `ISOLATED_DAISY_CHAIN` | -2.5V - 2.5V | 10 mA max | High-side isolated daisy-chain negative differential communication line (AC-coupled via 100nF 2kV capacitor). |
+| **P2.3** | `COM_LP` | BIDIRECTIONAL | DIFF_COMM_DAISY_CHAIN | `ISOLATED_DAISY_CHAIN` | -2.5V - 2.5V | 10 mA max | Low-side isolated daisy-chain positive differential communication line (AC-coupled via 100nF 2kV capacitor). |
+| **P2.4** | `COM_LN` | BIDIRECTIONAL | DIFF_COMM_DAISY_CHAIN | `ISOLATED_DAISY_CHAIN` | -2.5V - 2.5V | 10 mA max | Low-side isolated daisy-chain negative differential communication line (AC-coupled via 100nF 2kV capacitor). |
+| **P3.1** | `CVDD` | OUTPUT | POWER | `HV_CELL_STACK` | 5.0V nom (4.75V - 5.25V) | 15 mA max | Regulated 5V output rail from internal LDO for powering external hot-side circuitry (e.g., AMC1301). |
+| **P3.2** | `NFAULT` | OUTPUT | DIGITAL_DISCRETE | `HV_CELL_STACK` | 5.0V nom (0.0V - 5.5V) | 5 mA max | Active-low open-drain hardware fault status indicator. |
+| **P4.1** | `VREF_NTC` | OUTPUT | POWER | `HV_CELL_STACK` | 5.0V nom (4.95V - 5.05V) | 10 mA max | Precision 5V reference output (TSREF) for biasing external NTC thermistor divider network. |
+| **P4.2** | `GND_NTC` | PASSIVE | GROUND | `HV_CELL_STACK` | N/A | TBD | Ground return reference for external NTC thermistors (internally bonded to AVSS). |
+| **P4.3** | `NTC_CH1` | INPUT | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 2.5V nom (0.0V - 5.0V) | 1 mA max | External NTC temperature sensor analog input channel 1 (GPIO1). |
+| **P4.4** | `NTC_CH2` | INPUT | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 2.5V nom (0.0V - 5.0V) | 1 mA max | External NTC temperature sensor analog input channel 2 (GPIO2). |
+| **P4.5** | `NTC_CH3` | INPUT | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 2.5V nom (0.0V - 5.0V) | 1 mA max | External NTC temperature sensor analog input channel 3 (GPIO3). |
+| **P4.6** | `NTC_CH4` | INPUT | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 2.5V nom (0.0V - 5.0V) | 1 mA max | External NTC temperature sensor analog input channel 4 (GPIO4). |
+| **P4.7** | `NTC_CH5` | INPUT | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 2.5V nom (0.0V - 5.0V) | 1 mA max | External NTC temperature sensor analog input channel 5 (GPIO5). |
+| **P4.8** | `NTC_CH6` | INPUT | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 2.5V nom (0.0V - 5.0V) | 1 mA max | External NTC temperature sensor analog input channel 6 (GPIO6). |
+| **P4.9** | `NTC_CH7` | INPUT | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 2.5V nom (0.0V - 5.0V) | 1 mA max | External NTC temperature sensor analog input channel 7 (GPIO7). |
+| **P4.10** | `NTC_CH8` | INPUT | ANALOG_SINGLE_ENDED | `HV_CELL_STACK` | 2.5V nom (0.0V - 5.0V) | 1 mA max | External NTC temperature sensor analog input channel 8 (GPIO8). |
 
 ---
 
-## 3. Consumed Resources _(what this module needs)_
+## 3. Ground Domains & Isolation References
 
-### 3.1 Power
-| Rail / Supply | Voltage | Max Current | Required Quality | Provider (module or external) |
-|:---|:---|:---|:---|:---|
-| Cell Stack Power | 16-cell (Nom ~59V) | ~250mA (inc. balancing) | Battery Source | External (Battery Pack) |
-
-### 3.2 Signals & Data
-| Signal / Bus | Direction | Protocol / Format | Timing Constraint | Provider |
-|:---|:---|:---|:---|:---|
-| Wake-up Ping | Input | Wake-up tone | Initial boot | Comm Bridge / Prev Module |
-| Daisy Chain Data | I/O | Isolated Diff | Up to 1 Mbps | Comm Bridge / Prev Module |
-
-### 3.3 Clock & Synchronisation
-| Clock / Trigger | Frequency / Period | Edge / Polarity | Provider |
-|:---|:---|:---|:---|
-| Global Cell Sample | Command-based | Differential Daisy Chain | MCU (via Comm Bridge) |
-
-### 3.4 Physical & Environmental
-| Constraint | Specification | Notes |
+| Domain ID | Description | 0V Reference Port |
 |:---|:---|:---|
-| Connector / Interface | Daisy chain connectors | Requires isolated differential routing. |
-| Thermal dissipation | Passive cooling | Balancing current (240mA) generates heat. |
-| Placement / Orientation | Near cell terminals | Minimize sense lead length for accuracy. |
-| Creepage / Clearance | 400V system rating | Required between isolated daisy chain ports. |
-| Sensing Safety | 100mA SMD Fuses | Required at each sense tap point of contact to prevent thermal events. |
-| Wiring | Low-gauge signal wires | For "Taps" connecting ADC inputs to busbar. |
-
-### 3.5 State & Configuration
-| Config Item | Type | Who sets it | When |
-|:---|:---|:---|:---|
-| Device Address | Register | MCU (auto-addressing) | During Initialization |
-| Fault Thresholds | Register | MCU | During Initialization |
-
-### 3.6 Unresolvable Dependencies _(system boundary surface)_
-| Resource | Class | External Source | Specification |
-|:---|:---|:---|:---|
-| 16-Cell Battery Stack | Power/Sense | Traction Battery | High-voltage battery pack (Case 1-5). |
-| Thermistors | Analog Input | NTC Sensors | External temperature sensors for cell monitoring. |
+| `HV_CELL_STACK` | High-voltage 16-cell battery stack reference domain | `P1.2` |
+| `ISOLATED_DAISY_CHAIN` | Galvanically isolated differential daisy-chain communication domain (AC-coupled) | `N/A (Differential AC-Coupled)` |
 
 ---
 
-## 4. Produced Resources _(what this module offers)_
+## 4. Operational Contracts & Lifecycle
 
-### 4.1 Power Outputs
-| Rail | Voltage | Max Current | Load Regulation | Consumer(s) |
-|:---|:---|:---|:---|:---|
-| CVDD | 5V | Not specified | LDO | Current Sensing (AMC1301 hot side) |
-| VREF_NTC | 5V | Not specified | Precision Ref | External Thermistors |
+### INITIALIZATION
+- **Preconditions:**
+  - Cell stack voltage BAT between 16V and 80V.
+- **Guarantees:**
+  - Internal LDOs (AVDD, DVDD, CVDD) stable; TSREF reference stable within 10ms.
 
-### 4.2 Signals & Data Outputs
-| Signal / Bus | Direction | Protocol / Format | Update Rate | Consumer(s) |
-|:---|:---|:---|:---|:---|
-| Cell Voltages | Output (Data) | Daisy Chain | <200us sampling | MCU |
-| GPIO/Temp Data | Output (Data) | Daisy Chain | Periodic | MCU |
-| Fault Status | Output (Data) | Daisy Chain / NFAULT | Continuous heartbeat | MCU / Comm Bridge |
+### STEADY_STATE
+- **Guarantees:**
+  - Synchronous cell voltage ADC acquisition with <1mV accuracy across all 16 cells.
+  - 8-channel GPIO temperature monitoring active.
+  - Isolated differential daisy chain communication active at up to 1 Mbps.
+  - Controlled passive cell balancing via external 22-ohm resistors.
 
-### 4.3 Capability Outputs
-| Capability | Trigger Condition | Effect on System | Consumer(s) |
-|:---|:---|:---|:---|
-| Passive Balancing | Software command / Config | Discharges high-voltage cells | Battery Cells |
-| Local Protections | V > OVP or V < UVP | Sets internal fault flag | MCU |
-
-### 4.4 Physical Interfaces Offered
-| Interface | Type | Mating Requirement |
-|:---|:---|:---|
-| Isolated Daisy Chain | Capacitor or Transformer | Differential pair cabling |
-
----
-
-## 4. Direct Connections
-
-| Connected Module | Resource Exchanged | Direction | Interface Type |
-|:---|:---|:---|:---|
-| Battery Cells | Voltage/Balancing (CELL_TAP_x) | Bi-directional | Multi-pin Sense Lead |
-| Communication Bridge | Daisy Chain Data (COM_HP/N, COM_LP/N) | Bi-directional | Isolated Differential |
-| BMS Monitor Module (Stack) | Daisy Chain Data (COM_HP/N, COM_LP/N) | Bi-directional | Isolated Differential |
-| Current Sensing | Power (CVDD) | Output | DC Power Rail |
-
----
-
-## 5. Operational Contracts
-
-### 5.1 Initialisation Contract
-- **Preconditions:** Minimum voltage present on BAT pin to power the internal LDOs.
-- **Wake-up Sequence:**
-    1. Receives wake-up ping from Communication Bridge or previous module.
-    2. Sequentially activates the daisy chain for downstream modules.
-    3. MCU assigns device address via auto-addressing.
-- **Guarantees:** Responds to daisy chain auto-addressing command from host and completes self-diagnostic.
-
-### 5.2 Steady-State Contract
-- **Production:** Continuous monitoring of cell voltages with +/-1.5mV accuracy.
-- **Timing:** 
-    - Completes 16-cell voltage measurement in <200us.
-    - Synchronizes ADC conversion with "Global Cell Sample" command from MCU.
-- **Communication:** Bi-directional isolated daisy chain at up to 1 Mbps.
-
-### 5.3 Fault Contract
-- **Absence of Resource:** If BAT power is lost, module becomes unresponsive.
-- **Internal Fault:** 
-    - Asserts NFAULT and sets status registers if OVP/UVP/OTP limits are reached.
-    - Provides fault signal and heartbeat through the communication line.
-
----
-
-## 5. Isolation & Domain Boundaries
-
-| Boundary Type | Isolation Method | Rating | Notes |
-|:---|:---|:---|:---|
-| High Voltage to Logic | Capacitor/Transformer | $1000V_{DC}$ (Reinforced) | Daisy chain communication isolation. |
-
----
-
-## 6. Open Items
-
-| Item | Type (Dependency / Constraint / Decision) | Status |
-|:---|:---|:---|
-| Exact daisy chain connector model | Constraint | Unspecified |
-| Current limit for CVDD output | Constraint | Unspecified in ingested docs |
+### FAULT
+- **Safe State Fallback:**
+  - Asserts NFAULT low on cell overvoltage, undervoltage, or overtemperature.
+  - Disables passive balancing FETs immediately upon fault condition.
