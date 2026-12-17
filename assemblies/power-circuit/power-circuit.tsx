@@ -1,8 +1,8 @@
-import { BmsMonitorModule } from "bms-monitor-module/Workspace/bms-monitor-module";
-import { CommunicationBridge } from "communication-bridge/Workspace/communication-bridge";
-import { CurrentSensing } from "current-sensing/Workspace/current-sensing";
-import { HighVoltagePowerSupply } from "high-voltage-power-supply/Workspace/high-voltage-power-supply";
-import { SwitchingCircuit } from "switching_circuit/Workspace/switching_circuit";
+import { BmsMonitorModule } from "../../modules/bms-monitor-module/bms-monitor-module";
+import { CommunicationBridge } from "../../modules/communication-bridge/communication-bridge";
+import { CurrentSensing } from "../../modules/current-sensing/current-sensing";
+import { HighVoltagePowerSupply } from "../../modules/high-voltage-power-supply/high-voltage-power-supply";
+import { SwitchingCircuit } from "../../modules/switching_circuit/switching_circuit";
 
 /**
  * power-circuit

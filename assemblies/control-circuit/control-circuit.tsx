@@ -1,5 +1,5 @@
-import { MicrocontrollerModule } from "./microcontroller-module/Workspace/microcontroller-module"
-import { LowVoltagePowerSupply } from "./low-voltage-power-supply/Workspace/low-voltage-power-supply"
+import { MicrocontrollerModule } from "../../modules/microcontroller-module/microcontroller-module"
+import { LowVoltagePowerSupply } from "../../modules/low-voltage-power-supply/low-voltage-power-supply"
 
 interface ModuleProps {
   name?: string;
