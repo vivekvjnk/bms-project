@@ -1,0 +1,27 @@
+{
+  "bundle_version": "1.0",
+  "created_at": "2026-12-12T05:46:04.071273+00:00",
+  "mesh_version": "0.2.0",
+  "cluster_id": "microcontroller-module",
+  "cluster_alias": "microcontroller-module",
+  "source_git": {
+    "root_commits": [
+      "a6861ea06375fffaed1d5fbb9b7bb91754ec170e"
+    ],
+    "origin_url": "git@github.com:vivekvjnk/bms-project.git",
+    "origin_url_normalized": "github.com/vivekvjnk/bms-project",
+    "head_commit": "859c2dfd150bcf5751f7679d2c3c017ba7437aaa",
+    "branch": "microcontroller-module_branch",
+    "repo_root_path": "/home/vivekv/Documents/vhl-projects/bms-project",
+    "repo_relative_path": "microcontroller-module"
+  },
+  "source_paths": {
+    "workspace_path": "/home/vivekv/Documents/vhl-projects/bms-project/microcontroller-module",
+    "repo_root_path": "/home/vivekv/Documents/vhl-projects/bms-project",
+    "home_path": "/home/vivekv"
+  },
+  "harvested_stats": {
+    "pi_sessions_harvested": 0,
+    "copilot_sessions_harvested": 0
+  }
+}
