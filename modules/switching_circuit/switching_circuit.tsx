@@ -11,7 +11,7 @@ interface ModuleProps {
 
 export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: ModuleProps) => {
   return (
-    <subcircuit exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
+    <subcircuit exposeNets name={name} pcbX="0mm" pcbY="0mm" showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
       {/* External Ports */}
       <port name="BAT_NEG" direction="left" connectsTo={["R_SHUNT.pin2"]} />
       <port name="PACK_NEG" direction="right" connectsTo={["Q1.pin3"]} />
@@ -24,39 +24,41 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <port name="CTRL_DSG" direction="left" connectsTo={["U_DSG.pin2"]} />
 
       {/* Gate Drivers */}
-      <TLP250_F_ name="U_CHG" pcbX="-30mm" pcbY="0mm" schX="-9" schY="-5" />
-      <TLP250_F_ name="U_DSG" pcbX="30mm" pcbY="0mm" schX="-9" schY="5" />
+      <TLP250_F_ name="U_CHG" pcbX="5.00mm" pcbY="26.00mm" pcbRotation={0.0} schX="-9" schY="-5" />
+      <TLP250_F_ name="U_DSG" pcbX="5.00mm" pcbY="8.00mm" pcbRotation={0.0} schX="-9" schY="5" />
 
       {/* Driver Decoupling Capacitors (10uF & 0.1uF 0805 25V) */}
-      <capacitor name="C_BULK_CHG" capacitance="10uF" voltage="25V" footprint="0805" pcbX="-35mm" pcbY="-5mm" schX="-11" schY="-7" />
-      <capacitor name="C_BYP_CHG" capacitance="100nF" voltage="25V" footprint="0805" pcbX="-25mm" pcbY="-5mm" schX="-11" schY="-4" />
-      <capacitor name="C_BULK_DSG" capacitance="10uF" voltage="25V" footprint="0805" pcbX="25mm" pcbY="-5mm" schX="-11" schY="3" />
-      <capacitor name="C_BYP_DSG" capacitance="100nF" voltage="25V" footprint="0805" pcbX="35mm" pcbY="-5mm" schX="-11" schY="6" />
+      <capacitor name="C_BULK_CHG" pcbX="-35.00mm" pcbY="-5.00mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" voltage="25V" footprint="0805" schX="-11" schY="-7" />
+      <capacitor name="C_BYP_CHG" pcbX="-25.00mm" pcbY="-5.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" voltage="25V" footprint="0805" schX="-11" schY="-4" />
+      <capacitor name="C_BULK_DSG" pcbX="25.00mm" pcbY="-5.00mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" voltage="25V" footprint="0805" schX="-11" schY="3" />
+      <capacitor name="C_BYP_DSG" pcbX="35.00mm" pcbY="-4.14mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" voltage="25V" footprint="0805" schX="-11" schY="6" />
 
       {/* MOSFET Array (CHG: Q1-Q4, DSG: Q5-Q8) */}
-      {Array.from({ length: 4 }).map((_, i) => (
-        <CRSS042N10N key={i} name={`Q${i + 1}`} pcbX={`${(i - 2) * 15}mm`} pcbY="15mm" schX="2" schY={`${-8 + i * 2}`} />
-      ))}
-      {Array.from({ length: 4 }).map((_, i) => (
-        <CRSS042N10N key={i + 4} name={`Q${i + 5}`} pcbX={`${(i - 2) * 15}mm`} pcbY="30mm" schX="2" schY={`${2 + i * 2}`} />
-      ))}
+      <CRSS042N10N name="Q1" pcbX="18.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="-8" />
+      <CRSS042N10N name="Q2" pcbX="18.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="-6" />
+      <CRSS042N10N name="Q3" pcbX="18.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="-4" />
+      <CRSS042N10N name="Q4" pcbX="18.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="-2" />
+      <CRSS042N10N name="Q5" pcbX="34.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="2" />
+      <CRSS042N10N name="Q6" pcbX="34.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="4" />
+      <CRSS042N10N name="Q7" pcbX="34.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="6" />
+      <CRSS042N10N name="Q8" pcbX="34.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="8" />
 
       {/* Common Gate Resistors */}
-      <resistor name="R_GATE_CHG" resistance="330ohm" footprint="0603" pcbX="-15mm" pcbY="8mm" schX="-4" schY="-6" schRotation="0" />
-      <resistor name="R_GATE_DSG" resistance="330ohm" footprint="0603" pcbX="15mm" pcbY="23mm" schX="-4" schY="4" schRotation="0" />
+      <resistor name="R_GATE_CHG" pcbX="-15.62mm" pcbY="7.46mm" pcbRotation={0.0} layer="bottom" resistance="330ohm" footprint="0603" schX="-4" schY="-6" schRotation="0" />
+      <resistor name="R_GATE_DSG" pcbX="15.00mm" pcbY="23.00mm" pcbRotation={0.0} layer="bottom" resistance="330ohm" footprint="0603" schX="-4" schY="4" schRotation="0" />
 
       {/* Gate-Source Pull-down Resistors (5.1Mohm) */}
-      <resistor name="R_PD_CHG" resistance="5.1Mohm" footprint="0603" pcbX="0mm" pcbY="8mm" schX="4" schY="-6" schRotation="0" />
-      <resistor name="R_PD_DSG" resistance="5.1Mohm" footprint="0603" pcbX="0mm" pcbY="37mm" schX="4" schY="4" schRotation="0" />
+      <resistor name="R_PD_CHG" pcbX="-4.13mm" pcbY="7.90mm" pcbRotation={0.0} layer="bottom" resistance="5.1Mohm" footprint="0603" schX="4" schY="-6" schRotation="0" />
+      <resistor name="R_PD_DSG" pcbX="0.00mm" pcbY="37.00mm" pcbRotation={0.0} layer="bottom" resistance="5.1Mohm" footprint="0603" schX="4" schY="4" schRotation="0" />
 
       {/* Current Sense Shunt */}
-      <resistor name="R_SHUNT" resistance="1mohm" footprint="2512" pcbX="0mm" pcbY="-20mm" schX="2" schY="-10" />
+      <resistor name="R_SHUNT" pcbX="34.00mm" pcbY="-32.00mm" pcbRotation={0.0} resistance="1mohm" footprint="2512" schX="2" schY="-10" />
       
       {/* Current Sense Filter */}
-      <resistor name="R_FILTER_SRP" resistance="100ohm" footprint="0603" pcbX="-10mm" pcbY="-20mm" schX="0" schY="-10" schRotation="270" />
-      <resistor name="R_FILTER_SRN" resistance="100ohm" footprint="0603" pcbX="10mm" pcbY="-20mm" schX="5" schY="-10" schRotation="270" />
-      <capacitor name="C_FILTER_SRP" capacitance="100nF" footprint="0603" pcbX="-10mm" pcbY="-25mm" schX="0" schY="-11" schRotation="270" />
-      <capacitor name="C_FILTER_SRN" capacitance="100nF" footprint="0603" pcbX="10mm" pcbY="-25mm" schX="5" schY="-11" schRotation="270" />
+      <resistor name="R_FILTER_SRP" pcbX="-10.16mm" pcbY="-19.25mm" pcbRotation={0.0} layer="bottom" resistance="100ohm" footprint="0603" schX="0" schY="-10" schRotation="270" />
+      <resistor name="R_FILTER_SRN" pcbX="10.00mm" pcbY="-19.30mm" pcbRotation={0.0} layer="bottom" resistance="100ohm" footprint="0603" schX="5" schY="-10" schRotation="270" />
+      <capacitor name="C_FILTER_SRP" pcbX="-10.82mm" pcbY="-25.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" footprint="0603" schX="0" schY="-11" schRotation="270" />
+      <capacitor name="C_FILTER_SRN" pcbX="10.00mm" pcbY="-25.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" footprint="0603" schX="5" schY="-11" schRotation="270" />
 
       {/* Connections */}
       {/* Gate Drive Traces */}

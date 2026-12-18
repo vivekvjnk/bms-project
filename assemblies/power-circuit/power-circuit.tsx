@@ -53,21 +53,21 @@ export const PowerCircuit = () => {
 
       {/* Dedicated High-Voltage / High-Current Connectors */}
       <pinheader 
-        name="J_HV_POS" 
+        name="J_HV_POS" pcbX="46.00mm" pcbY="36.00mm" pcbRotation={0.0} 
         pinCount={1} 
         pinLabels={["HV_BUS_POS"]} 
         schX={-8} 
         schY={-4} 
       />
       <pinheader 
-        name="J_HV_NEG" 
+        name="J_HV_NEG" pcbX="46.00mm" pcbY="-36.00mm" pcbRotation={0.0} 
         pinCount={1} 
         pinLabels={["HV_BUS_NEG"]} 
         schX={-8} 
         schY={-6} 
       />
       <pinheader 
-        name="J_PACK_NEG" 
+        name="J_PACK_NEG" pcbX="46.00mm" pcbY="0.00mm" pcbRotation={0.0} 
         pinCount={1} 
         pinLabels={["PACK_NEG"]} 
         schX={10} 
@@ -77,7 +77,7 @@ export const PowerCircuit = () => {
       
       {/* Connector for Control Circuit (MCU & LVPS) */}
       <pinheader
-        name="J_CTRL"
+        name="J_CTRL" pcbX="-46.00mm" pcbY="26.99mm" pcbRotation={90.0}
         pinCount={13}
         pinLabels={[
           "BAT_12V", "VIO_3V3", "GND_LV", 
@@ -91,7 +91,7 @@ export const PowerCircuit = () => {
 
       {/* Connector for Battery Stack Cell Taps (0-16) */}
       <pinheader
-        name="J_CELLS"
+        name="J_CELLS" pcbX="-21.91mm" pcbY="-46.00mm" pcbRotation={0.0}
         pinCount={17}
         pinLabels={Array.from({ length: 17 }).map((_, i) => `CELL_TAP_${i}`)}
         schX={-5}
@@ -100,7 +100,7 @@ export const PowerCircuit = () => {
 
       {/* Connector for Thermistor Sensors (8x NTC + VREF + GND) */}
       <pinheader
-        name="J_NTC"
+        name="J_NTC" pcbX="-46.00mm" pcbY="-30.80mm" pcbRotation={90.0}
         pinCount={10}
         pinLabels={[
           "NTC_CH1", "NTC_CH2", "NTC_CH3", "NTC_CH4", 
@@ -128,7 +128,7 @@ export const PowerCircuit = () => {
       <trace name="t_vdd1_iso" path={["HVPS.VDD1_5V", "CS.VDD1"]} />
       
       {/* Gate Drive Supply */}
-      <trace name="t_vdd12v_iso" path={["HVPS.VDD_12V_GATE", "SWC.VDD_12V"]} />
+      <trace name="t_vdd12v_iso" path={["HVPS.VDD_12V_GATE", "SWC.VDD_12V_GATE"]} />
 
       {/* Logic Power Rails (Shared with Communication Bridge and Current Sense Cold-side) */}
       <trace name="t_bat_12v" path={["J_CTRL.pin1", "CB.BAT"]} />
@@ -176,8 +176,6 @@ export const PowerCircuit = () => {
       {/* Switching Circuit Breakouts */}
       <trace name="t_swc_ctrl_chg" path={["SWC.CTRL_CHG", "J_CTRL.pin9"]} />
       <trace name="t_swc_ctrl_dsg" path={["SWC.CTRL_DSG", "J_CTRL.pin10"]} />
-      <trace name="t_swc_stat_chg" path={["SWC.STAT_CHG", "J_CTRL.pin11"]} />
-      <trace name="t_swc_stat_dsg" path={["SWC.STAT_DSG", "J_CTRL.pin12"]} />
 
       {/* System Fault Indicator */}
       <trace name="t_cb_nfault" path={["CB.NFAULT", "J_CTRL.pin13"]} />
