@@ -19,6 +19,7 @@
   "model": "gemini-3.8-flash",
   "thinking": "medium",
   "skills": [
+    "assembly-synthesis-workflow",
     "vhl-workspace-ops",
     "vhl-hardware-idl",
     "a2a-peer-dialing"
