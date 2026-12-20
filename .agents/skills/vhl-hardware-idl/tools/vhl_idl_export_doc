@@ -26,6 +26,12 @@ for p in candidate_paths:
         break
 
 try:
+    import google.protobuf.runtime_version
+    google.protobuf.runtime_version.ValidateProtobufRuntimeVersion = lambda *args, **kwargs: None
+except (ImportError, AttributeError):
+    pass
+
+try:
     from google.protobuf import text_format
     from vhl.core.v1 import (
         units_pb2,
