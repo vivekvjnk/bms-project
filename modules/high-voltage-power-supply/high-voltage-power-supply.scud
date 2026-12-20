@@ -64,10 +64,10 @@ Synthesized from the UCC28881EVM-680 reference design and tailored for the BMS H
 **Port Mapping:**
 | Port Name | Direction | Level | Description |
 |:---|:---|:---|:---|
-| HV_IN+ | Input | 85-400V | Traction Bus Positive. |
-| HV_IN- | Passive | 0V (Ref) | Traction Bus Negative / GND_HV. |
-| VDD1 | Output | 5.0V | Regulated Output for Current Sensing (via L78L05 LDO). |
-| VDD12V | Output | 12.0V | Regulated Output (~100 mA nominal, up to 225 mA CCM limit) for Switching-Circuit Gate Drivers. |
+| HV_IN_POS | Input | 85-400V | Traction Bus Positive. |
+| HV_IN_NEG | Passive | 0V (Ref) | Traction Bus Negative / GND_HV. |
+| VDD1_5V | Output | 5.0V | Regulated Output for Current Sensing (via L78L05 LDO, 50mA max). |
+| VDD_12V_GATE | Output | 12.0V | Regulated Output (~100 mA nominal, up to 150 mA continuous) for Switching-Circuit Gate Drivers. |
 
 ## 5. Uncertainties, Assumptions & Confidence
 *   **Power & Current Ratings:** Primary 12V rail delivers up to 225 mA CCM (~2.7W–3.0W), comfortably supplying ~100 mA for switching-circuit gate drivers. Secondary 5.0V rail supplies up to 100 mA via L78L05 LDO. Confidence: High.

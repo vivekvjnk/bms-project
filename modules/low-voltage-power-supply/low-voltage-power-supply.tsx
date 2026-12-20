@@ -13,12 +13,14 @@ interface ModuleProps {
   name?: string;
   schX?: number;
   schY?: number;
+  pcbX?: string | number;
+  pcbY?: string | number;
   showAsSchematicBox?: boolean;
 }
 
 export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:ModuleProps) => {
   return (
-    <subcircuit exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
+    <subcircuit exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY} pcbX={0} pcbY={0}>
       {/* Ports replacing physical input/output connectors */}
       <port name="VIN_POS" direction="left" connectsTo={["C_in.pin1"]} />
       <port name="VIN_NEG" direction="left" connectsTo={["C_in.pin2"]} />
@@ -30,94 +32,94 @@ export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:M
       <port name="GND_SEC" direction="right" connectsTo={["C19.pin2"]} />
 
       {/* Input Filtering */}
-      <capacitor name="C_in" capacitance="10uF" voltageRating="450V" footprint="1206" schX={2} schY={5} />
+      <capacitor name="C_in" pcbX="-5.00mm" pcbY="-22.00mm" pcbRotation={0.0} capacitance="10uF" voltageRating="450V" footprint="1206" schX={2} schY={5} />
 
       {/* Startup resistors */}
-      <resistor name="R_startup1" resistance="2M" footprint="0603" schX={5} schY={5} />
-      <resistor name="R_startup2" resistance="2M" footprint="0603" schX={5} schY={7} />
-      <resistor name="R_startup3" resistance="2M" footprint="0603" schX={5} schY={9} />
+      <resistor name="R_startup1" pcbX="-1.50mm" pcbY="-22.00mm" pcbRotation={0.0} layer="bottom" resistance="2M" footprint="0603" schX={5} schY={5} />
+      <resistor name="R_startup2" pcbX="2.00mm" pcbY="-22.00mm" pcbRotation={0.0} layer="bottom" resistance="2M" footprint="0603" schX={5} schY={7} />
+      <resistor name="R_startup3" pcbX="5.50mm" pcbY="-22.00mm" pcbRotation={0.0} layer="bottom" resistance="2M" footprint="0603" schX={5} schY={9} />
 
       {/* Transformer T1 */}
-      <Transformer name="T1" schX={10} schY={10} />
+      <Transformer name="T1" pcbX="2.00mm" pcbY="-11.00mm" pcbRotation={0.0} schX={10} schY={10} />
 
       {/* Primary Side Active Components */}
-      <UCC287506DBVR name="U1" schX={8} schY={15} />
-      <capacitor name="C_fb_filter" capacitance="1nF" footprint="0603" schX={8} schY={17} />
-      <IPA65R400CE name="Q1" schX={12} schY={5} />
+      <UCC287506DBVR name="U1" pcbX="-17.44mm" pcbY="-11.96mm" pcbRotation={0.0} layer="bottom" schX={8} schY={15} />
+      <capacitor name="C_fb_filter" pcbX="-17.00mm" pcbY="-9.00mm" pcbRotation={0.0} layer="bottom" capacitance="1nF" footprint="0603" schX={8} schY={17} maxDecouplingTraceLength={100} />
+      <IPA65R400CE name="Q1" pcbX="-12.00mm" pcbY="-10.475mm" pcbRotation={90.0} schX={12} schY={5} />
 
       {/* Snubber Circuit */}
-      <diode name="D1" footprint="SOD123" schX={12} schY={9} />
-      <resistor name="R6" resistance="100k" footprint="0603" schX={14} schY={9} />
-      <capacitor name="C5" capacitance="330pF" footprint="0603" schX={14} schY={7} />
-      <resistor name="R_snub_series" resistance="22" footprint="0603" schX={12} schY={7} />
+      <diode name="D1" pcbX="-16.50mm" pcbY="-2.74mm" pcbRotation={0.0} layer="bottom" footprint="SOD123" schX={12} schY={9} />
+      <resistor name="R6" pcbX="-8.99mm" pcbY="-3.30mm" pcbRotation={0.0} layer="bottom" resistance="100k" footprint="0603" schX={14} schY={9} />
+      <capacitor name="C5" pcbX="-4.00mm" pcbY="-1.42mm" pcbRotation={0.0} layer="bottom" capacitance="330pF" footprint="0603" schX={14} schY={7} maxDecouplingTraceLength={100} />
+      <resistor name="R_snub_series" pcbX="-12.26mm" pcbY="-3.30mm" pcbRotation={0.0} layer="bottom" resistance="22" footprint="0603" schX={12} schY={7} />
 
       {/* Primary Current Sense */}
-      <resistor name="R15" resistance="0.390" footprint="1206" schX={13} schY={3} />
-      <resistor name="R11" resistance="1k" footprint="0603" schX={10} schY={13} />
-      <capacitor name="C8" capacitance="22pF" footprint="0603" schX={10} schY={16} />
+      <resistor name="R15" pcbX="-17.68mm" pcbY="-18.96mm" pcbRotation={0.0} layer="bottom" resistance="0.390" footprint="1206" schX={13} schY={3} />
+      <resistor name="R11" pcbX="-17.70mm" pcbY="-21.11mm" pcbRotation={0.0} layer="bottom" resistance="1k" footprint="0603" schX={10} schY={13} />
+      <capacitor name="C8" pcbX="-15.74mm" pcbY="-22.80mm" pcbRotation={0.0} layer="bottom" capacitance="22pF" footprint="0603" schX={10} schY={16} maxDecouplingTraceLength={100} />
 
       {/* Gate Drive */}
-      <resistor name="R14" resistance="22" footprint="0603" schX={12} schY={14} />
-      <resistor name="R13" resistance="10k" footprint="0603" schX={8} schY={9} />
+      <resistor name="R14" pcbX="-17.00mm" pcbY="-15.00mm" pcbRotation={0.0} layer="bottom" resistance="22" footprint="0603" schX={12} schY={14} />
+      <resistor name="R13" pcbX="-12.00mm" pcbY="-19.17mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0603" schX={8} schY={9} />
       <trace name="tr_pri_sw_r13_gnd" from=".R13 .pin2" to=".U1 .GND" />
 
       {/* Auxiliary Power */}
-      <diode name="D2" footprint="SOD123" schX={3} schY={21} />
-      <resistor name="R7" resistance="4.99" footprint="0603" schX={5} schY={19} rotation={180} />
-      <capacitor name="C6" capacitance="1uF" footprint="0603" schX={3} schY={13} />
-      <capacitor name="C7" capacitance="47uF" footprint="0603" schX={3} schY={17} />
-      <diode name="D_ZD1" zenerVoltage="33V" footprint="SOD123" schX={3} schY={19} />
+      <diode name="D2" pcbX="-16.50mm" pcbY="-0.22mm" pcbRotation={0.0} layer="bottom" footprint="SOD123" schX={3} schY={21} />
+      <resistor name="R7" pcbX="-16.50mm" pcbY="1.96mm" pcbRotation={0.0} layer="bottom" resistance="4.99" footprint="0603" schX={5} schY={19} rotation={180} />
+      <capacitor name="C6" pcbX="-12.00mm" pcbY="0.50mm" pcbRotation={0.0} layer="bottom" capacitance="1uF" footprint="0603" schX={3} schY={13} maxDecouplingTraceLength={100} />
+      <capacitor name="C7" pcbX="-8.00mm" pcbY="0.50mm" pcbRotation={0.0} layer="bottom" capacitance="47uF" footprint="0603" schX={3} schY={17} maxDecouplingTraceLength={100} />
+      <diode name="D_ZD1" pcbX="-12.75mm" pcbY="-16.99mm" pcbRotation={0.0} layer="bottom" zenerVoltage="33V" footprint="SOD123" schX={3} schY={19} />
       
       {/* Fault Divider & OVP */}
-      <resistor name="R8" resistance="2M" footprint="0603" schX={0} schY={15} rotation={90} />
-      <resistor name="R9" resistance="2M" footprint="0603" schX={2} schY={15} rotation={90} />
-      <resistor name="R_flt_bulk" resistance="2M" footprint="0603" schX={3} schY={18} rotation={90} />
-      <resistor name="R10" resistance="100k" footprint="0603" schX={3} schY={24} rotation={90} />
-      <resistor name="R_ovp" resistance="100k" footprint="0603" schX={5} schY={13} />
+      <resistor name="R8" pcbX="-12.00mm" pcbY="0.50mm" pcbRotation={0.0} resistance="2M" footprint="0603" schX={0} schY={15} rotation={90} />
+      <resistor name="R9" pcbX="-8.00mm" pcbY="1.73mm" pcbRotation={0.0} resistance="2M" footprint="0603" schX={2} schY={15} rotation={90} />
+      <resistor name="R_flt_bulk" pcbX="-4.00mm" pcbY="0.50mm" pcbRotation={0.0} layer="bottom" resistance="2M" footprint="0603" schX={3} schY={18} rotation={90} />
+      <resistor name="R10" pcbX="-6.03mm" pcbY="-0.03mm" pcbRotation={0.0} resistance="100k" footprint="0603" schX={3} schY={24} rotation={90} />
+      <resistor name="R_ovp" pcbX="-16.86mm" pcbY="-5.00mm" pcbRotation={0.0} layer="bottom" resistance="100k" footprint="0603" schX={5} schY={13} />
 
       {/* Optocoupler */}
-      <FODM217AR2 name="U2" schX={15} schY={15} />
+      <FODM217AR2 name="U2" pcbX="-0.09mm" pcbY="0.00mm" pcbRotation={90.0} schX={15} schY={15} />
 
       {/* Secondary Rectifier & Output Caps */}
-      <SBR20U150CT name="D3" schX={18} schY={10} />
-      <capacitor name="C9" capacitance="4.7uF" footprint="1206" schX={20} schY={8} />
-      <capacitor name="C10" capacitance="4.7uF" footprint="1206" schX={20} schY={6} />
-      <capacitor name="C11" capacitance="470uF" footprint="0603" schX={20} schY={12} />
+      <SBR20U150CT name="D3" pcbX="17.01mm" pcbY="-0.43mm" pcbRotation={0.0} schX={18} schY={10} />
+      <capacitor name="C9" pcbX="16.00mm" pcbY="-22.00mm" pcbRotation={0.0} capacitance="4.7uF" footprint="1206" schX={20} schY={8} />
+      <capacitor name="C10" pcbX="21.50mm" pcbY="-22.00mm" pcbRotation={0.0} capacitance="4.7uF" footprint="1206" schX={20} schY={6} />
+      <capacitor name="C11" pcbX="17.00mm" pcbY="-22.00mm" pcbRotation={0.0} layer="bottom" capacitance="470uF" footprint="0603" schX={20} schY={12} />
 
       {/* Output LC Filter */}
-      <inductor name="L3" inductance="1uH" footprint="0603" schX={22} schY={13} />
-      <capacitor name="C13" capacitance="470uF" footprint="0603" schX={24} schY={13} />
-      <capacitor name="C14" capacitance="4.7uF" footprint="0603" schX={24} schY={15} />
-      <resistor name="R_filter_51" resistance="51" footprint="0603" schX={24} schY={17} />
+      <inductor name="L3" pcbX="13.00mm" pcbY="-4.05mm" pcbRotation={0.0} inductance="1uH" footprint="0603" schX={22} schY={13} />
+      <capacitor name="C13" pcbX="13.00mm" pcbY="-4.05mm" pcbRotation={0.0} layer="bottom" capacitance="470uF" footprint="0603" schX={24} schY={13} />
+      <capacitor name="C14" pcbX="13.00mm" pcbY="-6.00mm" pcbRotation={0.0} layer="bottom" capacitance="4.7uF" footprint="0603" schX={24} schY={15} />
+      <resistor name="R_filter_51" pcbX="13.00mm" pcbY="-8.50mm" pcbRotation={0.0} layer="bottom" resistance="51" footprint="0603" schX={24} schY={17} />
 
       {/* D3 Snubber */}
-      <resistor name="R_snubber_d3" resistance="100" footprint="0603" schX={18} schY={8} />
-      <capacitor name="C_snubber_d3" capacitance="470pF" footprint="0603" schX={18} schY={6} />
+      <resistor name="R_snubber_d3" pcbX="9.73mm" pcbY="0.00mm" pcbRotation={0.0} layer="bottom" resistance="100" footprint="0603" schX={18} schY={8} />
+      <capacitor name="C_snubber_d3" pcbX="12.50mm" pcbY="4.05mm" pcbRotation={0.0} layer="bottom" capacitance="470pF" footprint="0603" schX={18} schY={6} />
 
       {/* Voltage Feedback */}
-      <ATL431LIBQDBZR name="U3" schX={18} schY={20} />
-      <resistor name="R21" resistance="38.3k" footprint="0603" schX={18} schY={22} />
-      <resistor name="R24" resistance="10k" footprint="0603" schX={18} schY={24} />
-      <resistor name="R_led" resistance="10k" footprint="0603" schX={15} schY={23} />
-      <resistor name="R23" resistance="133k" footprint="0603" schX={15} schY={22} />
-      <capacitor name="C15" capacitance="680pF" footprint="0603" schX={15} schY={24} />
-      <capacitor name="C_feedback_new" capacitance="56pF" footprint="0603" schX={20} schY={23} />
-      <resistor name="R_feedback_new" resistance="2.49k" footprint="0603" schX={20} schY={22} />
+      <ATL431LIBQDBZR name="U3" pcbX="17.03mm" pcbY="-11.85mm" pcbRotation={0.0} layer="bottom" schX={18} schY={20} />
+      <resistor name="R21" pcbX="13.00mm" pcbY="-16.00mm" pcbRotation={0.0} layer="bottom" resistance="38.3k" footprint="0603" schX={18} schY={22} />
+      <resistor name="R24" pcbX="13.00mm" pcbY="-18.50mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0603" schX={18} schY={24} />
+      <resistor name="R_led" pcbX="17.00mm" pcbY="-14.65mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0603" schX={15} schY={23} />
+      <resistor name="R23" pcbX="13.00mm" pcbY="-20.87mm" pcbRotation={0.0} layer="bottom" resistance="133k" footprint="0603" schX={15} schY={22} />
+      <capacitor name="C15" pcbX="17.00mm" pcbY="-17.00mm" pcbRotation={0.0} layer="bottom" capacitance="680pF" footprint="0603" schX={15} schY={24} />
+      <capacitor name="C_feedback_new" pcbX="17.00mm" pcbY="-19.50mm" pcbRotation={0.0} layer="bottom" capacitance="56pF" footprint="0603" schX={20} schY={23} />
+      <resistor name="R_feedback_new" pcbX="20.50mm" pcbY="-4.05mm" pcbRotation={0.0} layer="bottom" resistance="2.49k" footprint="0603" schX={20} schY={22} />
 
       {/* Derived Rails - 5V */}
-      <L78L05ACD13TR name="U4" schX={28} schY={10} />
-      <capacitor name="C_5v_1" capacitance="10uF" footprint="0603" schX={26} schY={13} />
-      <capacitor name="C_5v_2" capacitance="10uF" footprint="0603" schX={30} schY={13} />
+      <L78L05ACD13TR name="U4" pcbX="18.49mm" pcbY="-7.50mm" pcbRotation={0.0} schX={28} schY={10} />
+      <capacitor name="C_5v_1" pcbX="13.00mm" pcbY="-11.00mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" footprint="0603" schX={26} schY={13} maxDecouplingTraceLength={100} />
+      <capacitor name="C_5v_2" pcbX="13.00mm" pcbY="-13.50mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" footprint="0603" schX={30} schY={13} maxDecouplingTraceLength={100} />
 
       {/* Derived Rails - 3.3V */}
-      <LM1117S_3_3 name="U5" schX={28} schY={15} />
-      <capacitor name="C16" capacitance="10uF" footprint="0603" schX={26} schY={16} />
-      <capacitor name="C17" capacitance="10uF" footprint="0603" schX={30} schY={15} />
+      <LM1117S_3_3 name="U5" pcbX="18.71mm" pcbY="-16.50mm" pcbRotation={0.0} schX={28} schY={15} />
+      <capacitor name="C16" pcbX="22.00mm" pcbY="-11.00mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" footprint="0603" schX={26} schY={16} maxDecouplingTraceLength={100} />
+      <capacitor name="C17" pcbX="22.00mm" pcbY="-13.00mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" footprint="0603" schX={30} schY={15} maxDecouplingTraceLength={100} />
 
       {/* Derived Rails - 1.2V */}
-      <TLV70012DDCR name="U6" schX={28} schY={20} />
-      <capacitor name="C18" capacitance="1uF" footprint="0603" schX={26} schY={20} />
-      <capacitor name="C19" capacitance="1uF" footprint="0603" schX={30} schY={20} />
+      <TLV70012DDCR name="U6" pcbX="10.14mm" pcbY="-21.94mm" pcbRotation={0.0} schX={28} schY={20} />
+      <capacitor name="C18" pcbX="13.50mm" pcbY="-22.63mm" pcbRotation={0.0} layer="bottom" capacitance="1uF" footprint="0603" schX={26} schY={20} maxDecouplingTraceLength={100} />
+      <capacitor name="C19" pcbX="20.50mm" pcbY="-18.50mm" pcbRotation={0.0} layer="bottom" capacitance="1uF" footprint="0603" schX={30} schY={20} maxDecouplingTraceLength={100} />
 
       {/* ================= NETS & CONNECTIONS ================= */}
 

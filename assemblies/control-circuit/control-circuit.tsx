@@ -1,5 +1,5 @@
-import { MicrocontrollerModule } from "./microcontroller-module/Workspace/microcontroller-module"
-import { LowVoltagePowerSupply } from "./low-voltage-power-supply/Workspace/low-voltage-power-supply"
+import { MicrocontrollerModule } from "../../modules/microcontroller-module/microcontroller-module"
+import { LowVoltagePowerSupply } from "../../modules/low-voltage-power-supply/low-voltage-power-supply"
 
 interface ModuleProps {
   name?: string;
@@ -11,20 +11,20 @@ interface ModuleProps {
 export const ControlCircuit = ({ name, schX, schY, showAsSchematicBox }: ModuleProps) => {
   return (
     // <group name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
-      <board width="50mm" height="50mm" routingDisabled={true}>
+      <board width="50mm" height="50mm" routeRemaining={true}>
         {/* 1. Module Instantiation */}
         <LowVoltagePowerSupply name="lvps" schX={0} schY={0} showAsSchematicBox={true} />
         <MicrocontrollerModule name="mcu" schX={5} schY={0} showAsSchematicBox={true} />
 
         {/* 2. Pin Header Connectors */}
         {/* Power Input Connector (J_PWR_IN) */}
-        <pinheader name="J_PWR_IN" pinCount={2} schX={-3} schY={0} />
+        <pinheader name="J_PWR_IN" pcbX="-11.00mm" pcbY="-22.00mm" pcbRotation={0.0} pinCount={2} schX={-3} schY={0} />
         
         {/* Main System Interface (J_SYSTEM) */}
-        <pinheader name="J_SYSTEM" pinCount={15} schX={-3} schY={-3} />
+        <pinheader name="J_SYSTEM" pcbX="-21.50mm" pcbY="2.00mm" pcbRotation={90.0} pinCount={15} schX={-3} schY={-3} />
 
         {/* Debug Connector (J_DEBUG) */}
-        <pinheader name="J_DEBUG" pinCount={4} schX={-3} schY={2} />
+        <pinheader name="J_DEBUG" pcbX="10.00mm" pcbY="22.00mm" pcbRotation={0.0} pinCount={4} schX={-3} schY={2} />
 
         {/* 3. Inter-Module Routing (Power & Ground) */}
         <trace name="t_v3v3_link" path={[".lvps .VOUT_3V3", ".mcu .3V3"]} />
