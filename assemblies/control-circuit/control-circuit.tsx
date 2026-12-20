@@ -1,5 +1,5 @@
-import { MicrocontrollerModule } from "./microcontroller-module/Workspace/microcontroller-module"
-import { LowVoltagePowerSupply } from "./low-voltage-power-supply/Workspace/low-voltage-power-supply"
+import { MicrocontrollerModule } from "../../modules/microcontroller-module/microcontroller-module"
+import { LowVoltagePowerSupply } from "../../modules/low-voltage-power-supply/low-voltage-power-supply"
 
 interface ModuleProps {
   name?: string;
@@ -11,30 +11,30 @@ interface ModuleProps {
 export const ControlCircuit = ({ name, schX, schY, showAsSchematicBox }: ModuleProps) => {
   return (
     // <group name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
-      <board width="50mm" height="50mm" routingDisabled={true}>
+      <board width="50mm" height="50mm" routeRemaining={true}>
         {/* 1. Module Instantiation */}
         <LowVoltagePowerSupply name="lvps" schX={0} schY={0} showAsSchematicBox={true} />
         <MicrocontrollerModule name="mcu" schX={5} schY={0} showAsSchematicBox={true} />
 
         {/* 2. Pin Header Connectors */}
         {/* Power Input Connector (J_PWR_IN) */}
-        <pinheader name="J_PWR_IN" pinCount={2} schX={-3} schY={0} />
+        <pinheader name="J_PWR_IN" pcbX="-11.00mm" pcbY="-22.00mm" pcbRotation={0.0} pinCount={2} schX={-3} schY={0} />
         
         {/* Main System Interface (J_SYSTEM) */}
-        <pinheader name="J_SYSTEM" pinCount={15} schX={-3} schY={-3} />
+        <pinheader name="J_SYSTEM" pcbX="-21.50mm" pcbY="2.00mm" pcbRotation={90.0} pinCount={15} schX={-3} schY={-3} />
 
         {/* Debug Connector (J_DEBUG) */}
-        <pinheader name="J_DEBUG" pinCount={4} schX={-3} schY={2} />
+        <pinheader name="J_DEBUG" pcbX="10.00mm" pcbY="22.00mm" pcbRotation={0.0} pinCount={4} schX={-3} schY={2} />
 
         {/* 3. Inter-Module Routing (Power & Ground) */}
         <trace name="t_v3v3_link" path={[".lvps .VOUT_3V3", ".mcu .3V3"]} />
-        <trace name="t_gnd_link" path={[".lvps .SEC_GND", ".mcu .GND"]} />
+        <trace name="t_gnd_link" path={[".lvps .GND_SEC", ".mcu .GND"]} />
 
         {/* 4. External Connectivity (Module to Header Traces) */}
         
         {/* Power Input Header Traces */}
-        <trace name="t_vin_p" path={[".lvps .VIN_P", ".J_PWR_IN .pin1"]} />
-        <trace name="t_pri_gnd" path={[".lvps .PRI_GND", ".J_PWR_IN .pin2"]} />
+        <trace name="t_vin_p" path={[".lvps .VIN_POS", ".J_PWR_IN .pin1"]} />
+        <trace name="t_pri_gnd" path={[".lvps .VIN_NEG", ".J_PWR_IN .pin2"]} />
 
         {/* System Interface Header Traces (Power Rails) */}
         <trace name="t_vout_12v" path={[".lvps .VOUT_12V", ".J_SYSTEM .pin1"]} />
@@ -52,7 +52,7 @@ export const ControlCircuit = ({ name, schX, schY, showAsSchematicBox }: ModuleP
         <trace name="t_spi_miso" path={[".mcu .SPI_MISO", ".J_SYSTEM .pin11"]} />
         <trace name="t_spi_mosi" path={[".mcu .SPI_MOSI", ".J_SYSTEM .pin12"]} />
         <trace name="t_spi_cs" path={[".mcu .SPI_CS", ".J_SYSTEM .pin13"]} />
-        <trace name="t_system_gnd" path={[".lvps .SEC_GND", ".J_SYSTEM .pin14"]} />
+        <trace name="t_system_gnd" path={[".lvps .GND_SEC", ".J_SYSTEM .pin14"]} />
         <trace name="t_nfault" path={[".mcu .NFAULT", ".J_SYSTEM .pin15"]} />
 
         {/* Debug Header Traces */}

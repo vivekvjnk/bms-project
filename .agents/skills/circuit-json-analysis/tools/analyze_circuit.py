@@ -82,8 +82,12 @@ def analyze_circuit(filepath):
     for i in range(len(pastes)):
         for j in range(i + 1, len(pastes)):
             p1, p2 = pastes[i], pastes[j]
-            r1 = get_rect({'x': p1.get('x', 0), 'y': p1.get('y', 0)}, p1['width'], p1['height'])
-            r2 = get_rect({'x': p2.get('x', 0), 'y': p2.get('y', 0)}, p2['width'], p2['height'])
+            w1 = p1.get('width', p1.get('radius', 0.5) * 2)
+            h1 = p1.get('height', p1.get('radius', 0.5) * 2)
+            w2 = p2.get('width', p2.get('radius', 0.5) * 2)
+            h2 = p2.get('height', p2.get('radius', 0.5) * 2)
+            r1 = get_rect({'x': p1.get('x', 0), 'y': p1.get('y', 0)}, w1, h1)
+            r2 = get_rect({'x': p2.get('x', 0), 'y': p2.get('y', 0)}, w2, h2)
             if check_rect_overlap(r1, r2):
                 report["overlap_issues"].append({
                     "category": "solder_paste_overlap",

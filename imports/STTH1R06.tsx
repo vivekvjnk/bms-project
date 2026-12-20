@@ -8,8 +8,8 @@ export const STTH1R06 = (props: DiodeProps) => {
       name={name}
       schematicSymbol="diode_right"
       pinLabels={{
-        pin1: ["anode"],
-        pin2: ["cathode"]
+        pin1: ["cathode"],
+        pin2: ["anode"]
       }}
       supplierPartNumbers={{
         "jlcpcb": [
@@ -18,8 +18,8 @@ export const STTH1R06 = (props: DiodeProps) => {
       }}
       manufacturerPartNumber="STTH1R06"
       footprint={<footprint>
-        <platedhole  portHints={["pin1","anode"]} pcbX="4.350004mm" pcbY="0mm" outerDiameter="1.7999964mm" holeDiameter="1.0499852mm" shape="circle" />
-<platedhole  portHints={["pin2","cathode"]} pcbX="-4.350004mm" pcbY="0mm" outerDiameter="1.7999964mm" holeDiameter="1.0499852mm" shape="circle" />
+        <platedhole  portHints={["pin1","cathode"]} pcbX="4.350004mm" pcbY="0mm" outerDiameter="1.7999964mm" holeDiameter="1.0499852mm" shape="circle" />
+<platedhole  portHints={["pin2","anode"]} pcbX="-4.350004mm" pcbY="0mm" outerDiameter="1.7999964mm" holeDiameter="1.0499852mm" shape="circle" />
 <silkscreenpath route={[{"x":-2.7940000000000964,"y":1.3999972000000298},{"x":-2.921000000000049,"y":1.3999972000000298}]} />
 <silkscreenpath route={[{"x":-2.921000000000049,"y":-1.3970000000000482},{"x":-2.921000000000049,"y":1.3999972000000298}]} />
 <silkscreenpath route={[{"x":-2.6670000000001437,"y":-1.3970000000000482},{"x":-2.921000000000049,"y":-1.3970000000000482}]} />

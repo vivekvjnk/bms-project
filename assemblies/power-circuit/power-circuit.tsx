@@ -1,8 +1,8 @@
-import { BmsMonitorModule } from "bms-monitor-module/Workspace/bms-monitor-module";
-import { CommunicationBridge } from "communication-bridge/Workspace/communication-bridge";
-import { CurrentSensing } from "current-sensing/Workspace/current-sensing";
-import { HighVoltagePowerSupply } from "high-voltage-power-supply/Workspace/high-voltage-power-supply";
-import { SwitchingCircuit } from "switching_circuit/Workspace/switching_circuit";
+import { BmsMonitorModule } from "../../modules/bms-monitor-module/bms-monitor-module";
+import { CommunicationBridge } from "../../modules/communication-bridge/communication-bridge";
+import { CurrentSensing } from "../../modules/current-sensing/current-sensing";
+import { HighVoltagePowerSupply } from "../../modules/high-voltage-power-supply/high-voltage-power-supply";
+import { SwitchingCircuit } from "../../modules/switching_circuit/switching_circuit";
 
 /**
  * power-circuit
@@ -16,7 +16,7 @@ import { SwitchingCircuit } from "switching_circuit/Workspace/switching_circuit"
  */
 export const PowerCircuit = () => {
   return (
-    <board width="100mm" height="100mm" routingDisabled={true}>
+    <board width="100mm" height="100mm" routingDisabled={false} autorouter="auto-local" routeRemaining={true}>
       {/* 1. Module Instantiation */}
       <BmsMonitorModule 
         name="BMM" 
@@ -53,21 +53,21 @@ export const PowerCircuit = () => {
 
       {/* Dedicated High-Voltage / High-Current Connectors */}
       <pinheader 
-        name="J_HV_POS" 
+        name="J_HV_POS" pcbX="46.00mm" pcbY="36.00mm" pcbRotation={0.0} 
         pinCount={1} 
         pinLabels={["HV_BUS_POS"]} 
         schX={-8} 
         schY={-4} 
       />
       <pinheader 
-        name="J_HV_NEG" 
+        name="J_HV_NEG" pcbX="46.00mm" pcbY="-36.00mm" pcbRotation={0.0} 
         pinCount={1} 
         pinLabels={["HV_BUS_NEG"]} 
         schX={-8} 
         schY={-6} 
       />
       <pinheader 
-        name="J_PACK_NEG" 
+        name="J_PACK_NEG" pcbX="46.00mm" pcbY="0.00mm" pcbRotation={0.0} 
         pinCount={1} 
         pinLabels={["PACK_NEG"]} 
         schX={10} 
@@ -77,7 +77,7 @@ export const PowerCircuit = () => {
       
       {/* Connector for Control Circuit (MCU & LVPS) */}
       <pinheader
-        name="J_CTRL"
+        name="J_CTRL" pcbX="-46.00mm" pcbY="26.99mm" pcbRotation={90.0}
         pinCount={13}
         pinLabels={[
           "BAT_12V", "VIO_3V3", "GND_LV", 
@@ -91,7 +91,7 @@ export const PowerCircuit = () => {
 
       {/* Connector for Battery Stack Cell Taps (0-16) */}
       <pinheader
-        name="J_CELLS"
+        name="J_CELLS" pcbX="-21.91mm" pcbY="-46.00mm" pcbRotation={0.0}
         pinCount={17}
         pinLabels={Array.from({ length: 17 }).map((_, i) => `CELL_TAP_${i}`)}
         schX={-5}
@@ -100,7 +100,7 @@ export const PowerCircuit = () => {
 
       {/* Connector for Thermistor Sensors (8x NTC + VREF + GND) */}
       <pinheader
-        name="J_NTC"
+        name="J_NTC" pcbX="-46.00mm" pcbY="-30.80mm" pcbRotation={90.0}
         pinCount={10}
         pinLabels={[
           "NTC_CH1", "NTC_CH2", "NTC_CH3", "NTC_CH4", 
@@ -118,17 +118,17 @@ export const PowerCircuit = () => {
       <trace name="t_hv_pos" path={["J_HV_POS.pin1", "HVPS.HV_IN_POS"]} />
       
       {/* Common HV Negative Return / System HV Reference */}
-      <trace name="t_hv_neg_1" path={["J_HV_NEG.pin1", "HVPS.HV_IN_NEG"]} />
-      <trace name="t_hv_neg_2" path={["HVPS.HV_IN_NEG", "SWC.BAT_NEG"]} />
+      <trace name="t_hv_neg_1" path={["J_HV_NEG.pin1", "SWC.BAT_NEG"]} thickness="2.5mm" />
+      <trace name="t_hv_neg_2" path={["SWC.BAT_NEG", "HVPS.HV_IN_NEG"]} />
       <trace name="t_hv_neg_3" path={["SWC.BAT_NEG", "SWC.GND_B"]} />
       <trace name="t_hv_neg_4" path={["SWC.GND_B", "CS.GND1"]} />
       <trace name="t_hv_neg_5" path={["CS.GND1", "BMM.CELL_TAP_0"]} />
       
       {/* Isolated 5V Rail for Current Sensing Hot-side */}
-      <trace name="t_vdd1_iso" path={["HVPS.VDD1", "CS.VDD1"]} />
+      <trace name="t_vdd1_iso" path={["HVPS.VDD1_5V", "CS.VDD1"]} />
       
       {/* Gate Drive Supply */}
-      <trace name="t_vdd12v_iso" path={["HVPS.VDD12V", "SWC.VDD_12V"]} />
+      <trace name="t_vdd12v_iso" path={["HVPS.VDD_12V_GATE", "SWC.VDD_12V_GATE"]} />
 
       {/* Logic Power Rails (Shared with Communication Bridge and Current Sense Cold-side) */}
       <trace name="t_bat_12v" path={["J_CTRL.pin1", "CB.BAT"]} />
@@ -139,7 +139,7 @@ export const PowerCircuit = () => {
       <trace name="t_gnd_lv_3" path={["CS.GND2", "SWC.GND_LV"]} />
 
       {/* Pack Return */}
-      <trace name="t_pack_neg" path={["SWC.PACK_NEG", "J_PACK_NEG.pin1"]} />
+      <trace name="t_pack_neg" path={["SWC.PACK_NEG", "J_PACK_NEG.pin1"]} thickness="2.5mm" />
 
       {/* --- Signal Interconnects --- */}
       
@@ -176,8 +176,6 @@ export const PowerCircuit = () => {
       {/* Switching Circuit Breakouts */}
       <trace name="t_swc_ctrl_chg" path={["SWC.CTRL_CHG", "J_CTRL.pin9"]} />
       <trace name="t_swc_ctrl_dsg" path={["SWC.CTRL_DSG", "J_CTRL.pin10"]} />
-      <trace name="t_swc_stat_chg" path={["SWC.STAT_CHG", "J_CTRL.pin11"]} />
-      <trace name="t_swc_stat_dsg" path={["SWC.STAT_DSG", "J_CTRL.pin12"]} />
 
       {/* System Fault Indicator */}
       <trace name="t_cb_nfault" path={["CB.NFAULT", "J_CTRL.pin13"]} />
