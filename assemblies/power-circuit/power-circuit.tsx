@@ -16,7 +16,7 @@ import { SwitchingCircuit } from "../../modules/switching_circuit/switching_circ
  */
 export const PowerCircuit = () => {
   return (
-    <board width="100mm" height="100mm" routingDisabled={true}>
+    <board width="100mm" height="100mm" routingDisabled={false} autorouter="auto-local" routeRemaining={true}>
       {/* 1. Module Instantiation */}
       <BmsMonitorModule 
         name="BMM" 
@@ -118,8 +118,8 @@ export const PowerCircuit = () => {
       <trace name="t_hv_pos" path={["J_HV_POS.pin1", "HVPS.HV_IN_POS"]} />
       
       {/* Common HV Negative Return / System HV Reference */}
-      <trace name="t_hv_neg_1" path={["J_HV_NEG.pin1", "HVPS.HV_IN_NEG"]} />
-      <trace name="t_hv_neg_2" path={["HVPS.HV_IN_NEG", "SWC.BAT_NEG"]} />
+      <trace name="t_hv_neg_1" path={["J_HV_NEG.pin1", "SWC.BAT_NEG"]} thickness="2.5mm" />
+      <trace name="t_hv_neg_2" path={["SWC.BAT_NEG", "HVPS.HV_IN_NEG"]} />
       <trace name="t_hv_neg_3" path={["SWC.BAT_NEG", "SWC.GND_B"]} />
       <trace name="t_hv_neg_4" path={["SWC.GND_B", "CS.GND1"]} />
       <trace name="t_hv_neg_5" path={["CS.GND1", "BMM.CELL_TAP_0"]} />
@@ -139,7 +139,7 @@ export const PowerCircuit = () => {
       <trace name="t_gnd_lv_3" path={["CS.GND2", "SWC.GND_LV"]} />
 
       {/* Pack Return */}
-      <trace name="t_pack_neg" path={["SWC.PACK_NEG", "J_PACK_NEG.pin1"]} />
+      <trace name="t_pack_neg" path={["SWC.PACK_NEG", "J_PACK_NEG.pin1"]} thickness="2.5mm" />
 
       {/* --- Signal Interconnects --- */}
       

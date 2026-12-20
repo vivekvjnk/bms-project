@@ -119,6 +119,8 @@ def main():
         'CS': os.path.join(root_dir, 'modules', 'current-sensing', 'current-sensing.tsx'),
         'HVPS': os.path.join(root_dir, 'modules', 'high-voltage-power-supply', 'high-voltage-power-supply.tsx'),
         'SWC': os.path.join(root_dir, 'modules', 'switching_circuit', 'switching_circuit.tsx'),
+        'lvps': os.path.join(root_dir, 'modules', 'low-voltage-power-supply', 'low-voltage-power-supply.tsx'),
+        'mcu': os.path.join(root_dir, 'modules', 'microcontroller-module', 'microcontroller-module.tsx'),
     }
 
     file_placements: Dict[str, Dict[str, Any]] = {}
@@ -150,7 +152,13 @@ def main():
             print(res.stderr or res.stdout)
             sys.exit(1)
 
-        compiled_json_path = os.path.join(cwd, 'dist', 'assemblies', 'power-circuit', 'power-circuit', 'circuit.json')
+        assembly_name = os.path.splitext(os.path.basename(args.assembly_tsx))[0]
+        compiled_json_path = os.path.join(cwd, 'dist', 'assemblies', assembly_name, assembly_name, 'circuit.json')
+        if not os.path.exists(compiled_json_path):
+            # Fallback to general dist search
+            candidate = os.path.join(cwd, 'dist', assembly_name, 'circuit.json')
+            if os.path.exists(candidate):
+                compiled_json_path = candidate
         if not os.path.exists(compiled_json_path):
             print(f"[!] Compiled JSON not found at {compiled_json_path}")
             sys.exit(1)

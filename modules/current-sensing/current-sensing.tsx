@@ -22,15 +22,15 @@ export const CurrentSensing = ({ name, schX, schY, showAsSchematicBox }:ModulePr
   return (
     <subcircuit exposeNets name={name} pcbX="0mm" pcbY="0mm" showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
       {/* High-Voltage (HV) Side Ports */}
-      <port name="SRP_IN" direction="left" connectsTo={["R1.pin1"]} />
-      <port name="SRN_IN" direction="left" connectsTo={["R2.pin1"]} />
-      <port name="VDD1" direction="left" connectsTo={["U2.pin1", "C7.pin1", "C10.pin1"]} />
-      <port name="GND1" direction="left" connectsTo={["U2.pin4", "C7.pin2", "C10.pin2", "C4.pin2", "C8.pin2"]} />
+      <port name="SRP_IN" direction="left" connectsTo="R1.pin1" />
+      <port name="SRN_IN" direction="left" connectsTo="R2.pin1" />
+      <port name="VDD1" direction="left" connectsTo="U2.pin1" />
+      <port name="GND1" direction="left" connectsTo="U2.pin4" />
 
       {/* Low-Voltage (LV) Side Ports */}
-      <port name="ISOLATED_CURR_OUT" direction="right" connectsTo={["U3.pin1"]} />
-      <port name="VDD2" direction="right" connectsTo={["U2.pin8", "U3.pin5", "C9.pin1", "C11.pin1"]} />
-      <port name="GND2" direction="right" connectsTo={["U2.pin5", "U3.pin2", "C9.pin2", "C11.pin2"]} />
+      <port name="ISOLATED_CURR_OUT" direction="right" connectsTo="U3.pin1" />
+      <port name="VDD2" direction="right" connectsTo="U2.pin8" />
+      <port name="GND2" direction="right" connectsTo="U2.pin5" />
 
       {/* U2: Precision Isolated Amplifier */}
       <AMC1301DWVR
@@ -66,12 +66,12 @@ export const CurrentSensing = ({ name, schX, schY, showAsSchematicBox }:ModulePr
       <capacitor name="C8" pcbX="5.93mm" pcbY="-13.31mm" pcbRotation={-90.0} layer="bottom" capacitance="100pF" footprint="0603" schX="-3.33mm" schY="3mm" />
 
       {/* HV Side Bypass Capacitors */}
-      <capacitor name="C7" pcbX="-8.45mm" pcbY="-3.91mm" pcbRotation={90.0} layer="bottom" capacitance="0.1uF" footprint="0603" schX="-1mm" schY="-2.5mm" />
-      <capacitor name="C10" pcbX="-10.11mm" pcbY="-3.95mm" pcbRotation={90.0} layer="bottom" capacitance="1.0uF" footprint="0603" schX="-2mm" schY="-2.5mm" />
+      <capacitor name="C7" pcbX="-8.45mm" pcbY="-3.91mm" pcbRotation={90.0} layer="bottom" capacitance="0.1uF" footprint="0603" maxDecouplingTraceLength={25} schX="-1mm" schY="-2.5mm" />
+      <capacitor name="C10" pcbX="-10.11mm" pcbY="-3.95mm" pcbRotation={90.0} layer="bottom" capacitance="1.0uF" footprint="0603" maxDecouplingTraceLength={25} schX="-2mm" schY="-2.5mm" />
 
       {/* LV Side Bypass Capacitors */}
-      <capacitor name="C9" pcbX="-4.13mm" pcbY="9.66mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0603" schX="1mm" schY="2.5mm" />
-      <capacitor name="C11" pcbX="-12.71mm" pcbY="-12.08mm" pcbRotation={180.0} layer="bottom" capacitance="10uF" footprint="0603" schX="2mm" schY="2.5mm" />
+      <capacitor name="C9" pcbX="-4.13mm" pcbY="9.66mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0603" maxDecouplingTraceLength={25} schX="1mm" schY="2.5mm" />
+      <capacitor name="C11" pcbX="-12.71mm" pcbY="-12.08mm" pcbRotation={180.0} layer="bottom" capacitance="10uF" footprint="0603" maxDecouplingTraceLength={25} schX="2mm" schY="2.5mm" />
 
       {/* Connectivity: HV Domain Power internal nodes */}
       <trace name="VDD1_U2_C7" from="U2.pin1" to="C7.pin1" />

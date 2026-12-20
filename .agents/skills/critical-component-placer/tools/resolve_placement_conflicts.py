@@ -275,6 +275,7 @@ def resolve_conflicts(
     min_spacing: float = 0.20,
     courtyard_pad_clearance: float = 0.25,
     max_iterations: int = 300,
+    margin: float = 0.8,
     manual_overrides: Optional[Dict[Any, Tuple[float, float, Optional[str]]]] = None
 ) -> Dict[str, Any]:
     with open(circuit_json_path, 'r', encoding='utf-8') as f:
@@ -295,7 +296,6 @@ def resolve_conflicts(
         board_cx = float(c.get('x', 0.0))
         board_cy = float(c.get('y', 0.0))
 
-    margin = 3.0
     bound_min_x = board_cx - board_w / 2.0 + margin
     bound_max_x = board_cx + board_w / 2.0 - margin
     bound_min_y = board_cy - board_h / 2.0 + margin
@@ -348,6 +348,13 @@ def resolve_conflicts(
             continue
 
         nx, ny = cfg[0], cfg[1]
+        if len(cfg) >= 5 and cfg[4] is not None:
+            rot = float(cfg[4])
+            delta_rot = rot - float(pcb_comps[cid].get('rotation', 0.0))
+            if int(round(abs(delta_rot))) in (90, 270):
+                b['w'], b['h'] = b['h'], b['w']
+            b['rotation'] = rot
+
         b['cx'], b['cy'] = nx, ny
         b['min_x'], b['max_x'] = nx - b['w']/2.0, nx + b['w']/2.0
         b['min_y'], b['max_y'] = ny - b['h']/2.0, ny + b['h']/2.0
@@ -355,6 +362,14 @@ def resolve_conflicts(
             b['layer'] = cfg[2]
         if len(cfg) >= 4 and cfg[3] is not None:
             b['is_fixed'] = cfg[3]
+
+    # Initial boundary clamping for all movable components
+    for cid, b in boxes.items():
+        if not b['is_fixed']:
+            b['cx'] = max(bound_min_x + b['w']/2.0, min(bound_max_x - b['w']/2.0, b['cx']))
+            b['cy'] = max(bound_min_y + b['h']/2.0, min(bound_max_y - b['h']/2.0, b['cy']))
+            b['min_x'], b['max_x'] = b['cx'] - b['w']/2.0, b['cx'] + b['w']/2.0
+            b['min_y'], b['max_y'] = b['cy'] - b['h']/2.0, b['cy'] + b['h']/2.0
 
     initial_overlaps = get_current_overlaps(boxes, min_spacing=min_spacing)
     print(f"[LEGALIZER] Initial proximity/overlap conflicts detected: {len(initial_overlaps)}")
@@ -378,32 +393,29 @@ def resolve_conflicts(
             if b1['is_fixed'] and b2['is_fixed']:
                 continue
 
-            # Push along the axis of minimum penetration
-            axis = 'x' if ox <= oy else 'y'
-            push = (ox if axis == 'x' else oy) + 0.10
+            # Push along the axis of minimum penetration with boundary escape
+            if b1['is_fixed'] or b2['is_fixed']:
+                fixed_b = b1 if b1['is_fixed'] else b2
+                mov_b = b2 if b1['is_fixed'] else b1
 
-            if axis == 'x':
-                if b1['is_fixed']:
-                    sign = 1.0 if b2['cx'] >= b1['cx'] else -1.0
-                    b2['cx'] += sign * push
-                elif b2['is_fixed']:
-                    sign = 1.0 if b1['cx'] >= b2['cx'] else -1.0
-                    b1['cx'] += sign * push
+                sign_x = 1.0 if mov_b['cx'] >= fixed_b['cx'] else -1.0
+                sign_y = 1.0 if mov_b['cy'] >= fixed_b['cy'] else -1.0
+
+                can_push_x = (sign_x > 0 and mov_b['cx'] + ox + 0.15 + mov_b['w']/2.0 <= bound_max_x) or \
+                             (sign_x < 0 and mov_b['cx'] - ox - 0.15 - mov_b['w']/2.0 >= bound_min_x)
+                can_push_y = (sign_y > 0 and mov_b['cy'] + oy + 0.15 + mov_b['h']/2.0 <= bound_max_y) or \
+                             (sign_y < 0 and mov_b['cy'] - oy - 0.15 - mov_b['h']/2.0 >= bound_min_y)
+
+                if (ox <= oy and can_push_x) or not can_push_y:
+                    mov_b['cx'] += sign_x * (ox + 0.15)
                 else:
-                    sign = 1.0 if b2['cx'] >= b1['cx'] else -1.0
-                    b2['cx'] += sign * push * 0.5
-                    b1['cx'] -= sign * push * 0.5
+                    mov_b['cy'] += sign_y * (oy + 0.15)
             else:
-                if b1['is_fixed']:
-                    sign = 1.0 if b2['cy'] >= b1['cy'] else -1.0
-                    b2['cy'] += sign * push
-                elif b2['is_fixed']:
-                    sign = 1.0 if b1['cy'] >= b2['cy'] else -1.0
-                    b1['cy'] += sign * push
-                else:
-                    sign = 1.0 if b2['cy'] >= b1['cy'] else -1.0
-                    b2['cy'] += sign * push * 0.5
-                    b1['cy'] -= sign * push * 0.5
+                axis = 'x' if ox <= oy else 'y'
+                push = (ox if axis == 'x' else oy) + 0.10
+                sign = 1.0 if b2['c' + axis] >= b1['c' + axis] else -1.0
+                b2['c' + axis] += sign * push * 0.5
+                b1['c' + axis] -= sign * push * 0.5
 
             # Clamp movable components inside board bounds
             for b in (b1, b2):
@@ -426,6 +438,8 @@ def resolve_conflicts(
         orig_p['center']['x'] += dx
         orig_p['center']['y'] += dy
         orig_p['layer'] = b['layer']
+        if 'rotation' in b:
+            orig_p['rotation'] = b['rotation']
         shifts[cid] = (dx, dy, b['layer'])
 
     for item in data:
@@ -493,6 +507,7 @@ def main():
     parser.add_argument("--min-spacing", type=float, default=0.20, help="Minimum separation spacing buffer (mm, default: 0.20)")
     parser.add_argument("--courtyard-pad-clearance", type=float, default=0.25, help="Courtyard pad enclose clearance (mm, default: 0.25)")
     parser.add_argument("--max-iterations", type=int, default=300, help="Maximum legalization iterations (default: 300)")
+    parser.add_argument("--margin", type=float, default=0.8, help="Board edge clearance margin (mm, default: 0.8)")
     parser.add_argument("--override", action="append", default=[], help="Manual override format: 'DESIGNATOR: x, y, [layer]'")
     parser.add_argument("--config", type=str, default=None, help="JSON file containing manual overrides")
     args = parser.parse_args()
@@ -502,7 +517,14 @@ def main():
         with open(args.config, 'r', encoding='utf-8') as cf:
             cfg = json.load(cf)
             for k, v in cfg.items():
-                manual_overrides[k] = (float(v['x']), float(v['y']), v.get('layer'))
+                entry = (float(v['x']), float(v['y']), v.get('layer'), v.get('is_fixed'), v.get('rot'))
+                manual_overrides[k] = entry
+                if ',' in k:
+                    parts = [p.strip() for p in k.split(',')]
+                    manual_overrides[(parts[0], parts[1])] = entry
+                elif ':' in k:
+                    parts = [p.strip() for p in k.split(':')]
+                    manual_overrides[(parts[0], parts[1])] = entry
 
     for ov in args.override:
         parts = [p.strip() for p in ov.split(':')]
@@ -520,6 +542,7 @@ def main():
         min_spacing=args.min_spacing,
         courtyard_pad_clearance=args.courtyard_pad_clearance,
         max_iterations=args.max_iterations,
+        margin=args.margin,
         manual_overrides=manual_overrides
     )
 

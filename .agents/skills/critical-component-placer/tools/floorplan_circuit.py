@@ -136,6 +136,12 @@ def compute_parametric_anchors(
     if custom_overrides:
         for k, v in custom_overrides.items():
             anchors[k] = v
+            if ',' in k:
+                parts = [p.strip() for p in k.split(',')]
+                anchors[(parts[0], parts[1])] = v
+            elif ':' in k:
+                parts = [p.strip() for p in k.split(':')]
+                anchors[(parts[0], parts[1])] = v
 
     return anchors
 

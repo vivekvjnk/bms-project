@@ -3,7 +3,7 @@
 > **Project:** bms-project  
 > **Root Worktree:** /Users/vivek/Virtual_Labs/workspace/bms-project/root  
 > **Architecture:** MESH Multi-Cluster Assembly Flat Cluster (Port 8000)  
-> **Configured Assemblies:** control-circuit, power-circuit, stackable-bms  
+> **Configured Assemblies:** control-circuit, power-circuit  
 
 ---
 
@@ -48,8 +48,8 @@ For each top-level assembly (`<assembly>`), the root cluster operates a flat tri
      - Lock fixed anchors (`is_fixed: true`) in `circuit_floorplanned.json`.
   3. **Stage 3.3: Global Wirelength Placement (`cypress-pcb-placer`)**:
      - Convert design to Bookshelf format (`.nodes`, `.nets`, `.pl`, `.scl`) preserving fixed anchors.
-     - Execute Nesterov electrostatic global placement via Cypress DREAMPlace GPU worker.
-     - Back-annotate movable components into `circuit_placed.json`.
+     - Delegate non-critical component placement and wirelength optimization to the remote GPU-accelerated Cypress runtime running in Google Colab (invoking `.agents/skills/cypress-pcb-placer/tools/run_placer.sh` targeting `cypress_runtime:cypress_colab_runtime`).
+     - Back-annotate resulting `.gp.pl` coordinates into `circuit_placed.json` while preserving locked anchors.
   4. **Stage 3.4: Discrete Physical Legalization & Full-Board DRC (`resolve_placement_conflicts.py` & `drc_layout_analyzer.py`)**:
      - Validate and expand courtyard boundaries to fully enclose copper pads and plated through-holes.
      - Execute iterative minimum-penetration push-apart legalization enforcing minimum spacing buffer ($\ge 0.20\text{ mm}$).
