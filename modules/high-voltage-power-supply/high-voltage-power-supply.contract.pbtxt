@@ -16,7 +16,7 @@ ports: {
   nature: SIGNAL_NATURE_POWER
   domain_id: "HV_BAT_MINUS"
   voltage: { min: { value: 85000 }, nom: { value: 350000 }, max: { value: 400000 } }
-  current: { quiescent_typ: { value: 20 }, continuous_max: { value: 50 } }
+  current: { quiescent_typ: { value: 1 }, continuous_max: { value: 50 } }
   description: "High-voltage bus positive input from traction pack."
 }
 ports: {
@@ -34,8 +34,8 @@ ports: {
   nature: SIGNAL_NATURE_POWER
   domain_id: "HV_BAT_MINUS"
   voltage: { min: { value: 4750 }, nom: { value: 5000 }, max: { value: 5250 } }
-  current: { continuous_max: { value: 225 } }
-  description: "Regulated 5V hot-side rail to power current-sensing AMC1301 front-end."
+  current: { continuous_max: { value: 50 } }
+  description: "Regulated 5V hot-side rail to power current-sensing AMC1301 front-end (L78L05)."
 }
 ports: {
   port_id: "P1.4"

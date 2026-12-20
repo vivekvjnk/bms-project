@@ -67,8 +67,8 @@ ports: {
   nature: SIGNAL_NATURE_POWER
   domain_id: "LV_CHASSIS"
   voltage: { min: { value: 3000 }, nom: { value: 3300 }, max: { value: 5500 } }
-  current: { quiescent_typ: { value: 4 }, continuous_max: { value: 8 } }
-  description: "Logic supply for cold side output stage."
+  current: { quiescent_typ: { value: 6 }, continuous_max: { value: 10 } }
+  description: "Logic supply for cold side output stage (AMC1301 + TLV6001)."
 }
 ports: {
   port_id: "P2.3"
