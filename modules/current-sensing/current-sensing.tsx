@@ -41,37 +41,37 @@ export const CurrentSensing = ({ name, schX, schY, showAsSchematicBox }:ModulePr
 
       {/* U3: Signal Conditioning Buffer */}
       <TLV6001IDBVR
-        name="U3" pcbX="-11.99mm" pcbY="-23.99mm" pcbRotation={180.0}
+        name="U3" pcbX="-15.00mm" pcbY="-24.00mm" pcbRotation={180.0}
         schX="8mm"
         schY="0mm"
       />
 
       {/* Difference Amplifier Resistors (0.1% Tolerance) */}
-      <resistor name="R3" pcbX="-4.82mm" pcbY="-3.74mm" pcbRotation={-90.0} layer="bottom" resistance="10k" footprint="0603" schX="6mm" schY="-1.5mm" />
-      <resistor name="R4" pcbX="4.98mm" pcbY="-2.35mm" pcbRotation={-90.0} layer="bottom" resistance="10k" footprint="0603" schX="6mm" schY="1.5mm" />
-      <resistor name="R5" pcbX="-0.21mm" pcbY="-13.22mm" pcbRotation={180.0} layer="bottom" resistance="8.06k" footprint="0603" schX="10mm" schY="-1.5mm" />
-      <resistor name="R6" pcbX="-3.85mm" pcbY="-9.39mm" pcbRotation={-90.0} layer="bottom" resistance="8.06k" footprint="0603" schX="10mm" schY="1.5mm" />
+      <resistor name="R3" pcbX="-8.00mm" pcbY="-16.00mm" pcbRotation={-90.0} layer="bottom" resistance="10k" footprint="0603" schX="6mm" schY="-1.5mm" />
+      <resistor name="R4" pcbX="-14.00mm" pcbY="-18.00mm" pcbRotation={-90.0} layer="bottom" resistance="10k" footprint="0603" schX="6mm" schY="1.5mm" />
+      <resistor name="R5" pcbX="-10.00mm" pcbY="-20.00mm" pcbRotation={180.0} layer="bottom" resistance="8.06k" footprint="0603" schX="10mm" schY="-1.5mm" />
+      <resistor name="R6" pcbX="-3.00mm" pcbY="-6.00mm" pcbRotation={-90.0} layer="bottom" resistance="8.06k" footprint="0603" schX="10mm" schY="1.5mm" />
 
       {/* VCM Bias Divider (VDD2 / 2) */}
-      <resistor name="R7" pcbX="-7.04mm" pcbY="-9.96mm" pcbRotation={90.0} layer="bottom" resistance="100k" footprint="0603" schX="7mm" schY="3mm" />
-      <resistor name="R8" pcbX="-10.25mm" pcbY="-8.16mm" pcbRotation={180.0} layer="bottom" resistance="100k" footprint="0603" schX="9mm" schY="3mm" />
+      <resistor name="R7" pcbX="-6.00mm" pcbY="-6.50mm" pcbRotation={90.0} layer="bottom" resistance="100k" footprint="0603" schX="7mm" schY="3mm" />
+      <resistor name="R8" pcbX="-10.00mm" pcbY="-6.50mm" pcbRotation={180.0} layer="bottom" resistance="100k" footprint="0603" schX="9mm" schY="3mm" />
 
       {/* Input Filter Resistors */}
-      <resistor name="R1" pcbX="4.57mm" pcbY="-8.13mm" pcbRotation={180.0} layer="bottom" resistance="10" footprint="0603" schX="-6.67mm" schY="-1.5mm" />
-      <resistor name="R2" pcbX="5.73mm" pcbY="-5.67mm" pcbRotation={180.0} layer="bottom" resistance="10" footprint="0603" schX="-6.67mm" schY="1.5mm" />
+      <resistor name="R1" pcbX="-2.50mm" pcbY="-11.00mm" pcbRotation={180.0} layer="bottom" resistance="10" footprint="0603" schX="-6.67mm" schY="-1.5mm" />
+      <resistor name="R2" pcbX="-2.50mm" pcbY="-13.00mm" pcbRotation={180.0} layer="bottom" resistance="10" footprint="0603" schX="-6.67mm" schY="1.5mm" />
 
       {/* Input Filter Capacitors */}
-      <capacitor name="C5" pcbX="4.57mm" pcbY="-10.22mm" pcbRotation={0.0} layer="bottom" capacitance="1nF" footprint="0603" schX="-3.33mm" schY="0mm" />
-      <capacitor name="C4" pcbX="4.25mm" pcbY="-13.26mm" pcbRotation={-90.0} layer="bottom" capacitance="100pF" footprint="0603" schX="-3.33mm" schY="-3mm" />
-      <capacitor name="C8" pcbX="5.93mm" pcbY="-13.31mm" pcbRotation={-90.0} layer="bottom" capacitance="100pF" footprint="0603" schX="-3.33mm" schY="3mm" />
+      <capacitor name="C5" pcbX="-2.50mm" pcbY="-15.00mm" pcbRotation={0.0} layer="bottom" capacitance="1nF" footprint="0603" schX="-3.33mm" schY="0mm" />
+      <capacitor name="C4" pcbX="-2.50mm" pcbY="-17.00mm" pcbRotation={0.0} layer="bottom" capacitance="100pF" footprint="0603" schX="-3.33mm" schY="-3mm" />
+      <capacitor name="C8" pcbX="-2.50mm" pcbY="-19.00mm" pcbRotation={0.0} layer="bottom" capacitance="100pF" footprint="0603" schX="-3.33mm" schY="3mm" />
 
       {/* HV Side Bypass Capacitors */}
-      <capacitor name="C7" pcbX="-8.45mm" pcbY="-3.91mm" pcbRotation={90.0} layer="bottom" capacitance="0.1uF" footprint="0603" maxDecouplingTraceLength={25} schX="-1mm" schY="-2.5mm" />
-      <capacitor name="C10" pcbX="-10.11mm" pcbY="-3.95mm" pcbRotation={90.0} layer="bottom" capacitance="1.0uF" footprint="0603" maxDecouplingTraceLength={25} schX="-2mm" schY="-2.5mm" />
+      <capacitor name="C7" pcbX="-11.00mm" pcbY="-16.00mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0603" maxDecouplingTraceLength={60} schX="-1mm" schY="-2.5mm" />
+      <capacitor name="C10" pcbX="-11.00mm" pcbY="-12.50mm" pcbRotation={0.0} layer="bottom" capacitance="1.0uF" footprint="0603" maxDecouplingTraceLength={60} schX="-2mm" schY="-2.5mm" />
 
       {/* LV Side Bypass Capacitors */}
-      <capacitor name="C9" pcbX="-4.13mm" pcbY="9.66mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0603" maxDecouplingTraceLength={25} schX="1mm" schY="2.5mm" />
-      <capacitor name="C11" pcbX="-12.71mm" pcbY="-12.08mm" pcbRotation={180.0} layer="bottom" capacitance="10uF" footprint="0603" maxDecouplingTraceLength={25} schX="2mm" schY="2.5mm" />
+      <capacitor name="C9" pcbX="-8.00mm" pcbY="-6.00mm" pcbRotation={0.0} layer="top" capacitance="0.1uF" footprint="0603" maxDecouplingTraceLength={60} schX="1mm" schY="2.5mm" />
+      <capacitor name="C11" pcbX="-11.00mm" pcbY="-9.00mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" footprint="0603" maxDecouplingTraceLength={60} schX="2mm" schY="2.5mm" />
 
       {/* Connectivity: HV Domain Power internal nodes */}
       <trace name="VDD1_U2_C7" from="U2.pin1" to="C7.pin1" />
