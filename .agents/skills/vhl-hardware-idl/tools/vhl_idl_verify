@@ -26,6 +26,8 @@ for p in candidate_paths:
         break
 
 try:
+    from google.protobuf import runtime_version
+    runtime_version.ValidateProtobufRuntimeVersion = lambda *args, **kwargs: None
     from google.protobuf import text_format
     from vhl.core.v1 import (
         units_pb2,

@@ -16,11 +16,12 @@ interface ModuleProps {
   pcbX?: string | number;
   pcbY?: string | number;
   showAsSchematicBox?: boolean;
+  routingDisabled?: boolean;
 }
 
-export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:ModuleProps) => {
+export const LowVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox, routingDisabled = true }:ModuleProps) => {
   return (
-    <subcircuit exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY} pcbX={0} pcbY={0}>
+    <subcircuit routingDisabled={routingDisabled} exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY} pcbX={0} pcbY={0}>
       {/* Ports replacing physical input/output connectors */}
       <port name="VIN_POS" direction="left" connectsTo={["C_in.pin1"]} />
       <port name="VIN_NEG" direction="left" connectsTo={["C_in.pin2"]} />

@@ -13,7 +13,7 @@ export const ControlCircuit = ({ name, schX, schY, showAsSchematicBox }: ModuleP
     // <group name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
       <board width="50mm" height="50mm" routeRemaining={true}>
         {/* 1. Module Instantiation */}
-        <LowVoltagePowerSupply name="lvps" schX={0} schY={0} showAsSchematicBox={true} />
+        <LowVoltagePowerSupply name="lvps" schX={0} schY={0} showAsSchematicBox={true} routingDisabled={false} />
         <MicrocontrollerModule name="mcu" schX={5} schY={0} showAsSchematicBox={true} />
 
         {/* 2. Pin Header Connectors */}
