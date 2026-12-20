@@ -109,7 +109,7 @@ interface BmsMonitorModuleProps {
  */
 export const BmsMonitorModule = ({ name, schX, schY, showAsSchematicBox }: BmsMonitorModuleProps) => {
   return (
-    <subcircuit routeRemaining={true} exposeNets name={name} pcbX="0mm" pcbY="0mm" schX={schX} schY={schY} showAsSchematicBox={showAsSchematicBox}>
+    <subcircuit preflightRoutingCheckPolicy="none" exposeNets name={name} pcbX="0mm" pcbY="0mm" schX={schX} schY={schY} showAsSchematicBox={showAsSchematicBox}>
         
         {/* ==========================================
            EXTERNAL INTERFACE PORTS
@@ -185,6 +185,11 @@ export const BmsMonitorModule = ({ name, schX, schY, showAsSchematicBox }: BmsMo
                  /* Ground Tap */
                  <React.Fragment>
                    <BSMD0603_010_33V name={`F0`} pcbX={p_f?.pcbX} pcbY={p_f?.pcbY} pcbRotation={p_f?.pcbRotation} layer={p_f?.layer} schX={-12.5} schY={yPos} />
+                   
+                   <resistor name="R_CB0" pcbX="-32.00mm" pcbY="-9.50mm" pcbRotation={0.0} layer="bottom" resistance="22ohm" footprint="0603" schX={-11} schY={yPos + 0.3} />
+                   <trace name="t_fin_0" from="F0.pin1" to="R_CB0.pin1" />
+                   <trace name="t_cbu_0" from="R_CB0.pin2" to="U1.pin34" />
+
                    <trace name={`t_f0out`} from={`F0.pin2`} to={`U1.pin35`} />
                    <trace name={`t_vc0_avss`} from={`U1.pin35`} to={`U1.pin39`} />
                  </React.Fragment>
@@ -234,19 +239,15 @@ export const BmsMonitorModule = ({ name, schX, schY, showAsSchematicBox }: BmsMo
         {/* Daisy Chain Capacitors to Ports */}
         <capacitor name="C_COMHP" pcbX={BMM_PLACEMENTS["C_COMHP"].pcbX} pcbY={BMM_PLACEMENTS["C_COMHP"].pcbY} pcbRotation={BMM_PLACEMENTS["C_COMHP"].pcbRotation} layer={BMM_PLACEMENTS["C_COMHP"].layer} capacitance="100nF" footprint="0603" schX={-6} schY={16} />
         <trace name="t_u1_43_ccomhp1" from="U1.pin43" to="C_COMHP.pin1" />
-        <trace name="t_ccomhp_out" from="C_COMHP.pin2" to="C_COMHP.pin2" />
 
         <capacitor name="C_COMHN" pcbX={BMM_PLACEMENTS["C_COMHN"].pcbX} pcbY={BMM_PLACEMENTS["C_COMHN"].pcbY} pcbRotation={BMM_PLACEMENTS["C_COMHN"].pcbRotation} layer={BMM_PLACEMENTS["C_COMHN"].layer} capacitance="100nF" footprint="0603" schX={-2} schY={16} />
         <trace name="t_u1_42_ccomhn1" from="U1.pin42" to="C_COMHN.pin1" />
-        <trace name="t_ccomhn_out" from="C_COMHN.pin2" to="C_COMHN.pin2" />
 
         <capacitor name="C_COMLP" pcbX={BMM_PLACEMENTS["C_COMLP"].pcbX} pcbY={BMM_PLACEMENTS["C_COMLP"].pcbY} pcbRotation={BMM_PLACEMENTS["C_COMLP"].pcbRotation} layer={BMM_PLACEMENTS["C_COMLP"].layer} capacitance="100nF" footprint="0603" schX={-2} schY={14.5} />
         <trace name="t_u1_40_ccomlp1" from="U1.pin40" to="C_COMLP.pin1" />
-        <trace name="t_ccomlp_out" from="C_COMLP.pin2" to="C_COMLP.pin2" />
 
         <capacitor name="C_COMLN" pcbX={BMM_PLACEMENTS["C_COMLN"].pcbX} pcbY={BMM_PLACEMENTS["C_COMLN"].pcbY} pcbRotation={BMM_PLACEMENTS["C_COMLN"].pcbRotation} layer={BMM_PLACEMENTS["C_COMLN"].layer} capacitance="100nF" footprint="0603" schX={-6} schY={14.5} />
         <trace name="t_u1_41_ccomln1" from="U1.pin41" to="C_COMLN.pin1" />
-        <trace name="t_ccomln_out" from="C_COMLN.pin2" to="C_COMLN.pin2" />
 
         {/* Ground Infrastructure & Returns */}
         <trace name="t_u1_39_u1_50" from="U1.pin39" to="U1.pin50" />
