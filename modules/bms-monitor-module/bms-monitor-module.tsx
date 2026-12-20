@@ -82,7 +82,7 @@ const BMM_PLACEMENTS: Record<string, { pcbX: string; pcbY: string; pcbRotation: 
   "C_LDOIN": { pcbX: "-18.00mm", pcbY: "-12.50mm", pcbRotation: 0.0, layer: "bottom" },
   "C_AVDD": { pcbX: "-12.00mm", pcbY: "2.00mm", pcbRotation: 0.0, layer: "bottom" },
   "C_DVDD": { pcbX: "-12.00mm", pcbY: "-0.50mm", pcbRotation: 0.0, layer: "bottom" },
-  "C_CVDD": { pcbX: "-6.00mm", pcbY: "5.00mm", pcbRotation: 0.0, layer: "bottom" },
+  "C_CVDD": { pcbX: "-18.75mm", pcbY: "8.50mm", pcbRotation: 0.0, layer: "top" },
   "C_REF": { pcbX: "-6.00mm", pcbY: "7.50mm", pcbRotation: 0.0, layer: "bottom" },
   "C_BBP": { pcbX: "-18.00mm", pcbY: "-15.00mm", pcbRotation: 0.0, layer: "bottom" },
   "C_NEG5V": { pcbX: "-18.00mm", pcbY: "-17.50mm", pcbRotation: 0.0, layer: "bottom" },

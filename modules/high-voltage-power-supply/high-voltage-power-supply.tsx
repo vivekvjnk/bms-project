@@ -44,7 +44,7 @@ export const HighVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:
 
     {/* VDD pin decoupling and Local 5V LDO for VDD1 */}
     <capacitor name="C_VDD" pcbX="15.00mm" pcbY="-30.00mm" pcbRotation={180.0} capacitance="0.1uF" voltageRating="16V" footprint="0603" maxDecouplingTraceLength={25} schX={17} schY={2} />
-    <L78L05ACD13TR name="LDO1" pcbX="-14.00mm" pcbY="-15.00mm" pcbRotation={0.0} schX={23} schY={0} />
+    <L78L05ACD13TR name="LDO1" pcbX="-6.00mm" pcbY="2.00mm" pcbRotation={0.0} schX={23} schY={0} />
 
     {/* 1. HV Input Stage Connections */}
     <trace name="t_fuse_diode" path={["F1.pin2", "D_IN.anode"]} />
