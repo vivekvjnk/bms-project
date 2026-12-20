@@ -90,6 +90,10 @@ export const CommunicationBridge = ({ showAsSchematicBox, name, schX, schY }:Mod
       <trace name="SCLK_1" from="U1.pin6" to="R3.pin1" />
       <trace name="nCS_1" from="U1.pin7" to="R1.pin1" />
       <trace name="MOSI_1" from="U1.pin4" to="R2.pin1" />
+      <trace name="N_NFAULT_PU" from="R13.pin1" to="U1.pin2" />
+      <trace name="N_VIO_5" from="R13.pin2" to="R12.pin2" />
+      <trace name="N_INH_1" from="R20.pin1" to="U1.pin16" />
+      <trace name="N_GND_6" from="R20.pin2" to="U1.pin9" />
 
       {/* COMH Daisy Chain Signal Path */}
       <trace name="COMH_IC_P" from="U1.pin13" to="T1.pin1" />
@@ -102,6 +106,15 @@ export const CommunicationBridge = ({ showAsSchematicBox, name, schX, schY }:Mod
       
       <trace name="COMH_TERM" from="R4.pin2" to="R5.pin2" />
 
+      {/* COMH Differential Filtering and TVS Protection */}
+      <trace name="N_COMH_TVS_P" from="D1.pin1" to="R4.pin1" />
+      <trace name="N_COMH_TVS_N" from="D1.pin2" to="R5.pin1" />
+      <trace name="N_COMH_TVS_GND" from="D1.pin3" to="U1.pin9" />
+      <trace name="N_COMH_FLT_P" from="C3.pin1" to="R4.pin1" />
+      <trace name="N_COMH_FLT_P_GND" from="C3.pin2" to="U1.pin9" />
+      <trace name="N_COMH_FLT_N" from="C4.pin1" to="R5.pin1" />
+      <trace name="N_COMH_FLT_N_GND" from="C4.pin2" to="U1.pin9" />
+
       {/* COML Daisy Chain Signal Path */}
       <trace name="COML_IC_P" from="U1.pin10" to="T2.pin1" />
       <trace name="COML_SEC_P" from="T2.pin6" to="R18.pin1" />
@@ -112,6 +125,15 @@ export const CommunicationBridge = ({ showAsSchematicBox, name, schX, schY }:Mod
       <trace name="COML_SEC_N_R" from="R19.pin2" to="R7.pin1" />
 
       <trace name="COML_TERM" from="R6.pin2" to="R7.pin2" />
+
+      {/* COML Differential Filtering and TVS Protection */}
+      <trace name="N_COML_TVS_P" from="D3.pin1" to="R6.pin1" />
+      <trace name="N_COML_TVS_N" from="D3.pin2" to="R7.pin1" />
+      <trace name="N_COML_TVS_GND" from="D3.pin3" to="U1.pin9" />
+      <trace name="N_COML_FLT_P" from="C5.pin1" to="R6.pin1" />
+      <trace name="N_COML_FLT_P_GND" from="C5.pin2" to="U1.pin9" />
+      <trace name="N_COML_FLT_N" from="C6.pin1" to="R7.pin1" />
+      <trace name="N_COML_FLT_N_GND" from="C6.pin2" to="U1.pin9" />
     </subcircuit>
   )
 }
