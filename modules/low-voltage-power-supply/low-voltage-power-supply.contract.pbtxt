@@ -4,8 +4,8 @@ primary_ic: "UCC28750 Isolated Flyback Controller"
 description: "Converts 12V Aux or 64V pack bus into regulated logic rails (12V, 5V, 3.3V) with 1000V DC galvanic isolation."
 
 internal_domains: {
-  domain_id: "LV_PRIMARY"
-  description: "Primary side return for external 12V aux / 64V source"
+  domain_id: "HV_BAT_MINUS"
+  description: "Primary side pack tap return reference (64V - 400V)"
   reference_ground_port: "P1.2"
 }
 internal_domains: {
@@ -19,18 +19,18 @@ ports: {
   name: "VIN_POS"
   direction: PORT_DIR_INPUT
   nature: SIGNAL_NATURE_POWER
-  domain_id: "LV_PRIMARY"
-  voltage: { min: { value: 9000 }, nom: { value: 12000 }, max: { value: 64000 } }
-  current: { continuous_max: { value: 3000 } }
-  description: "Main DC input from external 12V aux or pack bus."
+  domain_id: "HV_BAT_MINUS"
+  voltage: { min: { value: 64000 }, nom: { value: 350000 }, max: { value: 400000 } }
+  current: { quiescent_typ: { value: 2 }, continuous_max: { value: 1000 } }
+  description: "DC input from pack tap bus (64V - 400V)."
 }
 ports: {
   port_id: "P1.2"
   name: "VIN_NEG"
   direction: PORT_DIR_PASSIVE
   nature: SIGNAL_NATURE_GROUND
-  domain_id: "LV_PRIMARY"
-  description: "Primary side input return."
+  domain_id: "HV_BAT_MINUS"
+  description: "Primary side input return (tied to HV-)."
 }
 ports: {
   port_id: "P2.1"
@@ -49,8 +49,8 @@ ports: {
   nature: SIGNAL_NATURE_POWER
   domain_id: "LV_CHASSIS"
   voltage: { min: { value: 4750 }, nom: { value: 5000 }, max: { value: 5250 } }
-  current: { continuous_max: { value: 500 } }
-  description: "Regulated 5V rail for peripherals."
+  current: { continuous_max: { value: 100 } }
+  description: "Regulated 5V rail for peripherals (L78L05 rated at 100mA max)."
 }
 ports: {
   port_id: "P2.3"

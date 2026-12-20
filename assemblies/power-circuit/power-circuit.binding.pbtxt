@@ -154,23 +154,7 @@ nets: {
   sinks: { instance_id: "swc", port_name: "CTRL_CHG" }
 }
 
-# 12. DSG State Telemetry to MCU
-nets: {
-  net_name: "STAT_DSG"
-  topology: INTERCONNECT_POINT_TO_POINT
-  driver: { instance_id: "swc", port_name: "STAT_DSG" }
-  sinks: { instance_id: "EXTERNAL", port_name: "J_CTRL_STAT_DSG_OUT" }
-}
-
-# 13. CHG State Telemetry to MCU
-nets: {
-  net_name: "STAT_CHG"
-  topology: INTERCONNECT_POINT_TO_POINT
-  driver: { instance_id: "swc", port_name: "STAT_CHG" }
-  sinks: { instance_id: "EXTERNAL", port_name: "J_CTRL_STAT_CHG_OUT" }
-}
-
-# 14. Isolated Current Telemetry to MCU ADC
+# 12. Isolated Current Telemetry to MCU ADC
 nets: {
   net_name: "ISOLATED_CURRENT_ADC"
   topology: INTERCONNECT_POINT_TO_POINT

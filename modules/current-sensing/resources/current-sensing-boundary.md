@@ -29,15 +29,16 @@
 ### 2.1 Domain: High-Voltage / Hot Side
 | Port ID | Direction | Signal Type | Voltage Level | Mapped Resource | Function & Logic |
 |:---|:---|:---|:---|:---|:---|
-| **P1.1** | Input | Analog | $\pm 250$ mV | Shunt Voltage (SRP/SRN) | Kelvin sense connection for current measurement (from switching-circuit). |
-| **P1.2** | Input | Power | 3.3V - 5.5V | VDD1 | Supply for isolated front-end logic. |
-| **P1.3** | Passive | Ground | HV- Ref | GND1 | Isolated reference ground for the HV domain. |
+| **P1.1** | Input | Analog | $\pm 250$ mV | SRP_IN | Kelvin sense positive input for current measurement (from switching-circuit). |
+| **P1.2** | Input | Analog | $\pm 250$ mV | SRN_IN | Kelvin sense negative input for current measurement (from switching-circuit). |
+| **P1.3** | Input | Power | 3.3V - 5.5V | VDD1 | Supply for isolated front-end logic (from HVPS 5V). |
+| **P1.4** | Passive | Ground | HV- Ref | GND1 | Isolated reference ground for the HV domain. |
 
 ### 2.2 Domain: Low-Voltage / Cold Side
 | Port ID | Direction | Signal Type | Voltage Level | Mapped Resource | Function & Logic |
 |:---|:---|:---|:---|:---|:---|
-| **P2.1** | Output | Analog | 0V - 3.3V | Isolated Current | Single-ended output proportional to shunt current (Buffered/Conditioned). |
-| **P2.2** | Input | Power | 3.3V / 5V | VDD2 | Logic supply for the LV output stage. |
+| **P2.1** | Output | Analog | 0V - 3.3V | ISOLATED_CURR_OUT | Single-ended output proportional to shunt current (Buffered/Conditioned). |
+| **P2.2** | Input | Power | 3.0V - 5.5V | VDD2 | Logic supply for the LV output stage. |
 | **P2.3** | Passive | Ground | LV GND | GND2 | System-level digital ground reference. |
 
 

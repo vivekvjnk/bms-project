@@ -17,6 +17,7 @@ export const Transformer = (props: ChipProps<typeof pinLabels>) => (
   <chip
     pinLabels={pinLabels}
     footprint={<footprint>
+        <platedhole portHints={["pin1"]} pcbX="-6.75mm" pcbY="-6.1mm" outerDiameter="1.65mm" holeDiameter="1.1mm" shape="circle" />
         <platedhole  portHints={["pin3"]} pcbX="-1.35mm" pcbY="-6.1mm" outerDiameter="1.65mm" holeDiameter="1.1mm" shape="circle" />
 <platedhole  portHints={["pin2"]} pcbX="-4.05mm" pcbY="-6.1mm" outerDiameter="1.65mm" holeDiameter="1.1mm" shape="circle" />
 <platedhole  portHints={["pin4"]} pcbX="1.35mm" pcbY="-6.1mm" outerDiameter="1.65mm" holeDiameter="1.1mm" shape="circle" />
