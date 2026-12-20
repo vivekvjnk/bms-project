@@ -90,6 +90,7 @@ export const CommunicationBridge = ({ showAsSchematicBox, name, schX, schY }:Mod
       <trace name="SCLK_1" from="U1.pin6" to="R3.pin1" />
       <trace name="nCS_1" from="U1.pin7" to="R1.pin1" />
       <trace name="MOSI_1" from="U1.pin4" to="R2.pin1" />
+      <trace name="SPI_MODE_PU" from="U1.pin8" to="R12.pin1" />
       <trace name="N_NFAULT_PU" from="R13.pin1" to="U1.pin2" />
       <trace name="N_VIO_5" from="R13.pin2" to="R12.pin2" />
       <trace name="N_INH_1" from="R20.pin1" to="U1.pin16" />
