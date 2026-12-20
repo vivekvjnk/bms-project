@@ -97,31 +97,11 @@ ports: {
 }
 ports: {
   port_id: "P3.3"
-  name: "STAT_DSG"
-  direction: PORT_DIR_OUTPUT
-  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
-  domain_id: "LV_CHASSIS"
-  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
-  current: { continuous_max: { value: 5 } }
-  description: "Opto-isolated telemetry for DSG state."
-}
-ports: {
-  port_id: "P3.4"
-  name: "STAT_CHG"
-  direction: PORT_DIR_OUTPUT
-  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
-  domain_id: "LV_CHASSIS"
-  voltage: { min: { value: 0 }, nom: { value: 3300 }, max: { value: 3600 } }
-  current: { continuous_max: { value: 5 } }
-  description: "Opto-isolated telemetry for CHG state."
-}
-ports: {
-  port_id: "P3.5"
   name: "GND_LV"
   direction: PORT_DIR_PASSIVE
   nature: SIGNAL_NATURE_GROUND
   domain_id: "LV_CHASSIS"
-  description: "System-level low-voltage digital ground."
+  description: "System-level low-voltage digital ground (cathode return for optocouplers)."
 }
 
 lifecycle_contracts: {

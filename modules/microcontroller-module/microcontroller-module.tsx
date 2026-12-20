@@ -6,12 +6,14 @@ interface ModuleProps {
   name?: string;
   schX?: number;
   schY?: number;
+  pcbX?: string | number;
+  pcbY?: string | number;
   showAsSchematicBox?: boolean;
 }
 
 export const MicrocontrollerModule = ({ name, schX, schY, showAsSchematicBox }:ModuleProps) => {
   return (
-    <subcircuit exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY}>
+    <subcircuit exposeNets name={name} showAsSchematicBox={showAsSchematicBox} schX={schX} schY={schY} pcbX={0} pcbY={0}>
       {/* 1. Module Ports (Automatically route to target pins) */}
       <port name="SWDIO" direction="left" connectsTo={["U1.pin34"]} />
       <port name="SWCLK" direction="left" connectsTo={["U1.pin37"]} />
@@ -19,7 +21,7 @@ export const MicrocontrollerModule = ({ name, schX, schY, showAsSchematicBox }:M
       <port name="GND" direction="left" connectsTo={["C10.pin2"]} />
       <port name="3V3" direction="left" connectsTo={["C6.pin1"]} />
 
-      <port name="ADC_IN" direction="right" connectsTo={["U1.pin10"]} />
+      <port name="ADC_IN" direction="right" connectsTo={["R3.pin1", "R6.pin1"]} />
       <port name="UART_TX" direction="right" connectsTo={["U1.pin30"]} />
       <port name="UART_RX" direction="right" connectsTo={["U1.pin31"]} />
       <port name="SPI_SCK" direction="right" connectsTo={["U1.pin15"]} />
@@ -32,39 +34,39 @@ export const MicrocontrollerModule = ({ name, schX, schY, showAsSchematicBox }:M
       <port name="CTRL_DSG" direction="right" connectsTo={["U4.pin4"]} />
 
       {/* 2. Microcontroller */}
-      <STM32F411CEU6 name="U1" schX={0} schY={0} />
+      <STM32F411CEU6 name="U1" pcbX="4.00mm" pcbY="11.29mm" pcbRotation={0.0} schX={0} schY={0} />
       
       {/* 3. Decoupling Capacitors */}
-      <capacitor name="C1" capacitance="0.1uF" footprint="0402" schX={-5} schY={2} />
-      <capacitor name="C2" capacitance="4.7uF" footprint="0603" schX={-5} schY={3} />
-      <capacitor name="C3" capacitance="0.1uF" footprint="0402" schX={0} schY={7} />
-      <capacitor name="C4" capacitance="4.7uF" footprint="0603" schX={0} schY={8} />
-      <capacitor name="C5" capacitance="0.1uF" footprint="0402" schX={2} schY={2} />
-      <capacitor name="C6" capacitance="4.7uF" footprint="0603" schX={2} schY={3} />
-      <capacitor name="C7" capacitance="2.2uF" footprint="0603" schX={-2} schY={-2} />
+      <capacitor name="C1" pcbX="11.50mm" pcbY="14.50mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0402" schX={-5} schY={2} maxDecouplingTraceLength={100} />
+      <capacitor name="C2" pcbX="11.50mm" pcbY="17.00mm" pcbRotation={0.0} layer="bottom" capacitance="4.7uF" footprint="0603" schX={-5} schY={3} maxDecouplingTraceLength={100} />
+      <capacitor name="C3" pcbX="2.00mm" pcbY="18.00mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0402" schX={0} schY={7} maxDecouplingTraceLength={100} />
+      <capacitor name="C4" pcbX="5.00mm" pcbY="18.00mm" pcbRotation={0.0} layer="bottom" capacitance="4.7uF" footprint="0603" schX={0} schY={8} maxDecouplingTraceLength={100} />
+      <capacitor name="C5" pcbX="-4.00mm" pcbY="8.50mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0402" schX={2} schY={2} maxDecouplingTraceLength={100} />
+      <capacitor name="C6" pcbX="-4.00mm" pcbY="6.00mm" pcbRotation={0.0} layer="bottom" capacitance="4.7uF" footprint="0603" schX={2} schY={3} maxDecouplingTraceLength={100} />
+      <capacitor name="C7" pcbX="11.50mm" pcbY="11.50mm" pcbRotation={0.0} layer="bottom" capacitance="2.2uF" footprint="0603" schX={-2} schY={-2} maxDecouplingTraceLength={100} />
 
       {/* 4. Oscillator (8MHz HSE) */}
-      <crystal name="X1" frequency="8MHz" loadCapacitance="20pF" footprint="crystal_smd_3225" schX={4} schY={0} />
-      <capacitor name="C8" capacitance="22pF" footprint="0402" schX={4} schY={-1} />
-      <capacitor name="C9" capacitance="22pF" footprint="0402" schX={5} schY={-1} />
+      <crystal name="X1" pcbX="4.00mm" pcbY="4.00mm" pcbRotation={0.0} frequency="8MHz" loadCapacitance="20pF" footprint="crystal_smd_3225" schX={4} schY={0} maxTraceLength={50} />
+      <capacitor name="C8" pcbX="0.67mm" pcbY="4.00mm" pcbRotation={0.0} capacitance="22pF" footprint="0402" schX={4} schY={-1} />
+      <capacitor name="C9" pcbX="7.33mm" pcbY="4.00mm" pcbRotation={0.0} capacitance="22pF" footprint="0402" schX={5} schY={-1} />
 
       {/* 5. Passive Support */}
-      <resistor name="R1" resistance="10kohm" footprint="0402" schX={-2} schY={-3} /> {/* BOOT0 pull-down */}
-      <resistor name="R2" resistance="10kohm" footprint="0402" schX={-4} schY={-5} /> {/* NRST pull-up */}
-      <capacitor name="C10" capacitance="0.1uF" footprint="0402" schX={-5} schY={-2} /> {/* NRST cap */}
+      <resistor name="R1" pcbX="-4.00mm" pcbY="16.00mm" pcbRotation={0.0} layer="bottom" resistance="10kohm" footprint="0402" schX={-2} schY={-3} /> {/* BOOT0 pull-down */}
+      <resistor name="R2" pcbX="-4.00mm" pcbY="13.50mm" pcbRotation={0.0} layer="bottom" resistance="10kohm" footprint="0402" schX={-4} schY={-5} /> {/* NRST pull-up */}
+      <capacitor name="C10" pcbX="-2.00mm" pcbY="11.00mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0402" schX={-5} schY={-2} maxDecouplingTraceLength={100} /> {/* NRST cap */}
 
       {/* 6. ADC Input Filter */}
-      <resistor name="R3" resistance="1kohm" footprint="0402" schX={8} schY={0} />
-      <capacitor name="C11" capacitance="100nF" footprint="0402" schX={8} schY={1} />
+      <resistor name="R3" pcbX="11.50mm" pcbY="8.50mm" pcbRotation={0.0} layer="bottom" resistance="1kohm" footprint="0402" schX={8} schY={0} />
+      <capacitor name="C11" pcbX="11.50mm" pcbY="6.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" footprint="0402" schX={8} schY={1} />
 
       {/* 7. Fast Hardware Overcurrent Protection Circuit */}
-      <TLV3201AIDBVR name="U2" schX={11} schY={-2} /> {/* High-Speed Comparator */}
-      <NC7SZ08M5X name="U3" schX={15.5} schY={-2} />    {/* High-Speed AND Gate (CHG) */}
-      <NC7SZ08M5X name="U4" schX={13} schY={0} />     {/* High-Speed AND Gate (DSG) */}
-      <resistor name="R4" resistance="10kohm" footprint="0402" schX={8} schY={-5} />  {/* Precision Reference Divider R1 */}
-      <resistor name="R5" resistance="91kohm" footprint="0402" schX={10} schY={-5} /> {/* Precision Reference Divider R2 (90.1% VDD) */}
-      <resistor name="R6" resistance="100ohm" footprint="0402" schX={6} schY={-3} />  {/* Fast Path Filter Resistor */}
-      <capacitor name="C12" capacitance="100pF" footprint="0402" schX={6} schY={-2} /> {/* Fast Path Filter Capacitor (tau ~ 10ns) */}
+      <TLV3201AIDBVR name="U2" pcbX="-14.01mm" pcbY="5.99mm" pcbRotation={0.0} schX={11} schY={-2} /> {/* High-Speed Comparator */}
+      <NC7SZ08M5X name="U3" pcbX="-8.01mm" pcbY="5.99mm" pcbRotation={0.0} schX={15.5} schY={-2} />    {/* High-Speed AND Gate (CHG) */}
+      <NC7SZ08M5X name="U4" pcbX="-8.01mm" pcbY="11.99mm" pcbRotation={0.0} schX={13} schY={0} />     {/* High-Speed AND Gate (DSG) */}
+      <resistor name="R4" pcbX="-14.00mm" pcbY="9.50mm" pcbRotation={0.0} layer="bottom" resistance="10kohm" footprint="0402" schX={8} schY={-5} />  {/* Precision Reference Divider R1 */}
+      <resistor name="R5" pcbX="-14.00mm" pcbY="12.50mm" pcbRotation={0.0} layer="bottom" resistance="91kohm" footprint="0402" schX={10} schY={-5} /> {/* Precision Reference Divider R2 (90.1% VDD) */}
+      <resistor name="R6" pcbX="-8.00mm" pcbY="9.50mm" pcbRotation={0.0} layer="bottom" resistance="100ohm" footprint="0402" schX={6} schY={-3} />  {/* Fast Path Filter Resistor */}
+      <capacitor name="C12" pcbX="-8.00mm" pcbY="15.00mm" pcbRotation={0.0} layer="bottom" capacitance="100pF" footprint="0402" schX={6} schY={-2} /> {/* Fast Path Filter Capacitor (tau ~ 10ns) */}
 
       {/* 7. Internal Power Connections (3V3 Net) */}
       <trace name="t3v3_2" path={["C6.pin1", "C5.pin1"]} />
@@ -110,13 +112,12 @@ export const MicrocontrollerModule = ({ name, schX, schY, showAsSchematicBox }:M
       <trace name="tnrst_2" path={["R2.pin2", "C10.pin1"]} />
       
       {/* 9. ADC Input Filter Connections */}
-      <trace name="tadc_filter" path={["ADC_IN", "R3.pin1"]} />
       <trace name="tadc_to_mcu" path={["R3.pin2", "U1.pin10"]} />
       <trace name="tadc_cap" path={["R3.pin2", "C11.pin1"]} />
       <trace name="tadc_gnd" path={["C11.pin2", "U1.pin23"]} />
 
       {/* 10. Fast Hardware Overcurrent Protection Connections */}
-      <trace name="tfast_filter_in" path={["ADC_IN", "R6.pin1"]} />
+      <trace name="tfast_filter_in" path={["R3.pin1", "R6.pin1"]} />
       <trace name="tfast_filter_out" path={["R6.pin2", "U2.pin3"]} />
       <trace name="tfast_filter_cap" path={["R6.pin2", "C12.pin1"]} />
       <trace name="tref_div" path={["R4.pin2", "R5.pin1"]} />

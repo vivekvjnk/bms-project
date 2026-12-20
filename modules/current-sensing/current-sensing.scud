@@ -37,17 +37,18 @@ The module spans the High-Voltage (HV) and Low-Voltage (LV) domains, providing r
 | Op-Amp | TLV6001IDBVR | imported |
 
 ## 4. Connectivity & Signal Flow
-*   **External Port Mapping (Ref: current-sensing-boundary.md):**
-    *   **Domain: High-Voltage / Hot Side (HV- Ref)**
-        *   **P1.1 (INP/INN)**: Input | Analog | ±250mV | Kelvin sense connection to External Shunt.
-        *   **P1.2 (VDD1)**: Input | Power | 3.3V - 5.5V | Sourced from BQ79616 (VREG5) or UCC28881.
-        *   **P1.3 (GND1)**: Ground | HV- Ref | Isolated reference ground.
-    *   **Domain: Low-Voltage / Cold Side (LV GND)**
-        *   **P2.1 (OUTP/OUTN -> Single-Ended)**: Output | Single-ended Analog | 0V - 3.3V | Proportional to shunt current (Fixed Gain 8.2x + conditioning). Updated real-time (210kHz BW).
-        *   **P2.2 (VDD2)**: Input | Power | 3.3V / 5V | Logic supply from Microcontroller Module / PMIC.
+*   **External Port Mapping (Ref: current-sensing.contract.pbtxt):**
+    *   **Domain: High-Voltage / Hot Side (HV_BAT_MINUS)**
+        *   **P1.1 (SRP_IN)**: Input | Kelvin Sense | ±250mV | Kelvin sense positive input from external shunt.
+        *   **P1.2 (SRN_IN)**: Input | Kelvin Sense | ±250mV | Kelvin sense negative input from external shunt.
+        *   **P1.3 (VDD1)**: Input | Power | 3.3V - 5.5V | Isolated front-end supply (from HVPS 5V).
+        *   **P1.4 (GND1)**: Ground | HV- Ref | Isolated hot side reference ground.
+    *   **Domain: Low-Voltage / Cold Side (LV_CHASSIS)**
+        *   **P2.1 (ISOLATED_CURR_OUT)**: Output | Single-ended Analog | 0V - 3.3V (Nom 1.65V) | Proportional to shunt current (Fixed Gain 8.2x + conditioning buffer). Updated real-time (210kHz BW).
+        *   **P2.2 (VDD2)**: Input | Power | 3.0V - 5.5V (Nom 3.3V) | Logic supply for cold side output stage (AMC1301 + TLV6001).
         *   **P2.3 (GND2)**: Ground | LV GND | System digital ground reference.
 *   **Internal Signal Path:**
-    *   [External Shunt] ➔ [Ports: P1.1 (INP/INN)] ➔ [RC Filter] ➔ [U2 (Pins 2, 3)] ➔ [Isolation Barrier] ➔ [U2 (Pins 7, 6)] ➔ [Signal Conditioning Buffer] ➔ [Port: P2.1 (Single-Ended)] ➔ [MCU ADC].
+    *   [External Shunt] ➔ [Ports: P1.1 (SRP_IN) / P1.2 (SRN_IN)] ➔ [RC Filter] ➔ [U2 (Pins 2, 3)] ➔ [Isolation Barrier] ➔ [U2 (Pins 7, 6)] ➔ [Signal Conditioning Buffer U3] ➔ [Port: P2.1 (ISOLATED_CURR_OUT)] ➔ [MCU ADC].
 *   **Signal Transfer Function:** Vout(SE) = f(Vout(diff) * 8.2). Output scaled to MCU ADC range.
 *   **Diagnostics:** Missing VDD1 detection is integrated; output will transition to a detectable fail-safe state if high-side power is lost.
 *   **VCM Bias:** $V_{CM}$ bias for signal conditioning stage derived from precision voltage divider (provided by system/MCU supply).

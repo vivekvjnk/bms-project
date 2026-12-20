@@ -16,28 +16,50 @@ internal_domains: {
 
 ports: {
   port_id: "P1.1"
-  name: "COMHP/N"
+  name: "COM_HP"
   direction: PORT_DIR_BIDIRECTIONAL
   nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
   domain_id: "HV_DAISY_CHAIN"
   voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
   current: { quiescent_typ: { value: 10 }, continuous_max: { value: 25 } }
   digital_spec: { max_toggle_rate: { value: 1000000 } }
-  description: "High-side isolated differential daisy chain interface (COMHP/COMHN to battery monitor stack)."
+  description: "High-side isolated differential daisy chain positive connection."
 }
 ports: {
   port_id: "P1.2"
-  name: "COMLP/N"
+  name: "COM_HN"
   direction: PORT_DIR_BIDIRECTIONAL
   nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
   domain_id: "HV_DAISY_CHAIN"
   voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
   current: { quiescent_typ: { value: 10 }, continuous_max: { value: 25 } }
   digital_spec: { max_toggle_rate: { value: 1000000 } }
-  description: "Low-side isolated differential daisy chain interface (COMLP/COMLN for reverse ring architecture)."
+  description: "High-side isolated differential daisy chain negative connection."
 }
 ports: {
   port_id: "P1.3"
+  name: "COM_LP"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
+  domain_id: "HV_DAISY_CHAIN"
+  voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
+  current: { quiescent_typ: { value: 10 }, continuous_max: { value: 25 } }
+  digital_spec: { max_toggle_rate: { value: 1000000 } }
+  description: "Low-side isolated differential daisy chain positive connection (reverse ring)."
+}
+ports: {
+  port_id: "P1.4"
+  name: "COM_LN"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
+  domain_id: "HV_DAISY_CHAIN"
+  voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
+  current: { quiescent_typ: { value: 10 }, continuous_max: { value: 25 } }
+  digital_spec: { max_toggle_rate: { value: 1000000 } }
+  description: "Low-side isolated differential daisy chain negative connection (reverse ring)."
+}
+ports: {
+  port_id: "P1.5"
   name: "CVDD"
   direction: PORT_DIR_OUTPUT
   nature: SIGNAL_NATURE_POWER

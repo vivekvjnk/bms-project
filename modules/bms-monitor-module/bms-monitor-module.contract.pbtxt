@@ -1,0 +1,388 @@
+module_name: "bms-monitor-module"
+version: "1.0.0"
+primary_ic: "BQ79616 16-Series Battery Monitor and Balancer IC"
+description: "Performs synchronized 16-cell series voltage measurement, passive cell balancing, 8-channel NTC temperature sensing, and isolated differential daisy-chain communication."
+
+internal_domains: {
+  domain_id: "HV_CELL_STACK"
+  description: "High-voltage 16-cell battery stack reference domain"
+  reference_ground_port: "P1.2"
+}
+internal_domains: {
+  domain_id: "ISOLATED_DAISY_CHAIN"
+  description: "Galvanically isolated differential daisy-chain communication domain (AC-coupled)"
+  reference_ground_port: "N/A (Differential AC-Coupled)"
+}
+
+ports: {
+  port_id: "P1.1"
+  name: "BAT"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 16000 }, nom: { value: 59200 }, max: { value: 80000 } }
+  current: { quiescent_typ: { value: 12 }, continuous_max: { value: 250 } }
+  description: "Main high-voltage power input from top of 16-cell battery stack."
+}
+ports: {
+  port_id: "P1.2"
+  name: "AVSS"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "HV_CELL_STACK"
+  description: "Local module analog and digital ground reference (connected to negative of lowest battery cell)."
+}
+ports: {
+  port_id: "P1.3"
+  name: "CELL_TAP_0"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 0 }, max: { value: 0 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 0 connection (cell 1 negative / stack bottom reference) with 100mA fuse protection and balancing return."
+}
+ports: {
+  port_id: "P1.4"
+  name: "CELL_TAP_1"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 3700 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 1 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.5"
+  name: "CELL_TAP_2"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 7400 }, max: { value: 10000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 2 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.6"
+  name: "CELL_TAP_3"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 11100 }, max: { value: 15000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 3 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.7"
+  name: "CELL_TAP_4"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 14800 }, max: { value: 20000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 4 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.8"
+  name: "CELL_TAP_5"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 18500 }, max: { value: 25000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 5 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.9"
+  name: "CELL_TAP_6"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 22200 }, max: { value: 30000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 6 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.10"
+  name: "CELL_TAP_7"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 25900 }, max: { value: 35000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 7 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.11"
+  name: "CELL_TAP_8"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 29600 }, max: { value: 40000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 8 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.12"
+  name: "CELL_TAP_9"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 33300 }, max: { value: 45000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 9 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.13"
+  name: "CELL_TAP_10"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 37000 }, max: { value: 50000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 10 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.14"
+  name: "CELL_TAP_11"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 40700 }, max: { value: 55000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 11 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.15"
+  name: "CELL_TAP_12"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 44400 }, max: { value: 60000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 12 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.16"
+  name: "CELL_TAP_13"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 48100 }, max: { value: 65000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 13 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.17"
+  name: "CELL_TAP_14"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 51800 }, max: { value: 70000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 14 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.18"
+  name: "CELL_TAP_15"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 55500 }, max: { value: 75000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 15 interface for voltage sensing (fused 1k/100nF RC filter) and passive balancing (22-ohm path)."
+}
+ports: {
+  port_id: "P1.19"
+  name: "CELL_TAP_16"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 59200 }, max: { value: 80000 } }
+  current: { continuous_max: { value: 240 } }
+  description: "Cell tap 16 interface (top cell positive terminal) for voltage sensing and passive balancing."
+}
+ports: {
+  port_id: "P2.1"
+  name: "COM_HP"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
+  domain_id: "ISOLATED_DAISY_CHAIN"
+  voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
+  current: { continuous_max: { value: 10 } }
+  description: "High-side isolated daisy-chain positive differential communication line (AC-coupled via 100nF 2kV capacitor)."
+}
+ports: {
+  port_id: "P2.2"
+  name: "COM_HN"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
+  domain_id: "ISOLATED_DAISY_CHAIN"
+  voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
+  current: { continuous_max: { value: 10 } }
+  description: "High-side isolated daisy-chain negative differential communication line (AC-coupled via 100nF 2kV capacitor)."
+}
+ports: {
+  port_id: "P2.3"
+  name: "COM_LP"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
+  domain_id: "ISOLATED_DAISY_CHAIN"
+  voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
+  current: { continuous_max: { value: 10 } }
+  description: "Low-side isolated daisy-chain positive differential communication line (AC-coupled via 100nF 2kV capacitor)."
+}
+ports: {
+  port_id: "P2.4"
+  name: "COM_LN"
+  direction: PORT_DIR_BIDIRECTIONAL
+  nature: SIGNAL_NATURE_DIFF_COMM_DAISY_CHAIN
+  domain_id: "ISOLATED_DAISY_CHAIN"
+  voltage: { min: { value: -2500 }, nom: { value: 0 }, max: { value: 2500 } }
+  current: { continuous_max: { value: 10 } }
+  description: "Low-side isolated daisy-chain negative differential communication line (AC-coupled via 100nF 2kV capacitor)."
+}
+ports: {
+  port_id: "P3.1"
+  name: "CVDD"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 4750 }, nom: { value: 5000 }, max: { value: 5250 } }
+  current: { continuous_max: { value: 15 } }
+  description: "Regulated 5V output rail from internal LDO for powering external hot-side circuitry (e.g., AMC1301)."
+}
+ports: {
+  port_id: "P3.2"
+  name: "NFAULT"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_DIGITAL_DISCRETE
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 5000 }, max: { value: 5500 } }
+  digital_spec: { active_low: true, is_open_drain: true }
+  current: { continuous_max: { value: 5 } }
+  description: "Active-low open-drain hardware fault status indicator."
+}
+ports: {
+  port_id: "P4.1"
+  name: "VREF_NTC"
+  direction: PORT_DIR_OUTPUT
+  nature: SIGNAL_NATURE_POWER
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 4950 }, nom: { value: 5000 }, max: { value: 5050 } }
+  current: { continuous_max: { value: 10 } }
+  description: "Precision 5V reference output (TSREF) for biasing external NTC thermistor divider network."
+}
+ports: {
+  port_id: "P4.2"
+  name: "GND_NTC"
+  direction: PORT_DIR_PASSIVE
+  nature: SIGNAL_NATURE_GROUND
+  domain_id: "HV_CELL_STACK"
+  description: "Ground return reference for external NTC thermistors (internally bonded to AVSS)."
+}
+ports: {
+  port_id: "P4.3"
+  name: "NTC_CH1"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 2500 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 1 } }
+  description: "External NTC temperature sensor analog input channel 1 (GPIO1)."
+}
+ports: {
+  port_id: "P4.4"
+  name: "NTC_CH2"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 2500 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 1 } }
+  description: "External NTC temperature sensor analog input channel 2 (GPIO2)."
+}
+ports: {
+  port_id: "P4.5"
+  name: "NTC_CH3"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 2500 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 1 } }
+  description: "External NTC temperature sensor analog input channel 3 (GPIO3)."
+}
+ports: {
+  port_id: "P4.6"
+  name: "NTC_CH4"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 2500 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 1 } }
+  description: "External NTC temperature sensor analog input channel 4 (GPIO4)."
+}
+ports: {
+  port_id: "P4.7"
+  name: "NTC_CH5"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 2500 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 1 } }
+  description: "External NTC temperature sensor analog input channel 5 (GPIO5)."
+}
+ports: {
+  port_id: "P4.8"
+  name: "NTC_CH6"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 2500 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 1 } }
+  description: "External NTC temperature sensor analog input channel 6 (GPIO6)."
+}
+ports: {
+  port_id: "P4.9"
+  name: "NTC_CH7"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 2500 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 1 } }
+  description: "External NTC temperature sensor analog input channel 7 (GPIO7)."
+}
+ports: {
+  port_id: "P4.10"
+  name: "NTC_CH8"
+  direction: PORT_DIR_INPUT
+  nature: SIGNAL_NATURE_ANALOG_SINGLE_ENDED
+  domain_id: "HV_CELL_STACK"
+  voltage: { min: { value: 0 }, nom: { value: 2500 }, max: { value: 5000 } }
+  current: { continuous_max: { value: 1 } }
+  description: "External NTC temperature sensor analog input channel 8 (GPIO8)."
+}
+
+thermal: {
+  operating_min: { value: -40 }
+  operating_max: { value: 105 }
+  dissipation_typ: { value: 750 }
+  dissipation_max: { value: 3000 }
+}
+
+lifecycle_contracts: {
+  state_name: "INITIALIZATION"
+  preconditions: "Cell stack voltage BAT between 16V and 80V."
+  guarantees: "Internal LDOs (AVDD, DVDD, CVDD) stable; TSREF reference stable within 10ms."
+}
+lifecycle_contracts: {
+  state_name: "STEADY_STATE"
+  guarantees: "Synchronous cell voltage ADC acquisition with <1mV accuracy across all 16 cells."
+  guarantees: "8-channel GPIO temperature monitoring active."
+  guarantees: "Isolated differential daisy chain communication active at up to 1 Mbps."
+  guarantees: "Controlled passive cell balancing via external 22-ohm resistors."
+}
+lifecycle_contracts: {
+  state_name: "FAULT"
+  safe_state_actions: "Asserts NFAULT low on cell overvoltage, undervoltage, or overtemperature."
+  safe_state_actions: "Disables passive balancing FETs immediately upon fault condition."
+}
