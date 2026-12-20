@@ -107,7 +107,6 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <trace name="TR_PD_DSG_SOURCE" from="R_PD_DSG.pin2" to="Q5.pin3" />
 
       {/* Shunt & Power Path */}
-      <trace name="TR_SHUNT_OUT" from="R_SHUNT.pin2" to="R_SHUNT.pin2" />
       <trace name="TR_SHUNT_SRP" from="R_SHUNT.pin1" to="R_FILTER_SRP.pin1" />
       <trace name="TR_SHUNT_SRN" from="R_SHUNT.pin2" to="R_FILTER_SRN.pin1" />
       <trace name="TR_FILTER_SRP_OUT" from="R_FILTER_SRP.pin2" to="C_FILTER_SRP.pin1" />
