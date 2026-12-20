@@ -67,7 +67,7 @@ export const PowerCircuit = () => {
         schY={-6} 
       />
       <pinheader 
-        name="J_PACK_NEG" pcbX="46.00mm" pcbY="0.00mm" pcbRotation={0.0} 
+        name="J_PACK_NEG" pcbX="46.00mm" pcbY="42.00mm" pcbRotation={0.0} 
         pinCount={1} 
         pinLabels={["PACK_NEG"]} 
         schX={10} 
@@ -139,13 +139,15 @@ export const PowerCircuit = () => {
       <trace name="t_gnd_lv_3" path={["CS.GND2", "SWC.GND_LV"]} />
 
       {/* Pack Return */}
-      <trace name="t_pack_neg" path={["SWC.PACK_NEG", "J_PACK_NEG.pin1"]} thickness="2.5mm" />
+      <trace name="t_pack_neg" path={["SWC.PACK_NEG", "J_PACK_NEG.pin1"]} thickness="1.5mm" />
 
       {/* --- Signal Interconnects --- */}
       
-      {/* Daisy Chain (Head Node) */}
+      {/* Daisy Chain (Head Node and Return Loop) */}
       <trace name="t_daisy_p" path={["CB.COMH_P", "BMM.COM_LP"]} />
       <trace name="t_daisy_n" path={["CB.COMH_N", "BMM.COM_LN"]} />
+      <trace name="t_daisy_ret_p" path={["BMM.COM_HP", "CB.COML_P"]} />
+      <trace name="t_daisy_ret_n" path={["BMM.COM_HN", "CB.COML_N"]} />
 
       {/* Integrated Shunt Sensing */}
       <trace name="t_shunt_p" path={["SWC.SRP", "CS.SRP_IN"]} />

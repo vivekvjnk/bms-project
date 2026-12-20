@@ -36,19 +36,19 @@ export const CommunicationBridge = ({ showAsSchematicBox, name, schX, schY }:Mod
       <HMU1228NLT_CND name="T2" pcbX="-10.00mm" pcbY="32.00mm" pcbRotation={0.0} schX={0} schY={-5} />
 
       {/* Power Supply Decoupling Capacitors */}
-      <capacitor name="C1" pcbX="-2.08mm" pcbY="4.43mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0603" schX={2} schY={2} />
-      <capacitor name="C10" pcbX="-10.63mm" pcbY="-9.85mm" pcbRotation={0.0} layer="bottom" capacitance="0.47uF" footprint="0603" schX={-5} schY={-2} />
-      <capacitor name="C11" pcbX="-9.74mm" pcbY="-15.28mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0402" schX={-5} schY={-4} />
-      <capacitor name="C12" pcbX="-10.00mm" pcbY="-20.75mm" pcbRotation={0.0} layer="bottom" capacitance="0.47uF" footprint="0402" schX={-5} schY={-6} />
+      <capacitor name="C1" pcbX="-18.00mm" pcbY="24.00mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0603" schX={2} schY={2} />
+      <capacitor name="C10" pcbX="-12.00mm" pcbY="21.50mm" pcbRotation={0.0} layer="bottom" capacitance="0.47uF" footprint="0603" schX={-5} schY={-2} />
+      <capacitor name="C11" pcbX="-9.50mm" pcbY="21.50mm" pcbRotation={0.0} layer="bottom" capacitance="0.1uF" footprint="0402" schX={-5} schY={-4} />
+      <capacitor name="C12" pcbX="-7.00mm" pcbY="21.50mm" pcbRotation={0.0} layer="bottom" capacitance="0.47uF" footprint="0402" schX={-5} schY={-6} />
 
       {/* Configuration and Host Interface Pull-up/down Resistors */}
-      <resistor name="R1" pcbX="-20.00mm" pcbY="10.00mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0402" schX={-12} schY={-2} />
-      <resistor name="R2" pcbX="-20.00mm" pcbY="15.00mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0402" schX={-12} schY={-4} />
-      <resistor name="R3" pcbX="-20.00mm" pcbY="20.00mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0402" schX={-15} schY={0} />
-      <resistor name="R12" pcbX="-20.00mm" pcbY="25.00mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0402" schX={-12} schY={-6} />
-      <resistor name="R13" pcbX="-20.00mm" pcbY="30.00mm" pcbRotation={0.0} layer="bottom" resistance="100k" footprint="0402" schX={-10} schY={-5} />
-      <resistor name="R15" pcbX="-22.00mm" pcbY="22.00mm" pcbRotation={0.0} layer="bottom" resistance="10" footprint="0402" schX={10} schY={-3} />
-      <resistor name="R20" pcbX="-14.00mm" pcbY="22.00mm" pcbRotation={0.0} layer="bottom" resistance="100k" footprint="0402" schX={12} schY={2} />
+      <resistor name="R1" pcbX="-14.00mm" pcbY="24.00mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0402" schX={-12} schY={-2} />
+      <resistor name="R2" pcbX="-12.00mm" pcbY="24.00mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0402" schX={-12} schY={-4} />
+      <resistor name="R3" pcbX="-10.00mm" pcbY="24.00mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0402" schX={-15} schY={0} />
+      <resistor name="R12" pcbX="-14.00mm" pcbY="26.50mm" pcbRotation={0.0} layer="bottom" resistance="10k" footprint="0402" schX={-12} schY={-6} />
+      <resistor name="R13" pcbX="-12.00mm" pcbY="26.50mm" pcbRotation={0.0} layer="bottom" resistance="100k" footprint="0402" schX={-10} schY={-5} />
+      <resistor name="R15" pcbX="-10.00mm" pcbY="26.50mm" pcbRotation={0.0} layer="bottom" resistance="10" footprint="0402" schX={10} schY={-3} />
+      <resistor name="R20" pcbX="-8.00mm" pcbY="24.00mm" pcbRotation={0.0} layer="bottom" resistance="100k" footprint="0402" schX={12} schY={2} />
       <resistor name="R16" pcbX="-30.00mm" pcbY="36.00mm" pcbRotation={0.0} layer="bottom" resistance="51" footprint="0402" schX={8} schY={12} />
       <resistor name="R17" pcbX="-20.00mm" pcbY="36.00mm" pcbRotation={0.0} layer="bottom" resistance="51" footprint="0402" schX={8} schY={10} />
       <resistor name="R18" pcbX="-15.00mm" pcbY="36.00mm" pcbRotation={0.0} layer="bottom" resistance="51" footprint="0402" schX={8} schY={-10} />
