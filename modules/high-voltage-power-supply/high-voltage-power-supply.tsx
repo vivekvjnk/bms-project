@@ -37,14 +37,14 @@ export const HighVoltagePowerSupply = ({ name, schX, schY, showAsSchematicBox }:
     <MMSZ5232B name="D5" pcbX="5.00mm" pcbY="0.00mm" pcbRotation={0.0} schX={21} schY={3} /> {/* Note: parameter/part number updated in BOM to 13V Zener */}
 
     {/* Feedback Loop Components: Rectifier Diode, Smoothing Cap, and Resistor Divider */}
-    <STTH1R06 name="D3" pcbX="1.00mm" pcbY="17.00mm" pcbRotation={180.0} schX={15} schY={-2} />
-    <capacitor name="C4" pcbX="-0.23mm" pcbY="-18.50mm" pcbRotation={90.0} capacitance="15nF" voltageRating="100V" footprint="0805" schX={17} schY={-2} />
-    <resistor name="R3" pcbX="-0.23mm" pcbY="-14.00mm" pcbRotation={90.0} resistance="110k" tolerance="1%" footprint="0805" schX={19} schY={-2} />
-    <resistor name="R4" pcbX="5.00mm" pcbY="-13.50mm" pcbRotation={0.0} resistance="10.0k" tolerance="1%" footprint="0805" schX={21} schY={-2} />
+    <STTH1R06 name="D3" pcbX="-3.50mm" pcbY="17.00mm" pcbRotation={180.0} schX={15} schY={-2} />
+    <capacitor name="C4" pcbX="-0.23mm" pcbY="-19.00mm" pcbRotation={0.0} capacitance="15nF" voltageRating="100V" footprint="0805" schX={17} schY={-2} />
+    <resistor name="R3" pcbX="-0.23mm" pcbY="-15.50mm" pcbRotation={0.0} resistance="110k" tolerance="1%" footprint="0805" schX={19} schY={-2} />
+    <resistor name="R4" pcbX="-1.20mm" pcbY="-11.50mm" pcbRotation={90.0} resistance="10.0k" tolerance="1%" footprint="0805" schX={21} schY={-2} />
 
     {/* VDD pin decoupling and Local 5V LDO for VDD1 */}
-    <capacitor name="C_VDD" pcbX="15.00mm" pcbY="-30.00mm" pcbRotation={180.0} capacitance="0.1uF" voltageRating="16V" footprint="0603" maxDecouplingTraceLength={25} schX={17} schY={2} />
-    <L78L05ACD13TR name="LDO1" pcbX="-14.00mm" pcbY="-15.00mm" pcbRotation={0.0} schX={23} schY={0} />
+    <capacitor name="C_VDD" pcbX="15.00mm" pcbY="-30.00mm" pcbRotation={180.0} capacitance="0.1uF" voltageRating="16V" footprint="0603" maxDecouplingTraceLength={60} schX={17} schY={2} />
+    <L78L05ACD13TR name="LDO1" pcbX="-6.00mm" pcbY="2.00mm" pcbRotation={0.0} schX={23} schY={0} />
 
     {/* 1. HV Input Stage Connections */}
     <trace name="t_fuse_diode" path={["F1.pin2", "D_IN.anode"]} />

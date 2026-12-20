@@ -19,5 +19,4 @@ __pycache__/
 .agents/cluster_roster.json
 .agents/*.lock
 .agents/.*.lock
-
 .agents/well_known/
