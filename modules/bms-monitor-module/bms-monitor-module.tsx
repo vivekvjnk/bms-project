@@ -178,8 +178,8 @@ export const BmsMonitorModule = ({ name, schX, schY, showAsSchematicBox }: BmsMo
                    <trace name={`t_vcu_${tapIndex}`} from={`R_VC${tapIndex}.pin2`} to={`U1.pin${vcPin}`} />
                    
                    <capacitor name={`C_VC${tapIndex}`} pcbX={p_cvc?.pcbX} pcbY={p_cvc?.pcbY} pcbRotation={p_cvc?.pcbRotation} layer={p_cvc?.layer} capacitance="100nF" footprint="0603" schX={-7} schY={yPos - 0.6} />
-                   <trace name={`t_cvcu1_${tapIndex}`} from={`U1.pin${vcPin}`} to={`C_VC${tapIndex}.pin1`} />
-                   <trace name={`t_cvcu2_${tapIndex}`} from={`U1.pin${prevVcPin}`} to={`C_VC${tapIndex}.pin2`} />
+                   <trace name={`t_cvcu1_${tapIndex}`} from={`R_VC${tapIndex}.pin2`} to={`C_VC${tapIndex}.pin1`} />
+                   <trace name={`t_cvcu2_${tapIndex}`} from={tapIndex === 1 ? 'F0.pin2' : `R_VC${tapIndex - 1}.pin2`} to={`C_VC${tapIndex}.pin2`} />
                  </React.Fragment>
                ) : (
                  /* Ground Tap */
