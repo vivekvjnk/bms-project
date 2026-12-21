@@ -136,3 +136,8 @@ export const MicrocontrollerModule = ({ name, schX, schY, showAsSchematicBox }:M
     </subcircuit>
   )
 }
+export default () => (
+  <board width="50mm" height="50mm" routeRemaining={true}>
+    <MicrocontrollerModule />
+  </board>
+)
