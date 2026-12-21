@@ -91,7 +91,7 @@ export const PowerCircuit = () => {
 
       {/* Connector for Battery Stack Cell Taps (0-16) */}
       <pinheader
-        name="J_CELLS" pcbX="-21.91mm" pcbY="-46.00mm" pcbRotation={0.0}
+        name="J_CELLS" pcbX="-21.91mm" pcbY="-45.50mm" pcbRotation={0.0}
         pinCount={17}
         pinLabels={Array.from({ length: 17 }).map((_, i) => `CELL_TAP_${i}`)}
         schX={-5}
@@ -181,6 +181,25 @@ export const PowerCircuit = () => {
 
       {/* System Fault Indicator */}
       <trace name="t_cb_nfault" path={["CB.NFAULT", "J_CTRL.pin13"]} />
+
+      {/* Test Point Silkscreen Markings */}
+      <silkscreentext text="TP_IN_CHG" pcbX="2.83mm" pcbY="24.00mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_OUT_CHG" pcbX="8.76mm" pcbY="34.00mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_IN_DSG" pcbX="-6.92mm" pcbY="28.00mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_OUT_DSG" pcbX="8.89mm" pcbY="2.00mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_3V3" pcbX="-27.78mm" pcbY="13.25mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_12V" pcbX="-44.16mm" pcbY="16.05mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_GND_LV" pcbX="-43.04mm" pcbY="18.93mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_12V_GATE" pcbX="-6.88mm" pcbY="3.92mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_VDD1_5V" pcbX="-8.34mm" pcbY="0.26mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_GND_HV" pcbX="5.00mm" pcbY="0.14mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_ISENSE" pcbX="-16.10mm" pcbY="-19.75mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_SPI_CLK" pcbX="-17.50mm" pcbY="14.83mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_SPI_MOSI" pcbX="-16.02mm" pcbY="19.59mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_SPI_MISO" pcbX="-17.43mm" pcbY="13.08mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_SPI_CS" pcbX="-16.90mm" pcbY="10.95mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_DVDD_1V8" pcbX="-20.71mm" pcbY="16.05mm" fontSize="0.6mm" layer="top" />
+      <silkscreentext text="TP_CVDD_5V" pcbX="-18.92mm" pcbY="20.85mm" fontSize="0.6mm" layer="top" />
 
     </board>
   );

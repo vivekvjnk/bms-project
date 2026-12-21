@@ -41,14 +41,14 @@ export const CurrentSensing = ({ name, schX, schY, showAsSchematicBox }:ModulePr
 
       {/* U3: Signal Conditioning Buffer */}
       <TLV6001IDBVR
-        name="U3" pcbX="-15.00mm" pcbY="-24.00mm" pcbRotation={180.0}
+        name="U3" pcbX="-13.50mm" pcbY="-24.00mm" pcbRotation={180.0}
         schX="8mm"
         schY="0mm"
       />
 
       {/* Difference Amplifier Resistors (0.1% Tolerance) */}
       <resistor name="R3" pcbX="-8.00mm" pcbY="-16.00mm" pcbRotation={-90.0} layer="bottom" resistance="10k" footprint="0603" schX="6mm" schY="-1.5mm" />
-      <resistor name="R4" pcbX="-14.00mm" pcbY="-18.00mm" pcbRotation={-90.0} layer="bottom" resistance="10k" footprint="0603" schX="6mm" schY="1.5mm" />
+      <resistor name="R4" pcbX="-12.50mm" pcbY="-18.50mm" pcbRotation={-90.0} layer="bottom" resistance="10k" footprint="0603" schX="6mm" schY="1.5mm" />
       <resistor name="R5" pcbX="-10.00mm" pcbY="-20.00mm" pcbRotation={180.0} layer="bottom" resistance="8.06k" footprint="0603" schX="10mm" schY="-1.5mm" />
       <resistor name="R6" pcbX="-3.00mm" pcbY="-6.00mm" pcbRotation={-90.0} layer="bottom" resistance="8.06k" footprint="0603" schX="10mm" schY="1.5mm" />
 
