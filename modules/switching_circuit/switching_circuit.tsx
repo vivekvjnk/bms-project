@@ -33,38 +33,15 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <capacitor name="C_BULK_DSG" pcbX="5.00mm" pcbY="2.00mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" voltage="25V" footprint="0805" maxDecouplingTraceLength={60} schX="-11" schY="3" />
       <capacitor name="C_BYP_DSG" pcbX="10.00mm" pcbY="2.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" voltage="25V" footprint="0805" maxDecouplingTraceLength={60} schX="-11" schY="6" />
 
-      {/* Common Drain Net & Copper Pour for Maximum Heatsinking */}
-      <net name="COMMON_DRAIN" />
-      <copperpour 
-        name="POUR_DRAIN_HEATSINK"
-        layer="top" 
-        connectsTo="net.COMMON_DRAIN" 
-        outline={[
-          { x: 12, y: -22 },
-          { x: 44, y: -22 },
-          { x: 44, y: 46 },
-          { x: 12, y: 46 },
-        ]} 
-      />
-      <keepout
-        name="KEEPOUT_DRAIN_HEATSINK"
-        layer="top"
-        shape="rect"
-        pcbX="28mm"
-        pcbY="12mm"
-        width="32mm"
-        height="68mm"
-      />
-
       {/* MOSFET Array (CHG: Q1-Q4, DSG: Q5-Q8) */}
-      <CRSS042N10N name="Q1" pcbX="18.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="-8" connections={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q2" pcbX="18.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="-6" connections={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q3" pcbX="18.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="-4" connections={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q4" pcbX="18.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="-2" connections={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q5" pcbX="34.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="2" connections={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q6" pcbX="34.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="4" connections={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q7" pcbX="34.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="6" connections={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q8" pcbX="34.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="8" connections={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q1" pcbX="18.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="-8" />
+      <CRSS042N10N name="Q2" pcbX="18.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="-6" />
+      <CRSS042N10N name="Q3" pcbX="18.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="-4" />
+      <CRSS042N10N name="Q4" pcbX="18.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="-2" />
+      <CRSS042N10N name="Q5" pcbX="34.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="2" />
+      <CRSS042N10N name="Q6" pcbX="34.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="4" />
+      <CRSS042N10N name="Q7" pcbX="34.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="6" />
+      <CRSS042N10N name="Q8" pcbX="34.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="8" />
 
       {/* Common Gate Resistors */}
       <resistor name="R_GATE_CHG" pcbX="14.00mm" pcbY="26.00mm" pcbRotation={0.0} layer="bottom" resistance="330ohm" footprint="0603" schX="-4" schY="-6" schRotation="0" />
@@ -174,8 +151,22 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
         "VIA_Q8_S1.bottom", "R_SHUNT.pin1"
       ]} />
 
-      {/* 3. Common Drain Bus for All 8 MOSFETs on Top Layer */}
-      <trace name="TR_COMMON_DRAINS" path={["Q1.pin2", "Q2.pin2", "Q3.pin2", "Q4.pin2", "Q8.pin2", "Q7.pin2", "Q6.pin2", "Q5.pin2"]} />
+      {/* ========================================================================= */}
+      {/* High-Current Common Drain Bus (Deterministic 3mm Traces, No Copper Pour)  */}
+      {/* ========================================================================= */}
+
+      {/* 1. CHG Drain Trunk (Top to Bottom along X=18mm) */}
+      <trace name="TR_DRAIN_Q1_Q2" from="Q1.pin2" to="Q2.pin2" thickness="3.0mm" pcbStraightLine={true} layer="top" />
+      <trace name="TR_DRAIN_Q2_Q3" from="Q2.pin2" to="Q3.pin2" thickness="3.0mm" pcbStraightLine={true} layer="top" />
+      <trace name="TR_DRAIN_Q3_Q4" from="Q3.pin2" to="Q4.pin2" thickness="3.0mm" pcbStraightLine={true} layer="top" />
+
+      {/* 2. Horizontal Bridge tying CHG and DSG columns across the bottom */}
+      <trace name="TR_DRAIN_Q4_Q8" from="Q4.pin2" to="Q8.pin2" thickness="3.0mm" pcbStraightLine={true} layer="top" />
+
+      {/* 3. DSG Drain Trunk (Bottom to Top along X=34mm) */}
+      <trace name="TR_DRAIN_Q8_Q7" from="Q8.pin2" to="Q7.pin2" thickness="3.0mm" pcbStraightLine={true} layer="top" />
+      <trace name="TR_DRAIN_Q7_Q6" from="Q7.pin2" to="Q6.pin2" thickness="3.0mm" pcbStraightLine={true} layer="top" />
+      <trace name="TR_DRAIN_Q6_Q5" from="Q6.pin2" to="Q5.pin2" thickness="3.0mm" pcbStraightLine={true} layer="top" />
 
       {/* Pull-down Resistors between Gate and Source */}
       <trace name="TR_PD_CHG_GATE" from="R_PD_CHG.pin1" to="VIA_Q1_G.bottom" />
