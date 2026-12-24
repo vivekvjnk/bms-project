@@ -46,16 +46,25 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
           { x: 12, y: 46 },
         ]} 
       />
+      <keepout
+        name="KEEPOUT_DRAIN_HEATSINK"
+        layer="top"
+        shape="rect"
+        pcbX="28mm"
+        pcbY="12mm"
+        width="32mm"
+        height="68mm"
+      />
 
       {/* MOSFET Array (CHG: Q1-Q4, DSG: Q5-Q8) */}
-      <CRSS042N10N name="Q1" pcbX="18.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="-8" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q2" pcbX="18.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="-6" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q3" pcbX="18.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="-4" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q4" pcbX="18.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="-2" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q5" pcbX="34.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="2" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q6" pcbX="34.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="4" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q7" pcbX="34.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="6" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
-      <CRSS042N10N name="Q8" pcbX="34.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="8" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q1" pcbX="18.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="-8" connections={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q2" pcbX="18.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="-6" connections={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q3" pcbX="18.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="-4" connections={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q4" pcbX="18.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="-2" connections={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q5" pcbX="34.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="2" connections={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q6" pcbX="34.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="4" connections={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q7" pcbX="34.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="6" connections={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q8" pcbX="34.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="8" connections={{ pin2: "net.COMMON_DRAIN" }} />
 
       {/* Common Gate Resistors */}
       <resistor name="R_GATE_CHG" pcbX="14.00mm" pcbY="26.00mm" pcbRotation={0.0} layer="bottom" resistance="330ohm" footprint="0603" schX="-4" schY="-6" schRotation="0" />
@@ -75,20 +84,41 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <capacitor name="C_FILTER_SRN" pcbX="37.00mm" pcbY="-25.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" footprint="0603" schX="5" schY="-11" schRotation="270" />
 
       {/* Connections */}
+      {/* Gate Transition Vias (Top to Bottom Layer) */}
+      <via name="VIA_Q1_G" pcbX="11.00mm" pcbY="29.67mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q2_G" pcbX="11.00mm" pcbY="11.67mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q3_G" pcbX="11.00mm" pcbY="-6.33mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q4_G" pcbX="11.00mm" pcbY="-24.33mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="top" toLayer="bottom" />
+
+      <via name="VIA_Q5_G" pcbX="27.50mm" pcbY="29.67mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q6_G" pcbX="27.50mm" pcbY="11.67mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q7_G" pcbX="27.50mm" pcbY="-6.33mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q8_G" pcbX="27.50mm" pcbY="-24.33mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="top" toLayer="bottom" />
+
       {/* Gate Drive Traces */}
       <trace name="TR_CHG_DRV_GATE" from="U_CHG.pin6" to="R_GATE_CHG.pin1" />
-      <trace name="TR_CHG_GATE_RES" from="R_GATE_CHG.pin2" to="Q1.pin1" />
+      <trace name="TR_CHG_GATE_RES" from="R_GATE_CHG.pin2" to="VIA_Q1_G.bottom" />
       <trace name="TR_DSG_DRV_GATE" from="U_DSG.pin6" to="R_GATE_DSG.pin1" />
-      <trace name="TR_DSG_GATE_RES" from="R_GATE_DSG.pin2" to="Q5.pin1" />
+      <trace name="TR_DSG_GATE_RES" from="R_GATE_DSG.pin2" to="VIA_Q5_G.bottom" />
 
-      {/* Parallel MOSFET Gates */}
-      <trace name="TR_Q_CHG_GATES" from="Q1.pin1" to="Q2.pin1" />
-      <trace name="TR_Q_CHG_GATES_2" from="Q2.pin1" to="Q3.pin1" />
-      <trace name="TR_Q_CHG_GATES_3" from="Q3.pin1" to="Q4.pin1" />
+      {/* Parallel MOSFET Gates (Bottom-routed paths through transition vias) */}
+      <trace name="TR_Q_CHG_GATES" path={[
+        "Q1.pin1", "VIA_Q1_G.top", "VIA_Q1_G.bottom",
+        "VIA_Q2_G.bottom", "VIA_Q2_G.top", "Q2.pin1",
+        "VIA_Q2_G.top", "VIA_Q2_G.bottom",
+        "VIA_Q3_G.bottom", "VIA_Q3_G.top", "Q3.pin1",
+        "VIA_Q3_G.top", "VIA_Q3_G.bottom",
+        "VIA_Q4_G.bottom", "VIA_Q4_G.top", "Q4.pin1"
+      ]} />
 
-      <trace name="TR_Q_DSG_GATES" from="Q5.pin1" to="Q6.pin1" />
-      <trace name="TR_Q_DSG_GATES_2" from="Q6.pin1" to="Q7.pin1" />
-      <trace name="TR_Q_DSG_GATES_3" from="Q7.pin1" to="Q8.pin1" />
+      <trace name="TR_Q_DSG_GATES" path={[
+        "Q5.pin1", "VIA_Q5_G.top", "VIA_Q5_G.bottom",
+        "VIA_Q6_G.bottom", "VIA_Q6_G.top", "Q6.pin1",
+        "VIA_Q6_G.top", "VIA_Q6_G.bottom",
+        "VIA_Q7_G.bottom", "VIA_Q7_G.top", "Q7.pin1",
+        "VIA_Q7_G.top", "VIA_Q7_G.bottom",
+        "VIA_Q8_G.bottom", "VIA_Q8_G.top", "Q8.pin1"
+      ]} />
 
       {/* Parallel MOSFET Sources & Drains: Optimized Layer Segregation */}
       {/* 1. CHG Source Bus on Bottom Layer with 16 Vias (4 Vias per MOSFET) */}
@@ -148,11 +178,11 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <trace name="TR_COMMON_DRAINS" path={["Q1.pin2", "Q2.pin2", "Q3.pin2", "Q4.pin2", "Q8.pin2", "Q7.pin2", "Q6.pin2", "Q5.pin2"]} />
 
       {/* Pull-down Resistors between Gate and Source */}
-      <trace name="TR_PD_CHG_GATE" from="R_PD_CHG.pin1" to="Q1.pin1" />
-      <trace name="TR_PD_CHG_SOURCE" from="R_PD_CHG.pin2" to="Q1.pin3" />
+      <trace name="TR_PD_CHG_GATE" from="R_PD_CHG.pin1" to="VIA_Q1_G.bottom" />
+      <trace name="TR_PD_CHG_SOURCE" from="R_PD_CHG.pin2" to="VIA_Q1_S1.bottom" />
 
-      <trace name="TR_PD_DSG_GATE" from="R_PD_DSG.pin1" to="Q5.pin1" />
-      <trace name="TR_PD_DSG_SOURCE" from="R_PD_DSG.pin2" to="Q5.pin3" />
+      <trace name="TR_PD_DSG_GATE" from="R_PD_DSG.pin1" to="VIA_Q5_G.bottom" />
+      <trace name="TR_PD_DSG_SOURCE" from="R_PD_DSG.pin2" to="VIA_Q5_S1.bottom" />
 
       {/* Shunt & Power Path */}
       <trace name="TR_SHUNT_SRP" from="R_SHUNT.pin1" to="R_FILTER_SRP.pin1" />
