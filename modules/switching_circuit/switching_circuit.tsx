@@ -33,15 +33,29 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <capacitor name="C_BULK_DSG" pcbX="5.00mm" pcbY="2.00mm" pcbRotation={0.0} layer="bottom" capacitance="10uF" voltage="25V" footprint="0805" maxDecouplingTraceLength={60} schX="-11" schY="3" />
       <capacitor name="C_BYP_DSG" pcbX="10.00mm" pcbY="2.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" voltage="25V" footprint="0805" maxDecouplingTraceLength={60} schX="-11" schY="6" />
 
+      {/* Common Drain Net & Copper Pour for Maximum Heatsinking */}
+      <net name="COMMON_DRAIN" />
+      <copperpour 
+        name="POUR_DRAIN_HEATSINK"
+        layer="top" 
+        connectsTo="net.COMMON_DRAIN" 
+        outline={[
+          { x: 12, y: -22 },
+          { x: 44, y: -22 },
+          { x: 44, y: 46 },
+          { x: 12, y: 46 },
+        ]} 
+      />
+
       {/* MOSFET Array (CHG: Q1-Q4, DSG: Q5-Q8) */}
-      <CRSS042N10N name="Q1" pcbX="18.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="-8" />
-      <CRSS042N10N name="Q2" pcbX="18.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="-6" />
-      <CRSS042N10N name="Q3" pcbX="18.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="-4" />
-      <CRSS042N10N name="Q4" pcbX="18.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="-2" />
-      <CRSS042N10N name="Q5" pcbX="34.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="2" />
-      <CRSS042N10N name="Q6" pcbX="34.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="4" />
-      <CRSS042N10N name="Q7" pcbX="34.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="6" />
-      <CRSS042N10N name="Q8" pcbX="34.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="8" />
+      <CRSS042N10N name="Q1" pcbX="18.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="-8" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q2" pcbX="18.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="-6" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q3" pcbX="18.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="-4" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q4" pcbX="18.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="-2" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q5" pcbX="34.00mm" pcbY="36.00mm" pcbRotation={90.0} schX="2" schY="2" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q6" pcbX="34.00mm" pcbY="18.00mm" pcbRotation={90.0} schX="2" schY="4" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q7" pcbX="34.00mm" pcbY="0.00mm" pcbRotation={90.0} schX="2" schY="6" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
+      <CRSS042N10N name="Q8" pcbX="34.00mm" pcbY="-18.00mm" pcbRotation={90.0} schX="2" schY="8" connectsTo={{ pin2: "net.COMMON_DRAIN" }} />
 
       {/* Common Gate Resistors */}
       <resistor name="R_GATE_CHG" pcbX="14.00mm" pcbY="26.00mm" pcbRotation={0.0} layer="bottom" resistance="330ohm" footprint="0603" schX="-4" schY="-6" schRotation="0" />
@@ -76,28 +90,62 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <trace name="TR_Q_DSG_GATES_2" from="Q6.pin1" to="Q7.pin1" />
       <trace name="TR_Q_DSG_GATES_3" from="Q7.pin1" to="Q8.pin1" />
 
-      {/* Parallel MOSFET Sources */}
-      {/* CHG sources connected together and to PACK_NEG */}
-      <trace name="TR_Q_CHG_SOURCES" from="Q1.pin3" to="Q2.pin3" thickness="2.0mm" />
-      <trace name="TR_Q_CHG_SOURCES_2" from="Q2.pin3" to="Q3.pin3" thickness="2.0mm" />
-      <trace name="TR_Q_CHG_SOURCES_3" from="Q3.pin3" to="Q4.pin3" thickness="2.0mm" />
+      {/* Parallel MOSFET Sources & Drains: Optimized Layer Segregation */}
+      {/* 1. CHG Source Bus on Bottom Layer with 16 Vias (4 Vias per MOSFET) */}
+      <via name="VIA_Q1_S1" pcbX="24.50mm" pcbY="30.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q1.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q1_S2" pcbX="24.50mm" pcbY="28.88mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q1.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q1_S3" pcbX="25.70mm" pcbY="30.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q1.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q1_S4" pcbX="25.70mm" pcbY="28.88mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q1.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q2_S1" pcbX="24.50mm" pcbY="12.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q2.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q2_S2" pcbX="24.50mm" pcbY="10.88mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q2.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q2_S3" pcbX="25.70mm" pcbY="12.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q2.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q2_S4" pcbX="25.70mm" pcbY="10.88mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q2.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q3_S1" pcbX="24.50mm" pcbY="-5.53mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q3.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q3_S2" pcbX="24.50mm" pcbY="-7.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q3.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q3_S3" pcbX="25.70mm" pcbY="-5.53mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q3.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q3_S4" pcbX="25.70mm" pcbY="-7.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q3.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q4_S1" pcbX="24.50mm" pcbY="-23.52mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q4_S2" pcbX="24.50mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q4_S3" pcbX="25.70mm" pcbY="-23.52mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q4_S4" pcbX="25.70mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
+      <trace name="TR_CHG_SOURCES" path={[
+        "Q1.pin3", "VIA_Q1_S1.top", "VIA_Q1_S1.bottom", "VIA_Q1_S2.bottom", "VIA_Q1_S3.bottom", "VIA_Q1_S4.bottom",
+        "VIA_Q2_S1.bottom", "VIA_Q2_S2.bottom", "VIA_Q2_S3.bottom", "VIA_Q2_S4.bottom", "VIA_Q2_S1.top", "Q2.pin3",
+        "VIA_Q2_S2.top", "VIA_Q2_S2.bottom",
+        "VIA_Q3_S1.bottom", "VIA_Q3_S2.bottom", "VIA_Q3_S3.bottom", "VIA_Q3_S4.bottom", "VIA_Q3_S1.top", "Q3.pin3",
+        "VIA_Q3_S2.top", "VIA_Q3_S2.bottom",
+        "VIA_Q4_S1.bottom", "VIA_Q4_S2.bottom", "VIA_Q4_S3.bottom", "VIA_Q4_S4.bottom", "VIA_Q4_S1.top", "Q4.pin3"
+      ]} />
 
-      {/* DSG sources connected together and to R_SHUNT.pin1 */}
-      <trace name="TR_Q_DSG_SOURCES" from="Q5.pin3" to="Q6.pin3" thickness="2.0mm" />
-      <trace name="TR_Q_DSG_SOURCES_2" from="Q6.pin3" to="Q7.pin3" thickness="2.0mm" />
-      <trace name="TR_Q_DSG_SOURCES_3" from="Q7.pin3" to="Q8.pin3" thickness="2.0mm" />
-      <trace name="TR_DSG_SOURCES_TO_SHUNT" from="Q8.pin3" to="R_SHUNT.pin1" thickness="2.5mm" />
+      {/* 2. DSG Source Bus on Bottom Layer with 16 Vias (4 Vias per MOSFET) */}
+      <via name="VIA_Q5_S1" pcbX="40.50mm" pcbY="30.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q5.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q5_S2" pcbX="40.50mm" pcbY="28.88mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q5.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q5_S3" pcbX="41.70mm" pcbY="30.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q5.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q5_S4" pcbX="41.70mm" pcbY="28.88mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q5.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q6_S1" pcbX="40.50mm" pcbY="12.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q6.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q6_S2" pcbX="40.50mm" pcbY="10.88mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q6.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q6_S3" pcbX="41.70mm" pcbY="12.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q6.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q6_S4" pcbX="41.70mm" pcbY="10.88mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q6.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q7_S1" pcbX="40.50mm" pcbY="-5.53mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q7.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q7_S2" pcbX="40.50mm" pcbY="-7.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q7.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q7_S3" pcbX="41.70mm" pcbY="-5.53mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q7.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q7_S4" pcbX="41.70mm" pcbY="-7.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q7.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q8_S1" pcbX="40.50mm" pcbY="-23.52mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q8_S2" pcbX="40.50mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q8_S3" pcbX="41.70mm" pcbY="-23.52mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
+      <via name="VIA_Q8_S4" pcbX="41.70mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
+      <trace name="TR_DSG_SOURCES" path={[
+        "Q5.pin3", "VIA_Q5_S1.top", "VIA_Q5_S1.bottom", "VIA_Q5_S2.bottom", "VIA_Q5_S3.bottom", "VIA_Q5_S4.bottom",
+        "VIA_Q6_S1.bottom", "VIA_Q6_S2.bottom", "VIA_Q6_S3.bottom", "VIA_Q6_S4.bottom", "VIA_Q6_S1.top", "Q6.pin3",
+        "VIA_Q6_S2.top", "VIA_Q6_S2.bottom",
+        "VIA_Q7_S1.bottom", "VIA_Q7_S2.bottom", "VIA_Q7_S3.bottom", "VIA_Q7_S4.bottom", "VIA_Q7_S1.top", "Q7.pin3",
+        "VIA_Q7_S2.top", "VIA_Q7_S2.bottom",
+        "VIA_Q8_S1.bottom", "VIA_Q8_S2.bottom", "VIA_Q8_S3.bottom", "VIA_Q8_S4.bottom", "VIA_Q8_S1.top", "Q8.pin3",
+        "VIA_Q8_S1.bottom", "R_SHUNT.pin1"
+      ]} />
 
-      {/* Back-to-Back Drains Shorted Together (Common Drain Configuration) */}
-      <trace name="TR_Q_CHG_DRAINS" from="Q1.pin2" to="Q2.pin2" thickness="2.0mm" />
-      <trace name="TR_Q_CHG_DRAINS_2" from="Q2.pin2" to="Q3.pin2" thickness="2.0mm" />
-      <trace name="TR_Q_CHG_DRAINS_3" from="Q3.pin2" to="Q4.pin2" thickness="2.0mm" />
-
-      <trace name="TR_Q_DSG_DRAINS" from="Q5.pin2" to="Q6.pin2" thickness="2.0mm" />
-      <trace name="TR_Q_DSG_DRAINS_2" from="Q6.pin2" to="Q7.pin2" thickness="2.0mm" />
-      <trace name="TR_Q_DSG_DRAINS_3" from="Q7.pin2" to="Q8.pin2" thickness="2.0mm" />
-
-      <trace name="TR_CHG_DSG_COMMON_DRAINS" from="Q1.pin2" to="Q5.pin2" thickness="2.5mm" />
+      {/* 3. Common Drain Bus for All 8 MOSFETs on Top Layer */}
+      <trace name="TR_COMMON_DRAINS" path={["Q1.pin2", "Q2.pin2", "Q3.pin2", "Q4.pin2", "Q8.pin2", "Q7.pin2", "Q6.pin2", "Q5.pin2"]} />
 
       {/* Pull-down Resistors between Gate and Source */}
       <trace name="TR_PD_CHG_GATE" from="R_PD_CHG.pin1" to="Q1.pin1" />
