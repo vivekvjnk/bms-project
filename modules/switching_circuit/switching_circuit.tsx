@@ -66,7 +66,7 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <resistor name="R_PD_DSG" pcbX="15.00mm" pcbY="20.00mm" pcbRotation={0.0} layer="bottom" resistance="5.1Mohm" footprint="0603" schX="4" schY="4" schRotation="0" />
 
       {/* Current Sense Shunt */}
-      <resistor name="R_SHUNT" pcbX="34.00mm" pcbY="-32.00mm" pcbRotation={0.0} resistance="1mohm" footprint="2512" schX="2" schY="-10" />
+      <resistor name="R_SHUNT" pcbX="34.00mm" pcbY="-32.00mm" pcbRotation={0.0} layer="bottom" resistance="1mohm" footprint="2512" schX="2" schY="-10" />
       
       {/* Current Sense Filter */}
       <resistor name="R_FILTER_SRP" pcbX="31.00mm" pcbY="-27.00mm" pcbRotation={0.0} layer="bottom" resistance="100ohm" footprint="0603" schX="0" schY="-10" schRotation="270" />
