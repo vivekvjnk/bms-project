@@ -54,11 +54,11 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       {/* Current Sense Shunt */}
       <resistor name="R_SHUNT" pcbX="34.00mm" pcbY="-32.00mm" pcbRotation={0.0} layer="bottom" resistance="1mohm" footprint="2512" schX="2" schY="-10" />
       
-      {/* Current Sense Filter */}
-      <resistor name="R_FILTER_SRP" pcbX="31.00mm" pcbY="-27.00mm" pcbRotation={0.0} layer="bottom" resistance="100ohm" footprint="0603" schX="0" schY="-10" schRotation="270" />
-      <resistor name="R_FILTER_SRN" pcbX="37.00mm" pcbY="-27.00mm" pcbRotation={0.0} layer="bottom" resistance="100ohm" footprint="0603" schX="5" schY="-10" schRotation="270" />
-      <capacitor name="C_FILTER_SRP" pcbX="31.00mm" pcbY="-25.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" footprint="0603" schX="0" schY="-11" schRotation="270" />
-      <capacitor name="C_FILTER_SRN" pcbX="37.00mm" pcbY="-25.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" footprint="0603" schX="5" schY="-11" schRotation="270" />
+      {/* Current Sense Filter (Kelvin-aligned to R_SHUNT pad orientation) */}
+      <resistor name="R_FILTER_SRP" pcbX="37.00mm" pcbY="-27.00mm" pcbRotation={0.0} layer="bottom" resistance="100ohm" footprint="0603" schX="0" schY="-10" schRotation="270" />
+      <capacitor name="C_FILTER_SRP" pcbX="37.00mm" pcbY="-25.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" footprint="0603" schX="0" schY="-11" schRotation="270" />
+      <resistor name="R_FILTER_SRN" pcbX="31.00mm" pcbY="-27.00mm" pcbRotation={0.0} layer="bottom" resistance="100ohm" footprint="0603" schX="5" schY="-10" schRotation="270" />
+      <capacitor name="C_FILTER_SRN" pcbX="31.00mm" pcbY="-25.00mm" pcbRotation={0.0} layer="bottom" capacitance="100nF" footprint="0603" schX="5" schY="-11" schRotation="270" />
 
       {/* Connections */}
       {/* Gate Transition Vias (Top to Bottom Layer) */}
@@ -78,24 +78,24 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <trace name="TR_DSG_DRV_GATE" from="U_DSG.pin6" to="R_GATE_DSG.pin1" />
       <trace name="TR_DSG_GATE_RES" from="R_GATE_DSG.pin2" to="VIA_Q5_G.bottom" />
 
-      {/* Parallel MOSFET Gates (Bottom-routed paths through transition vias) */}
-      <trace name="TR_Q_CHG_GATES" path={[
-        "Q1.pin1", "VIA_Q1_G.top", "VIA_Q1_G.bottom",
-        "VIA_Q2_G.bottom", "VIA_Q2_G.top", "Q2.pin1",
-        "VIA_Q2_G.top", "VIA_Q2_G.bottom",
-        "VIA_Q3_G.bottom", "VIA_Q3_G.top", "Q3.pin1",
-        "VIA_Q3_G.top", "VIA_Q3_G.bottom",
-        "VIA_Q4_G.bottom", "VIA_Q4_G.top", "Q4.pin1"
-      ]} />
+      {/* Parallel MOSFET Gates: Deterministic Straight-Line Escapes & Bottom Distribution Buses */}
+      {/* CHG Gates */}
+      <trace name="TR_Q1_G_DOG" from="Q1.pin1" to="VIA_Q1_G.top" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_Q2_G_DOG" from="Q2.pin1" to="VIA_Q2_G.top" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_Q3_G_DOG" from="Q3.pin1" to="VIA_Q3_G.top" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_Q4_G_DOG" from="Q4.pin1" to="VIA_Q4_G.top" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_CHG_G_B12" from="VIA_Q1_G.bottom" to="VIA_Q2_G.bottom" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_CHG_G_B23" from="VIA_Q2_G.bottom" to="VIA_Q3_G.bottom" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_CHG_G_B34" from="VIA_Q3_G.bottom" to="VIA_Q4_G.bottom" pcbStraightLine={true} thickness="0.3mm" />
 
-      <trace name="TR_Q_DSG_GATES" path={[
-        "Q5.pin1", "VIA_Q5_G.top", "VIA_Q5_G.bottom",
-        "VIA_Q6_G.bottom", "VIA_Q6_G.top", "Q6.pin1",
-        "VIA_Q6_G.top", "VIA_Q6_G.bottom",
-        "VIA_Q7_G.bottom", "VIA_Q7_G.top", "Q7.pin1",
-        "VIA_Q7_G.top", "VIA_Q7_G.bottom",
-        "VIA_Q8_G.bottom", "VIA_Q8_G.top", "Q8.pin1"
-      ]} />
+      {/* DSG Gates */}
+      <trace name="TR_Q5_G_DOG" from="Q5.pin1" to="VIA_Q5_G.top" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_Q6_G_DOG" from="Q6.pin1" to="VIA_Q6_G.top" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_Q7_G_DOG" from="Q7.pin1" to="VIA_Q7_G.top" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_Q8_G_DOG" from="Q8.pin1" to="VIA_Q8_G.top" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_DSG_G_B56" from="VIA_Q5_G.bottom" to="VIA_Q6_G.bottom" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_DSG_G_B67" from="VIA_Q6_G.bottom" to="VIA_Q7_G.bottom" pcbStraightLine={true} thickness="0.3mm" />
+      <trace name="TR_DSG_G_B78" from="VIA_Q7_G.bottom" to="VIA_Q8_G.bottom" pcbStraightLine={true} thickness="0.3mm" />
 
       {/* Parallel MOSFET Sources & Drains: Optimized Layer Segregation */}
       {/* 1. CHG Source Bus on Bottom Layer with 16 Vias (4 Vias per MOSFET) */}
@@ -115,14 +115,15 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <via name="VIA_Q4_S2" pcbX="24.50mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
       <via name="VIA_Q4_S3" pcbX="25.70mm" pcbY="-23.52mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
       <via name="VIA_Q4_S4" pcbX="25.70mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
-      <trace name="TR_CHG_SOURCES" path={[
-        "Q1.pin3", "VIA_Q1_S1.top", "VIA_Q1_S1.bottom", "VIA_Q1_S2.bottom", "VIA_Q1_S3.bottom", "VIA_Q1_S4.bottom",
-        "VIA_Q2_S1.bottom", "VIA_Q2_S2.bottom", "VIA_Q2_S3.bottom", "VIA_Q2_S4.bottom", "VIA_Q2_S1.top", "Q2.pin3",
-        "VIA_Q2_S2.top", "VIA_Q2_S2.bottom",
-        "VIA_Q3_S1.bottom", "VIA_Q3_S2.bottom", "VIA_Q3_S3.bottom", "VIA_Q3_S4.bottom", "VIA_Q3_S1.top", "Q3.pin3",
-        "VIA_Q3_S2.top", "VIA_Q3_S2.bottom",
-        "VIA_Q4_S1.bottom", "VIA_Q4_S2.bottom", "VIA_Q4_S3.bottom", "VIA_Q4_S4.bottom", "VIA_Q4_S1.top", "Q4.pin3"
-      ]} />
+      {/* CHG Source Bus: Deterministic Dogbones & Bottom Inter-FET Bus */}
+      <trace name="TR_Q1_S_DOG" from="Q1.pin3" to="VIA_Q1_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+      <trace name="TR_Q2_S_DOG" from="Q2.pin3" to="VIA_Q2_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+      <trace name="TR_Q3_S_DOG" from="Q3.pin3" to="VIA_Q3_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+      <trace name="TR_Q4_S_DOG" from="Q4.pin3" to="VIA_Q4_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+
+      <trace name="TR_CHG_S_B12" from="VIA_Q1_S1.bottom" to="VIA_Q2_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
+      <trace name="TR_CHG_S_B23" from="VIA_Q2_S1.bottom" to="VIA_Q3_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
+      <trace name="TR_CHG_S_B34" from="VIA_Q3_S1.bottom" to="VIA_Q4_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
 
       {/* 2. DSG Source Bus on Bottom Layer with 16 Vias (4 Vias per MOSFET) */}
       <via name="VIA_Q5_S1" pcbX="40.50mm" pcbY="30.48mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q5.pin3" fromLayer="top" toLayer="bottom" />
@@ -141,15 +142,16 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <via name="VIA_Q8_S2" pcbX="40.50mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
       <via name="VIA_Q8_S3" pcbX="41.70mm" pcbY="-23.52mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
       <via name="VIA_Q8_S4" pcbX="41.70mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
-      <trace name="TR_DSG_SOURCES" path={[
-        "Q5.pin3", "VIA_Q5_S1.top", "VIA_Q5_S1.bottom", "VIA_Q5_S2.bottom", "VIA_Q5_S3.bottom", "VIA_Q5_S4.bottom",
-        "VIA_Q6_S1.bottom", "VIA_Q6_S2.bottom", "VIA_Q6_S3.bottom", "VIA_Q6_S4.bottom", "VIA_Q6_S1.top", "Q6.pin3",
-        "VIA_Q6_S2.top", "VIA_Q6_S2.bottom",
-        "VIA_Q7_S1.bottom", "VIA_Q7_S2.bottom", "VIA_Q7_S3.bottom", "VIA_Q7_S4.bottom", "VIA_Q7_S1.top", "Q7.pin3",
-        "VIA_Q7_S2.top", "VIA_Q7_S2.bottom",
-        "VIA_Q8_S1.bottom", "VIA_Q8_S2.bottom", "VIA_Q8_S3.bottom", "VIA_Q8_S4.bottom", "VIA_Q8_S1.top", "Q8.pin3",
-        "VIA_Q8_S1.bottom", "R_SHUNT.pin1"
-      ]} />
+      {/* DSG Source Bus: Deterministic Dogbones & Bottom Inter-FET Bus */}
+      <trace name="TR_Q5_S_DOG" from="Q5.pin3" to="VIA_Q5_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+      <trace name="TR_Q6_S_DOG" from="Q6.pin3" to="VIA_Q6_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+      <trace name="TR_Q7_S_DOG" from="Q7.pin3" to="VIA_Q7_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+      <trace name="TR_Q8_S_DOG" from="Q8.pin3" to="VIA_Q8_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+
+      <trace name="TR_DSG_S_B56" from="VIA_Q5_S1.bottom" to="VIA_Q6_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
+      <trace name="TR_DSG_S_B67" from="VIA_Q6_S1.bottom" to="VIA_Q7_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
+      <trace name="TR_DSG_S_B78" from="VIA_Q7_S1.bottom" to="VIA_Q8_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
+      <trace name="TR_DSG_S_SHUNT" from="VIA_Q8_S1.bottom" to="R_SHUNT.pin1" pcbStraightLine={true} thickness="2.0mm" />
 
       {/* ========================================================================= */}
       {/* High-Current Common Drain Bus (Deterministic 3mm Traces, No Copper Pour)  */}
@@ -169,17 +171,16 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <trace name="TR_DRAIN_Q6_Q5" from="Q6.pin2" to="Q5.pin2" thickness="3.0mm" pcbStraightLine={true} layer="top" />
 
       {/* Pull-down Resistors between Gate and Source */}
-      <trace name="TR_PD_CHG_GATE" from="R_PD_CHG.pin1" to="VIA_Q1_G.bottom" />
-      <trace name="TR_PD_CHG_SOURCE" from="R_PD_CHG.pin2" to="VIA_Q1_S1.bottom" />
-
-      <trace name="TR_PD_DSG_GATE" from="R_PD_DSG.pin1" to="VIA_Q5_G.bottom" />
-      <trace name="TR_PD_DSG_SOURCE" from="R_PD_DSG.pin2" to="VIA_Q5_S1.bottom" />
+      <trace name="TR_PD_CHG_GATE" from="R_PD_CHG.pin1" to="VIA_Q1_G.bottom" thickness="0.3mm" />
+      <trace name="TR_PD_CHG_SOURCE" from="R_PD_CHG.pin2" to="VIA_Q1_S1.bottom" thickness="0.3mm" />
+      <trace name="TR_PD_DSG_GATE" from="R_PD_DSG.pin1" to="VIA_Q5_G.bottom" thickness="0.3mm" />
+      <trace name="TR_PD_DSG_SOURCE" from="R_PD_DSG.pin2" to="VIA_Q5_S1.bottom" thickness="0.3mm" />
 
       {/* Shunt & Power Path */}
-      <trace name="TR_SHUNT_SRP" from="R_SHUNT.pin1" to="R_FILTER_SRP.pin1" />
-      <trace name="TR_SHUNT_SRN" from="R_SHUNT.pin2" to="R_FILTER_SRN.pin1" />
-      <trace name="TR_FILTER_SRP_OUT" from="R_FILTER_SRP.pin2" to="C_FILTER_SRP.pin1" />
-      <trace name="TR_FILTER_SRN_OUT" from="R_FILTER_SRN.pin2" to="C_FILTER_SRN.pin1" />
+      <trace name="TR_SHUNT_SRP" from="R_SHUNT.pin1" to="R_FILTER_SRP.pin1" pcbStraightLine={true} />
+      <trace name="TR_SHUNT_SRN" from="R_SHUNT.pin2" to="R_FILTER_SRN.pin1" pcbStraightLine={true} />
+      <trace name="TR_FILTER_SRP_OUT" from="R_FILTER_SRP.pin2" to="C_FILTER_SRP.pin1" pcbStraightLine={true} />
+      <trace name="TR_FILTER_SRN_OUT" from="R_FILTER_SRN.pin2" to="C_FILTER_SRN.pin1" pcbStraightLine={true} />
       <trace name="TR_C_FILTER_SRP_GND" from="C_FILTER_SRP.pin2" to="U_CHG.pin5" />
       <trace name="TR_C_FILTER_SRN_GND" from="C_FILTER_SRN.pin2" to="U_CHG.pin5" />
 

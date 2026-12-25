@@ -3,7 +3,7 @@ name: critical-component-placer
 description: Analyzes, partitions, and applies high-reliability manual physical floorplanning to critical electronic components in Circuit JSON designs before delegating non-critical passives to the Cypress GPU placement optimizer. Enforces high-power MOSFET isolation (creepage moats >= 12mm), connector grouping (low-voltage harness clustering vs high-current terminal strips), and planar Z-height packaging segregation. Trigger this skill when performing manual component floorplanning, setting fixed placement anchors, or preparing a circuit.json for Cypress optimization.
 license: Apache-2.0
 metadata:
-  author: MESH-Team
+  author: VHL-Team
   version: "1.0"
   category: pcb-placement
   tags:

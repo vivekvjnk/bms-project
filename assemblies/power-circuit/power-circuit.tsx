@@ -115,72 +115,72 @@ export const PowerCircuit = () => {
       
       {/* --- Power Distribution --- */}
       {/* HV Inflow */}
-      <trace name="t_hv_pos" path={["J_HV_POS.pin1", "HVPS.HV_IN_POS"]} />
+      <trace name="t_hv_pos" path={[".J_HV_POS .pin1", ".HVPS .HV_IN_POS"]} />
       
       {/* Common HV Negative Return / System HV Reference */}
-      <trace name="t_hv_neg_1" path={["J_HV_NEG.pin1", "SWC.BAT_NEG"]} thickness="2.5mm" />
-      <trace name="t_hv_neg_2" path={["SWC.BAT_NEG", "HVPS.HV_IN_NEG"]} />
-      <trace name="t_hv_neg_3" path={["SWC.BAT_NEG", "SWC.GND_B"]} />
-      <trace name="t_hv_neg_4" path={["SWC.GND_B", "CS.GND1"]} />
-      <trace name="t_hv_neg_5" path={["CS.GND1", "BMM.CELL_TAP_0"]} />
+      <trace name="t_hv_neg_1" path={[".J_HV_NEG .pin1", ".SWC .BAT_NEG"]} thickness="2.5mm" />
+      <trace name="t_hv_neg_2" path={[".SWC .BAT_NEG", ".HVPS .HV_IN_NEG"]} />
+      <trace name="t_hv_neg_3" path={[".SWC .BAT_NEG", ".SWC .GND_B"]} />
+      <trace name="t_hv_neg_4" path={[".SWC .GND_B", ".CS .GND1"]} />
+      <trace name="t_hv_neg_5" path={[".CS .GND1", ".BMM .CELL_TAP_0"]} />
       
       {/* Isolated 5V Rail for Current Sensing Hot-side */}
-      <trace name="t_vdd1_iso" path={["HVPS.VDD1_5V", "CS.VDD1"]} />
+      <trace name="t_vdd1_iso" path={[".HVPS .VDD1_5V", ".CS .VDD1"]} />
       
       {/* Gate Drive Supply */}
-      <trace name="t_vdd12v_iso" path={["HVPS.VDD_12V_GATE", "SWC.VDD_12V_GATE"]} />
+      <trace name="t_vdd12v_iso" path={[".HVPS .VDD_12V_GATE", ".SWC .VDD_12V_GATE"]} />
 
       {/* Logic Power Rails (Shared with Communication Bridge and Current Sense Cold-side) */}
-      <trace name="t_bat_12v" path={["J_CTRL.pin1", "CB.BAT"]} />
-      <trace name="t_vio_3v3_1" path={["J_CTRL.pin2", "CB.VIO"]} />
-      <trace name="t_vio_3v3_2" path={["CB.VIO", "CS.VDD2"]} />
-      <trace name="t_gnd_lv_1" path={["J_CTRL.pin3", "CB.GND"]} />
-      <trace name="t_gnd_lv_2" path={["CB.GND", "CS.GND2"]} />
-      <trace name="t_gnd_lv_3" path={["CS.GND2", "SWC.GND_LV"]} />
+      <trace name="t_bat_12v" path={[".J_CTRL .pin1", ".CB .BAT"]} />
+      <trace name="t_vio_3v3_1" path={[".J_CTRL .pin2", ".CB .VIO"]} />
+      <trace name="t_vio_3v3_2" path={[".CB .VIO", ".CS .VDD2"]} />
+      <trace name="t_gnd_lv_1" path={[".J_CTRL .pin3", ".CB .GND"]} />
+      <trace name="t_gnd_lv_2" path={[".CB .GND", ".CS .GND2"]} />
+      <trace name="t_gnd_lv_3" path={[".CS .GND2", ".SWC .GND_LV"]} />
 
       {/* Pack Return */}
-      <trace name="t_pack_neg" path={["SWC.PACK_NEG", "J_PACK_NEG.pin1"]} thickness="1.5mm" />
+      <trace name="t_pack_neg" path={[".SWC .PACK_NEG", ".J_PACK_NEG .pin1"]} thickness="1.5mm" />
 
       {/* --- Signal Interconnects --- */}
       
       {/* Daisy Chain (Head Node and Return Loop) */}
-      <trace name="t_daisy_p" path={["CB.COMH_P", "BMM.COM_LP"]} />
-      <trace name="t_daisy_n" path={["CB.COMH_N", "BMM.COM_LN"]} />
-      <trace name="t_daisy_ret_p" path={["BMM.COM_HP", "CB.COML_P"]} />
-      <trace name="t_daisy_ret_n" path={["BMM.COM_HN", "CB.COML_N"]} />
+      <trace name="t_daisy_p" path={[".CB .COMH_P", ".BMM .COM_LP"]} />
+      <trace name="t_daisy_n" path={[".CB .COMH_N", ".BMM .COM_LN"]} />
+      <trace name="t_daisy_ret_p" path={[".BMM .COM_HP", ".CB .COML_P"]} />
+      <trace name="t_daisy_ret_n" path={[".BMM .COM_HN", ".CB .COML_N"]} />
 
       {/* Integrated Shunt Sensing */}
-      <trace name="t_shunt_p" path={["SWC.SRP", "CS.SRP_IN"]} />
-      <trace name="t_shunt_n" path={["SWC.SRN", "CS.SRN_IN"]} />
+      <trace name="t_shunt_p" path={[".SWC .SRP", ".CS .SRP_IN"]} />
+      <trace name="t_shunt_n" path={[".SWC .SRN", ".CS .SRN_IN"]} />
 
       {/* Cell Tap Voltage Sensing & Balancing Paths */}
       {Array.from({ length: 17 }).map((_, i) => (
-        <trace key={`t_tap_${i}`} path={[`J_CELLS.pin${i+1}`, `BMM.CELL_TAP_${i}`]} />
+        <trace key={`t_tap_${i}`} path={[`.J_CELLS .pin${i+1}`, `.BMM .CELL_TAP_${i}`]} />
       ))}
       
       {/* Thermistor Routing */}
       {Array.from({ length: 8 }).map((_, i) => (
-        <trace key={`t_ntc_${i+1}`} path={[`J_NTC.pin${i+1}`, `BMM.NTC_CH${i+1}`]} />
+        <trace key={`t_ntc_${i+1}`} path={[`.J_NTC .pin${i+1}`, `.BMM .NTC_CH${i+1}`]} />
       ))}
-      <trace name="t_ntc_vref" path={["J_NTC.pin9", "BMM.VREF_NTC"]} />
-      <trace name="t_ntc_gnd" path={["J_NTC.pin10", "BMM.GND_NTC"]} />
+      <trace name="t_ntc_vref" path={[".J_NTC .pin9", ".BMM .VREF_NTC"]} />
+      <trace name="t_ntc_gnd" path={[".J_NTC .pin10", ".BMM .GND_NTC"]} />
       
       {/* Power Monitor Module from top of stack potential */}
-      <trace name="t_bmm_pwr" path={["BMM.BAT", "BMM.CELL_TAP_16"]} />
+      <trace name="t_bmm_pwr" path={[".BMM .BAT", ".BMM .CELL_TAP_16"]} />
 
       {/* --- System Controller / MCU Interface Breakouts --- */}
-      <trace name="t_cs_analog_out" path={["CS.ISOLATED_CURR_OUT", "J_CTRL.pin4"]} />
-      <trace name="t_spi_sclk" path={["CB.SCLK", "J_CTRL.pin5"]} />
-      <trace name="t_spi_ncs" path={["CB.nCS", "J_CTRL.pin6"]} />
-      <trace name="t_spi_mosi" path={["CB.MOSI", "J_CTRL.pin7"]} />
-      <trace name="t_spi_miso" path={["CB.MISO", "J_CTRL.pin8"]} />
+      <trace name="t_cs_analog_out" path={[".CS .ISOLATED_CURR_OUT", ".J_CTRL .pin4"]} />
+      <trace name="t_spi_sclk" path={[".CB .SCLK", ".J_CTRL .pin5"]} />
+      <trace name="t_spi_ncs" path={[".CB .nCS", ".J_CTRL .pin6"]} />
+      <trace name="t_spi_mosi" path={[".CB .MOSI", ".J_CTRL .pin7"]} />
+      <trace name="t_spi_miso" path={[".CB .MISO", ".J_CTRL .pin8"]} />
 
       {/* Switching Circuit Breakouts */}
-      <trace name="t_swc_ctrl_chg" path={["SWC.CTRL_CHG", "J_CTRL.pin9"]} />
-      <trace name="t_swc_ctrl_dsg" path={["SWC.CTRL_DSG", "J_CTRL.pin10"]} />
+      <trace name="t_swc_ctrl_chg" path={[".SWC .CTRL_CHG", ".J_CTRL .pin9"]} />
+      <trace name="t_swc_ctrl_dsg" path={[".SWC .CTRL_DSG", ".J_CTRL .pin10"]} />
 
       {/* System Fault Indicator */}
-      <trace name="t_cb_nfault" path={["CB.NFAULT", "J_CTRL.pin13"]} />
+      <trace name="t_cb_nfault" path={[".CB .NFAULT", ".J_CTRL .pin13"]} />
 
       {/* Test Point Silkscreen Markings */}
       <silkscreentext text="TP_IN_CHG" pcbX="2.83mm" pcbY="24.00mm" fontSize="0.6mm" layer="top" />

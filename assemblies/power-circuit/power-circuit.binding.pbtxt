@@ -38,17 +38,17 @@ isolation_barriers: {
 instances: {
   instance_id: "swc"
   module_name: "switching-circuit"
-  contract_file: "switching_circuit/switching-circuit.contract.pbtxt"
+  contract_file: "../../modules/switching_circuit/switching-circuit.contract.pbtxt"
 }
 instances: {
   instance_id: "cs"
   module_name: "current-sensing"
-  contract_file: "current-sensing/current-sensing.contract.pbtxt"
+  contract_file: "../../modules/current-sensing/current-sensing.contract.pbtxt"
 }
 instances: {
   instance_id: "hvps"
   module_name: "high-voltage-power-supply"
-  contract_file: "high-voltage-power-supply/high-voltage-power-supply.contract.pbtxt"
+  contract_file: "../../modules/high-voltage-power-supply/high-voltage-power-supply.contract.pbtxt"
 }
 
 # 1. Hot-side 5V isolated logic supply from HVPS to Current Sensing

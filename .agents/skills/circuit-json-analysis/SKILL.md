@@ -3,7 +3,7 @@ name: circuit-json-analysis
 description: Analyzes Circuit JSON files for structural component relationships, domain mappings (source, schematic, pcb, cad), geometric layout DRC violations (courtyard overlaps, solder paste misalignments, pad clearances), and calculates the absolute minimum and practical PCB area required for single- or double-sided placement without overlaps. Trigger this skill whenever analyzing a circuit.json file, inspecting PCB placement, sizing boards, or performing design rule checks on Circuit JSON data.
 license: Apache-2.0
 metadata:
-  author: MESH-Team
+  author: VHL-Team
   version: "1.1"
   category: pcb-layout
   tags:

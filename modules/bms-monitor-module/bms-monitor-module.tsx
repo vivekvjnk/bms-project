@@ -175,7 +175,7 @@ export const BmsMonitorModule = ({ name, schX, schY, showAsSchematicBox }: BmsMo
                    
                    <resistor name={`R_VC${tapIndex}`} pcbX={p_vc?.pcbX} pcbY={p_vc?.pcbY} pcbRotation={p_vc?.pcbRotation} layer={p_vc?.layer} resistance="1kohm" footprint="0603" schX={-9.5} schY={yPos - 0.3} />
                    <trace name={`t_fout_${tapIndex}`} from={`F${tapIndex}.pin2`} to={`R_VC${tapIndex}.pin1`} />
-                   <trace name={`t_vcu_${tapIndex}`} from={`R_VC${tapIndex}.pin2`} to={`U1.pin${vcPin}`} />
+                   <trace name={`t_vcu_${tapIndex}`} from={`R_VC${tapIndex}.pin2`} to={tapIndex === 16 ? "VIA_VC16.bottom" : `U1.pin${vcPin}`} />
                    
                    <capacitor name={`C_VC${tapIndex}`} pcbX={p_cvc?.pcbX} pcbY={p_cvc?.pcbY} pcbRotation={p_cvc?.pcbRotation} layer={p_cvc?.layer} capacitance="100nF" footprint="0603" schX={-7} schY={yPos - 0.6} />
                    <trace name={`t_cvcu1_${tapIndex}`} from={`R_VC${tapIndex}.pin2`} to={`C_VC${tapIndex}.pin1`} />
@@ -199,6 +199,11 @@ export const BmsMonitorModule = ({ name, schX, schY, showAsSchematicBox }: BmsMo
         })}
 
         {/* Power Supply Components */}
+        
+        {/* Dedicated Escape Via for Cell Tap 16 Sense Line */}
+        <via name="VIA_VC16" pcbX="-20.75mm" pcbY="-10.72mm" holeDiameter="0.3mm" outerDiameter="0.6mm" fromLayer="bottom" toLayer="top" />
+        <trace name="t_vcu_16_esc" from="VIA_VC16.top" to="U1.pin3" />
+
         <capacitor name="C_BAT" pcbX={BMM_PLACEMENTS["C_BAT"].pcbX} pcbY={BMM_PLACEMENTS["C_BAT"].pcbY} pcbRotation={BMM_PLACEMENTS["C_BAT"].pcbRotation} layer={BMM_PLACEMENTS["C_BAT"].layer} capacitance="10uF" footprint="0603" schX={-3} schY={6} />
         <trace name="t_u1_1_cbat1" from="U1.pin1" to="C_BAT.pin1" />
         <trace name="t_u1_39_cbat2" from="U1.pin39" to="C_BAT.pin2" />

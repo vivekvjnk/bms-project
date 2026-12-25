@@ -1,12 +1,13 @@
 ---
 name: assembly-synthesis-workflow
-description: Authoritative orchestrator playbook for Assembly Archy (<assembly>_archy). Governs the 4-stage assembly synthesis lifecycle, integration architecture, SCUD and hardware IDL contract authoring, A2A delegation to Assembly ANA and Assembly Layout, and dual-tier physical verification and promotion.
+description: Authoritative orchestrator Engineering Capability Package (ECP) for Assembly Archy (<assembly>_archy). Governs the 4-stage assembly synthesis lifecycle, integration architecture, SCUD and hardware IDL contract authoring, sequential A2A delegation to Assembly ANA and Assembly Layout, in-situ test point mining, and deterministic dual-metric gate auditing.
 license: Apache-2.0
 metadata:
-  author: MESH-Team
-  version: "1.0"
+  author: VHL-Team
+  version: "2.0"
   category: cluster-orchestration
   tags:
+    - ecp
     - workflow
     - assembly
     - stage-gates
@@ -16,28 +17,50 @@ metadata:
     - scud
     - idl-binding
     - physical-layout
+    - gate-auditing
+    - testpoint-synthesis
 ---
 
-# Assembly Synthesis Workflow & Cluster Orchestration
+# Assembly Synthesis Workflow & Cluster Orchestration (ECP)
 
 ## Overview
 
-The `assembly-synthesis-workflow` capability package is the authoritative orchestrator playbook for **Assembly Archy (`<assembly>_archy`)**. Operating in the root assembly cluster, Assembly Archy directs the assembly triad using the **Hierarchical Orchestrator-Worker Pattern**:
+The `assembly-synthesis-workflow` Engineering Capability Package (ECP) is the authoritative orchestrator playbook and toolsuite for **Assembly Archy (`<assembly>_archy`)**. Operating in the root assembly cluster, Assembly Archy directs the assembly triad using the **Hierarchical Orchestrator-Worker Pattern**:
 
-- **Assembly Archy (`<assembly>_archy`) [Orchestrator]**: Owns the assembly architecture, authors the Shared Circuit Understanding Document (`<assembly>.scud`) and hardware IDL binding contract (`<assembly>.binding.pbtxt`), delegates tasks to specialist workers via `a2a_peer_call`, governs the outer self-healing loop, and coordinates across clusters.
-- **Assembly ANA (`<assembly>_ana`) [Worker]**: Assembly circuit synthesizer. Authors declarative tscircuit assembly code (`<assembly>.tsx`), instantiates submodules, routes inter-module buses, and manages local inner-loop electrical verification.
-- **Assembly Layout (`<assembly>_layout`) [Worker]**: Physical PCB layout specialist. Governs board dimensioning, critical macro floorplanning, Cypress GPU wirelength optimization, discrete physical legalization, and TSX back-annotation.
+- **Assembly Archy (`<assembly>_archy`) [Orchestrator]**: Owns the assembly architecture, authors the Shared Circuit Understanding Document (`<assembly>.scud`) and hardware IDL binding contract (`<assembly>.binding.pbtxt`), delegates tasks sequentially to specialist workers via `a2a_peer_call`, enforces deterministic stage-gates via bundled verification tools, and escalates to `system_architect`.
+- **Assembly ANA (`<assembly>_ana`) [Worker]**: Assembly circuit synthesizer. Authors declarative tscircuit assembly code (`<assembly>.tsx`), instantiates submodules with origin-locking (`pcbX="0mm" pcbY="0mm"`), routes inter-module buses using dot-prefixed selectors, and manages local inner-loop electrical verification.
+- **Assembly Layout (`<assembly>_layout`) [Worker]**: Physical PCB layout specialist. Governs board dimensioning, critical macro floorplanning, Cypress GPU wirelength optimization, discrete physical legalization, pad-enclosure expansions, and TSX back-annotation.
 
 ```text
-┌────────────────────────────────────────────────────────────────────────┐
-│               4 SEQUENTIAL STAGE GATES (Assembly Lifecycle)             │
-├────────────────────┬────────────────────┬──────────────────────────────┤
-│ Stage 1 (Archy)    │ Stage 2 (ANA)      │ Stage 3 (Layout)│ Stage 4    │
-│ Integration SCUD   │ Board TSX Wiring   │ 5-Stage Physical│ Outer-Loop │
-│ & IDL Binding      │ & Bus Routing      │ Placement & TSX │ Sign-Off & │
-│ Synthesis          │                    │ Back-Annotation │ Promotion  │
-└────────────────────┴────────────────────┴─────────────────┴────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                      4 SEQUENTIAL STAGE GATES (Assembly Lifecycle)                     │
+├────────────────────┬────────────────────┬─────────────────────────────┬────────────────┤
+│ Stage 1 (Archy)    │ Stage 2 (ANA)      │ Stage 3 (Layout)            │ Stage 4        │
+│ Integration SCUD   │ Board TSX Wiring   │ 5-Stage Physical Placement, │ Deterministic  │
+│ & IDL Binding      │ & Bus Routing      │ Pad Enclosures, & TSX       │ Dual-Metric    │
+│ Synthesis          │                    │ Back-Annotation             │ Gate Sign-Off  │
+└────────────────────┴────────────────────┴─────────────────────────────┴────────────────┘
 ```
+
+---
+
+## Bundled Verification & Build Tools in `tools/`
+
+Assembly Archy is equipped with dedicated, deterministic verification and compilation tools to bridge ANA's logical wiring and Layout's physical placement:
+
+1. **`tools/build_circuit_json.py`**:
+   - Resilient Circuit JSON compilation engine for Archy.
+   - Bridges ANA's TSX wiring and Layout's physical coordinates into production-grade `circuit.json`.
+   - Incorporates exponential backoff retries against EasyEDA / JLCPCB HTTP 429 supplier footprint fetch limits.
+   - Enforces **Atomic Artifact Protection**: automatically snapshots the golden build before compilation, and restores it if an experimental build fails or yields 0 copper traces, protecting WebUI telemetry from corruption.
+2. **`tools/verify_assembly_gates.py`**:
+   - Programmatically verifies the **Dual-Metric Definition of Done** (`errors == 0` AND `pcb_traces >= min_traces`).
+   - Detects and rejects objective-function gaming (`routingDisabled={true}`).
+   - Enforces **Immutable Floorplan Anchors** (confirms external connectors/macros were not illegally shifted).
+   - Audits required **Silkscreen Test Points** (`TP_*` markings on top layer).
+3. **`tools/extract_candidate_testpoints.py`**:
+   - Programmatically mines existing routed physical vias (`pcb_via`) matching target net names from `circuit.json`.
+   - Generates ready-to-paste non-destructive `<silkscreentext ... />` JSX tags with compact font sizing (`0.6mm`).
 
 ---
 
@@ -63,10 +86,6 @@ Archy must author and maintain `<assembly>.scud` containing exactly these 5 sect
 3. `3. Comprehensive Components Inventory (BOM)`: Unified inventory of constituent submodules, discrete assembly support components, and external pin headers/connectors.
 4. `4. Topology, Interconnect & Signal/Power Flow`: Exact pin-to-pin mapping between submodules and external assembly connectors, power rail distribution, and isolation moats.
 5. `5. Uncertainties, Engineering Assumptions & Risks`: Running log tracking ambiguous pin behaviors, unverified cross-module timing, or documentation gaps (No Silent Inference rule).
-
-#### Document Status Token (`IN_PROGRESS`)
-- If required interface details are missing or awaiting human clarification, append `IN_PROGRESS` as a standalone line at the end of `<assembly>.scud`.
-- Remove `IN_PROGRESS` only when the architecture is complete and self-consistent.
 
 #### Hardware IDL Binding Gate (`<assembly>.binding.pbtxt`)
 Archy must author `<assembly>.binding.pbtxt` defining all module instances, system-boundary bindings, and inter-module nets, then verify with:
@@ -96,67 +115,63 @@ python3 -m vhl_hardware_idl verify-binding <assembly>.binding.pbtxt
 
 ---
 
-### Stage 3: Autonomous 5-Stage Physical Placement Pipeline Delegation
+### Stage 3: Autonomous Physical Placement Pipeline Delegation
 - **Cognitive Owner**: `<assembly>_archy` (Delegation & Sign-off)
 - **Assigned Worker**: `<assembly>_layout`
 - **Archy Delegation Action**:
-  Once Gate 2 is achieved, Archy dispatches the physical layout workflow to `<assembly>_layout` via `a2a_peer_call`:
+  Once Gate 2 is achieved, Archy dispatches the physical layout workflow to `<assembly>_layout` via `a2a_peer_call` with **explicit blast-radius boundaries**:
   ```bash
   .agents/skills/a2a-peer-dialing/tools/a2a_peer_call send \
     --peer <assembly>_layout \
-    --message "Execute the autonomous 5-stage physical component placement pipeline for assembly {{assemblyName}}. (1) Sizing: calculate_min_pcb_area.py on dist/{{assemblyName}}/circuit.json to verify board area. (2) Floorplan: extract_critical_devices.py and floorplan_circuit.py to lock critical anchors with 2D rigid affine propagation into circuit_floorplanned.json. (3) Cloud GPU Global Placement: run Cypress DREAMPlace GPU placement by delegating to remote Google Colab runtime via '.agents/skills/cypress-pcb-placer/tools/run_placer.sh' (remote 'cypress_runtime:cypress_colab_runtime'). (4) Legalization: resolve_placement_conflicts.py and drc_layout_analyzer.py with pad keepout enclosure expansion until achieving 0 overlaps and 0 boundary violations. (5) Back-Annotation: backannotate_to_tsx.py to stamp physical coordinates directly into {{assemblyName}}.tsx and submodule TSX files, and verify 100% bit-perfect convergence against tsci build. Report telemetry back to {{assemblyName}}_archy."
+    --message "Execute autonomous physical placement for assembly {{assemblyName}}. Invariants to enforce: (1) LOCKED ANCHORS: External edge connectors are FIXED and must NOT be moved. (2) Sizing: calculate_min_pcb_area.py on dist/{{assemblyName}}/circuit.json. (3) Macro Floorplan: lock critical anchors into circuit_floorplanned.json. (4) Cloud GPU Placement: run Cypress DREAMPlace GPU placement via '.agents/skills/cypress-pcb-placer/tools/run_placer.sh' (remote 'cypress_runtime:cypress_colab_runtime'). (5) Legalization: resolve_placement_conflicts.py and drc_layout_analyzer.py ensuring zero courtyard overlaps. (6) Back-Annotation: backannotate_to_tsx.py and verify 100% convergence via tsci build. Report telemetry back to {{assemblyName}}_archy."
   ```
 - **Definition of Done (Gate 3)**:
   1. Exact zero courtyard overlaps across all layers (top, bottom, and plated through-holes).
   2. Exact zero board boundary violations.
   3. Critical domain isolation clearances (e.g. galvanic/high-voltage moats) strictly maintained.
   4. 100% of placed coordinates stamped into declarative TSX source files.
-  5. Bit-perfect re-compilation via `tsci build` (coordinate drift $\le 0.01\text{ mm}$, 0 broken traces).
+  5. Bit-perfect re-compilation via `tsci build`.
 
 ---
 
-### Stage 4: Promotion, Ledger Commit & Assembly Sign-off
-- **Cognitive Owner**: `<assembly>_archy` (Direct Execution)
-- **Action**:
-  1. Review telemetry returned by `<assembly>_layout`.
-  2. Perform final verification using `verify_floorplan.py`.
-  3. Record assembly milestone into SQLite ledger (`state.db` / `tasks.db`).
-  4. Create atomic Git commit on master trunk branch.
-  5. Transmit completion notification to Human Orchestrator / `root_master_archy`.
+### Stage 4: In-Situ Test Point Synthesis & Dual-Metric Gate Auditing
+- **Cognitive Owner**: `<assembly>_archy` (Direct Verification)
+- **In-Situ Silkscreen Test Point Synthesis**:
+  When testability probes are required (e.g., gate driver I/Os, power rails, SPI bus), Archy must **never** add physical test pads that disrupt copper netlists. Instead, run:
+  ```bash
+  python3 .agents/skills/assembly-synthesis-workflow/tools/extract_candidate_testpoints.py \
+    --circuit-json dist/{{assemblyName}}/{{assemblyName}}/circuit.json \
+    --nets CTRL_CHG CTRL_DSG 3V3 12V ISENSE
+  ```
+  Incorporate the generated `<silkscreentext ... fontSize="0.6mm" />` tags directly into `<assembly>.tsx`.
+
+- **Programmatic Gate Verification**:
+  Before reporting sign-off to `system_architect`, Archy must run:
+  ```bash
+  python3 .agents/skills/assembly-synthesis-workflow/tools/verify_assembly_gates.py \
+    --circuit-json dist/{{assemblyName}}/{{assemblyName}}/circuit.json \
+    --tsx assemblies/{{assemblyName}}/{{assemblyName}}.tsx \
+    --min-traces 100
+  ```
+- **Definition of Done (Gate 4)**:
+  1. `verify_assembly_gates.py` returns `[GATE VERDICT: PASSED / SIGN-OFF APPROVED]` (exit code `0`).
+  2. `errors == 0` AND `pcb_traces >= min_traces` (positive physical traces verified).
+  3. `routingDisabled` is `false`.
+  4. All fixed edge-connector anchors match system mechanical stacking specs.
 
 ---
 
-## Inter-Agent Task Delegation Contracts
+## Escalation & Diagnostic Protocols
 
-Archy communicates strictly using self-contained JSON/text payloads over `a2a_peer_call`:
+### 1. The 3-Attempt Circuit Bounded Loop
+- Archy allows `<assembly>_ana` or `<assembly>_layout` a maximum of **3 inner-loop attempts** to converge on clean builds.
+- If errors persist after 3 attempts, Archy must intervene:
+  - Check `circuit.json` error breakdown using pre-dispatch triage.
+  - Check if child module interface ports lack single-pin `connectsTo` bindings.
+  - Re-space conflicting passives or adjust placement constraints.
 
-### Status Polling Protocol
-```bash
-# Check status of dispatched task
-.agents/skills/a2a-peer-dialing/tools/a2a_peer_call status --task-id <TASK_ID>
-
-# Stream recent logs
-.agents/skills/a2a-peer-dialing/tools/a2a_peer_call log --task-id <TASK_ID> --lines 50
-```
-
----
-
-## Dual-Tier Assembly Self-Healing Protocol
-
-```text
-[ANA Inner Loop / Layout Legalization (Tier 1: <=3 attempts)]
-        │
-        ├── SUCCESS ──► Reports telemetry to Archy
-        │
-        └── ESCALATION (>3 attempts / Overlap Defect / Interface Mismatch)
-                │
-                ▼
-[Archy Assembly Outer Loop (Tier 2: <=3 cluster attempts)]
-        │
-        ├── [Port / Pin Mismatch] ──► Negotiate with Module Archy via A2A or adjust SCUD
-        ├── [Area / Density Defect] ──► Adjust board outline or layer strategy (single vs double-sided)
-        └── [Unresolvable Ambiguity]
-                │
-                ▼
-[Hierarchical Escalation to Human Agent / root_master_archy]
-```
+### 2. Platform Escalation to `system_architect`
+- If a deterministic compiler failure (e.g., TypeError in `getSimpleRouteJsonFromCircuitJson`, autorouter solver crash, EasyEDA rate limit) reproduces across 2 iterations with valid TSX, Archy must halt worker retries and escalate to `system_architect` with:
+  - Minimal reproduction snippet.
+  - Stack trace / log extract.
+  - Specific subcircuit and port ids involved.
