@@ -115,11 +115,46 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <via name="VIA_Q4_S2" pcbX="24.50mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
       <via name="VIA_Q4_S3" pcbX="25.70mm" pcbY="-23.52mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
       <via name="VIA_Q4_S4" pcbX="25.70mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q4.pin3" fromLayer="top" toLayer="bottom" />
-      {/* CHG Source Bus: Deterministic Dogbones & Bottom Inter-FET Bus */}
-      <trace name="TR_Q1_S_DOG" from="Q1.pin3" to="VIA_Q1_S1.top" pcbStraightLine={true} thickness="1.5mm" />
-      <trace name="TR_Q2_S_DOG" from="Q2.pin3" to="VIA_Q2_S1.top" pcbStraightLine={true} thickness="1.5mm" />
-      <trace name="TR_Q3_S_DOG" from="Q3.pin3" to="VIA_Q3_S1.top" pcbStraightLine={true} thickness="1.5mm" />
-      <trace name="TR_Q4_S_DOG" from="Q4.pin3" to="VIA_Q4_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+      {/* CHG Source Bus: 4-Via Matrix per FET & Bottom Inter-FET Bus */}
+      {/* Q1 4-Via Source Bridge (Top & Bottom Copper Ties) */}
+      <trace name="TR_Q1_S_DOG1" from="Q1.pin3" to="VIA_Q1_S1.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q1_S_DOG2" from="Q1.pin3" to="VIA_Q1_S2.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q1_S_T13" from="VIA_Q1_S1.top" to="VIA_Q1_S3.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q1_S_T24" from="VIA_Q1_S2.top" to="VIA_Q1_S4.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q1_S_B12" from="VIA_Q1_S1.bottom" to="VIA_Q1_S2.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q1_S_B34" from="VIA_Q1_S3.bottom" to="VIA_Q1_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q1_S_B13" from="VIA_Q1_S1.bottom" to="VIA_Q1_S3.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q1_S_B24" from="VIA_Q1_S2.bottom" to="VIA_Q1_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+
+      {/* Q2 4-Via Source Bridge (Top & Bottom Copper Ties) */}
+      <trace name="TR_Q2_S_DOG1" from="Q2.pin3" to="VIA_Q2_S1.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q2_S_DOG2" from="Q2.pin3" to="VIA_Q2_S2.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q2_S_T13" from="VIA_Q2_S1.top" to="VIA_Q2_S3.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q2_S_T24" from="VIA_Q2_S2.top" to="VIA_Q2_S4.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q2_S_B12" from="VIA_Q2_S1.bottom" to="VIA_Q2_S2.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q2_S_B34" from="VIA_Q2_S3.bottom" to="VIA_Q2_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q2_S_B13" from="VIA_Q2_S1.bottom" to="VIA_Q2_S3.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q2_S_B24" from="VIA_Q2_S2.bottom" to="VIA_Q2_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+
+      {/* Q3 4-Via Source Bridge (Top & Bottom Copper Ties) */}
+      <trace name="TR_Q3_S_DOG1" from="Q3.pin3" to="VIA_Q3_S1.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q3_S_DOG2" from="Q3.pin3" to="VIA_Q3_S2.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q3_S_T13" from="VIA_Q3_S1.top" to="VIA_Q3_S3.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q3_S_T24" from="VIA_Q3_S2.top" to="VIA_Q3_S4.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q3_S_B12" from="VIA_Q3_S1.bottom" to="VIA_Q3_S2.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q3_S_B34" from="VIA_Q3_S3.bottom" to="VIA_Q3_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q3_S_B13" from="VIA_Q3_S1.bottom" to="VIA_Q3_S3.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q3_S_B24" from="VIA_Q3_S2.bottom" to="VIA_Q3_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+
+      {/* Q4 4-Via Source Bridge (Top & Bottom Copper Ties) */}
+      <trace name="TR_Q4_S_DOG1" from="Q4.pin3" to="VIA_Q4_S1.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q4_S_DOG2" from="Q4.pin3" to="VIA_Q4_S2.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q4_S_T13" from="VIA_Q4_S1.top" to="VIA_Q4_S3.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q4_S_T24" from="VIA_Q4_S2.top" to="VIA_Q4_S4.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q4_S_B12" from="VIA_Q4_S1.bottom" to="VIA_Q4_S2.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q4_S_B34" from="VIA_Q4_S3.bottom" to="VIA_Q4_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q4_S_B13" from="VIA_Q4_S1.bottom" to="VIA_Q4_S3.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q4_S_B24" from="VIA_Q4_S2.bottom" to="VIA_Q4_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
 
       <trace name="TR_CHG_S_B12" from="VIA_Q1_S1.bottom" to="VIA_Q2_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
       <trace name="TR_CHG_S_B23" from="VIA_Q2_S1.bottom" to="VIA_Q3_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
@@ -142,11 +177,46 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <via name="VIA_Q8_S2" pcbX="40.50mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
       <via name="VIA_Q8_S3" pcbX="41.70mm" pcbY="-23.52mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
       <via name="VIA_Q8_S4" pcbX="41.70mm" pcbY="-25.12mm" holeDiameter="0.4mm" outerDiameter="0.8mm" connectsTo="Q8.pin3" fromLayer="top" toLayer="bottom" />
-      {/* DSG Source Bus: Deterministic Dogbones & Bottom Inter-FET Bus */}
-      <trace name="TR_Q5_S_DOG" from="Q5.pin3" to="VIA_Q5_S1.top" pcbStraightLine={true} thickness="1.5mm" />
-      <trace name="TR_Q6_S_DOG" from="Q6.pin3" to="VIA_Q6_S1.top" pcbStraightLine={true} thickness="1.5mm" />
-      <trace name="TR_Q7_S_DOG" from="Q7.pin3" to="VIA_Q7_S1.top" pcbStraightLine={true} thickness="1.5mm" />
-      <trace name="TR_Q8_S_DOG" from="Q8.pin3" to="VIA_Q8_S1.top" pcbStraightLine={true} thickness="1.5mm" />
+      {/* DSG Source Bus: 4-Via Matrix per FET & Bottom Inter-FET Bus */}
+      {/* Q5 4-Via Source Bridge (Top & Bottom Copper Ties) */}
+      <trace name="TR_Q5_S_DOG1" from="Q5.pin3" to="VIA_Q5_S1.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q5_S_DOG2" from="Q5.pin3" to="VIA_Q5_S2.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q5_S_T13" from="VIA_Q5_S1.top" to="VIA_Q5_S3.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q5_S_T24" from="VIA_Q5_S2.top" to="VIA_Q5_S4.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q5_S_B12" from="VIA_Q5_S1.bottom" to="VIA_Q5_S2.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q5_S_B34" from="VIA_Q5_S3.bottom" to="VIA_Q5_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q5_S_B13" from="VIA_Q5_S1.bottom" to="VIA_Q5_S3.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q5_S_B24" from="VIA_Q5_S2.bottom" to="VIA_Q5_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+
+      {/* Q6 4-Via Source Bridge (Top & Bottom Copper Ties) */}
+      <trace name="TR_Q6_S_DOG1" from="Q6.pin3" to="VIA_Q6_S1.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q6_S_DOG2" from="Q6.pin3" to="VIA_Q6_S2.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q6_S_T13" from="VIA_Q6_S1.top" to="VIA_Q6_S3.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q6_S_T24" from="VIA_Q6_S2.top" to="VIA_Q6_S4.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q6_S_B12" from="VIA_Q6_S1.bottom" to="VIA_Q6_S2.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q6_S_B34" from="VIA_Q6_S3.bottom" to="VIA_Q6_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q6_S_B13" from="VIA_Q6_S1.bottom" to="VIA_Q6_S3.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q6_S_B24" from="VIA_Q6_S2.bottom" to="VIA_Q6_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+
+      {/* Q7 4-Via Source Bridge (Top & Bottom Copper Ties) */}
+      <trace name="TR_Q7_S_DOG1" from="Q7.pin3" to="VIA_Q7_S1.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q7_S_DOG2" from="Q7.pin3" to="VIA_Q7_S2.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q7_S_T13" from="VIA_Q7_S1.top" to="VIA_Q7_S3.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q7_S_T24" from="VIA_Q7_S2.top" to="VIA_Q7_S4.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q7_S_B12" from="VIA_Q7_S1.bottom" to="VIA_Q7_S2.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q7_S_B34" from="VIA_Q7_S3.bottom" to="VIA_Q7_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q7_S_B13" from="VIA_Q7_S1.bottom" to="VIA_Q7_S3.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q7_S_B24" from="VIA_Q7_S2.bottom" to="VIA_Q7_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+
+      {/* Q8 4-Via Source Bridge (Top & Bottom Copper Ties) */}
+      <trace name="TR_Q8_S_DOG1" from="Q8.pin3" to="VIA_Q8_S1.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q8_S_DOG2" from="Q8.pin3" to="VIA_Q8_S2.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q8_S_T13" from="VIA_Q8_S1.top" to="VIA_Q8_S3.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q8_S_T24" from="VIA_Q8_S2.top" to="VIA_Q8_S4.top" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q8_S_B12" from="VIA_Q8_S1.bottom" to="VIA_Q8_S2.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q8_S_B34" from="VIA_Q8_S3.bottom" to="VIA_Q8_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q8_S_B13" from="VIA_Q8_S1.bottom" to="VIA_Q8_S3.bottom" pcbStraightLine={true} thickness="1.2mm" />
+      <trace name="TR_Q8_S_B24" from="VIA_Q8_S2.bottom" to="VIA_Q8_S4.bottom" pcbStraightLine={true} thickness="1.2mm" />
 
       <trace name="TR_DSG_S_B56" from="VIA_Q5_S1.bottom" to="VIA_Q6_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
       <trace name="TR_DSG_S_B67" from="VIA_Q6_S1.bottom" to="VIA_Q7_S1.bottom" pcbStraightLine={true} thickness="2.0mm" />
