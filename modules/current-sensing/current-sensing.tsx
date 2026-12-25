@@ -54,7 +54,7 @@ export const CurrentSensing = ({ name, schX, schY, showAsSchematicBox }:ModulePr
 
       {/* VCM Bias Divider (VDD2 / 2) */}
       <resistor name="R7" pcbX="-6.00mm" pcbY="-6.50mm" pcbRotation={90.0} layer="bottom" resistance="100k" footprint="0603" schX="7mm" schY="3mm" />
-      <resistor name="R8" pcbX="-10.00mm" pcbY="-6.50mm" pcbRotation={180.0} layer="bottom" resistance="100k" footprint="0603" schX="9mm" schY="3mm" />
+      <resistor name="R8" pcbX="-10.00mm" pcbY="-6.50mm" pcbRotation={90.0} layer="bottom" resistance="100k" footprint="0603" schX="9mm" schY="3mm" />
 
       {/* Input Filter Resistors */}
       <resistor name="R1" pcbX="-2.50mm" pcbY="-11.00mm" pcbRotation={180.0} layer="bottom" resistance="10" footprint="0603" schX="-6.67mm" schY="-1.5mm" />

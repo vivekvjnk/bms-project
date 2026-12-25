@@ -251,8 +251,8 @@ export const SwitchingCircuit = ({ name, schX, schY, showAsSchematicBox }: Modul
       <trace name="TR_SHUNT_SRN" from="R_SHUNT.pin2" to="R_FILTER_SRN.pin1" pcbStraightLine={true} />
       <trace name="TR_FILTER_SRP_OUT" from="R_FILTER_SRP.pin2" to="C_FILTER_SRP.pin1" pcbStraightLine={true} />
       <trace name="TR_FILTER_SRN_OUT" from="R_FILTER_SRN.pin2" to="C_FILTER_SRN.pin1" pcbStraightLine={true} />
-      <trace name="TR_C_FILTER_SRP_GND" from="C_FILTER_SRP.pin2" to="U_CHG.pin5" />
-      <trace name="TR_C_FILTER_SRN_GND" from="C_FILTER_SRN.pin2" to="U_CHG.pin5" />
+      <trace name="TR_C_FILTER_SRP_GND" path={["C_FILTER_SRP.pin2", "R_SHUNT.pin2"]} />
+      <trace name="TR_C_FILTER_SRN_GND" path={["C_FILTER_SRN.pin2", "R_SHUNT.pin2"]} />
 
       {/* Decoupling Capacitor Connections */}
       <trace name="TR_DRV_VCC_LINK" from="U_CHG.pin8" to="U_DSG.pin8" />
