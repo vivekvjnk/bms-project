@@ -1,0 +1,146 @@
+Building 1 file(s)...
+Building assemblies/power-circuit/power-circuit.tsx...
+Generating circuit JSON...
+trace: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)
+Autorouting phase 1/1 has been running for 10.0s; enabling phase diagnostics. Re-run with --autorouter-debug for full autorouter logs from the start.
+Autorouting <group#2336 name=".SWC" /> phase 1/1 long-running start: connections=30, obstacles=106, previous_traces=96, router=tscircuit, solver=AutoroutingPipelineSolver9_PreloadedTraceGraph, cache=miss, cache_id=12cad7cd/ba07a131
+  connections: TR_CHG_DRV_GATE, TR_CHG_GATE_RES, TR_DSG_DRV_GATE, TR_DSG_GATE_RES, TR_PD_CHG_GATE, TR_PD_CHG_SOURCE, TR_PD_DSG_GATE, TR_PD_DSG_SOURCE, TR_C_FILTER_SRP_GND, TR_C_FILTER_SRN_GND, TR_DRV_VCC_LINK, TR_DRV_GND_LINK, TR_DRV_GND_LV_LINK, TR_BULK_CHG_VDD, TR_BULK_CHG_GND, TR_BYP_CHG_VDD, TR_BYP_CHG_GND, TR_BULK_DSG_VDD, TR_BULK_DSG_GND, TR_BYP_DSG_VDD, TR_BYP_DSG_GND, BAT_NEG to R_SHUNT.pin2, PACK_NEG to Q1.S, SRP to R_FILTER_SRP.pin2, SRN to R_FILTER_SRN.pin2, VDD_12V_GATE to U_CHG.VCC, GND_B to U_CHG.GND, GND_LV to U_CHG.CAT, CTRL_CHG to U_CHG.AN, CTRL_DSG to U_DSG.AN
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=11 progress=54% iterations_per_second=0 elapsed=10.1s
+  hardest connections: U_CHG.VCC -> C_BULK_CHG.pin1 (31 iters), U_CHG.GND -> C_BYP_CHG.pin2 (28 iters), U_DSG.VCC -> C_BULK_DSG.pin1 (26 iters), U_DSG.VO2 -> R_GATE_DSG.pin1 (25 iters), U_CHG.VO2 -> R_GATE_CHG.pin1 (24 iters)
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityForceImproveSolver steps=11 progress=57% iterations_per_second=0 elapsed=10.3s
+  phase 1/1 done: routed_traces=110, jumpers=0, errors=0, elapsed=13.5s
+Could not save autorouting paths for subcircuit_source_group_4: Only port-anchored wire/via/through-pad routes can be saved
+Could not save autorouting paths for subcircuit_source_group_2: pcbTracePaths must cover every connection in the phase; missing: unnamed connection
+Could not save autorouting paths for subcircuit_source_group_3: pcbTracePaths must cover every connection in the phase; missing: unnamed connection
+Could not save autorouting paths for subcircuit_source_group_1: pcbTracePaths must cover every connection in the phase; missing: unnamed connection
+Could not save autorouting paths for subcircuit_source_group_0: PCB port selector is not unique: .BMM port.top
+Autorouting phase 1/1 has been running for 71.2s; enabling phase diagnostics. Re-run with --autorouter-debug for full autorouter logs from the start.
+Autorouting <board#2515 /> phase 1/1 long-running start: connections=57, obstacles=559, previous_traces=370, router=tscircuit, solver=AutoroutingPipelineSolver9_PreloadedTraceGraph, cache=miss, cache_id=12cad7cd/4dd57aa1
+  connections: t_hv_pos, t_hv_neg_1, t_hv_neg_2, t_hv_neg_3, t_hv_neg_4, t_hv_neg_5, t_vdd1_iso, t_vdd12v_iso, t_bat_12v, t_vio_3v3_1, t_vio_3v3_2, t_gnd_lv_1, t_gnd_lv_2, t_gnd_lv_3, t_pack_neg, t_daisy_p, t_daisy_n, t_daisy_ret_p, t_daisy_ret_n, t_shunt_p, t_shunt_n, J_CELLS.CELL_TAP_0 to CELL_TAP_0, J_CELLS.CELL_TAP_1 to CELL_TAP_1, J_CELLS.CELL_TAP_2 to CELL_TAP_2, J_CELLS.CELL_TAP_3 to CELL_TAP_3, J_CELLS.CELL_TAP_4 to CELL_TAP_4, J_CELLS.CELL_TAP_5 to CELL_TAP_5, J_CELLS.CELL_TAP_6 to CELL_TAP_6, J_CELLS.CELL_TAP_7 to CELL_TAP_7, J_CELLS.CELL_TAP_8 to CELL_TAP_8, J_CELLS.CELL_TAP_9 to CELL_TAP_9, J_CELLS.CELL_TAP_10 to CELL_TAP_10, J_CELLS.CELL_TAP_11 to CELL_TAP_11, J_CELLS.CELL_TAP_12 to CELL_TAP_12, J_CELLS.CELL_TAP_13 to CELL_TAP_13, J_CELLS.CELL_TAP_14 to CELL_TAP_14, J_CELLS.CELL_TAP_15 to CELL_TAP_15, J_CELLS.CELL_TAP_16 to CELL_TAP_16, J_NTC.NTC_CH1 to NTC_CH1, J_NTC.NTC_CH2 to NTC_CH2, J_NTC.NTC_CH3 to NTC_CH3, J_NTC.NTC_CH4 to NTC_CH4, J_NTC.NTC_CH5 to NTC_CH5, J_NTC.NTC_CH6 to NTC_CH6, J_NTC.NTC_CH7 to NTC_CH7, J_NTC.NTC_CH8 to NTC_CH8, t_ntc_vref, t_ntc_gnd, t_bmm_pwr, t_cs_analog_out, t_spi_sclk, t_spi_ncs, t_spi_mosi, t_spi_miso, t_swc_ctrl_chg, t_swc_ctrl_dsg, t_cb_nfault
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=uniformPortDistributionSolver steps=5 progress=50% iterations_per_second=555089 elapsed=71.3s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=edgeSolver steps=6 progress=32% iterations_per_second=24857 elapsed=71.3s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=edgeSolver steps=8 progress=32% iterations_per_second=51794 elapsed=108.3s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=edgeSolver steps=11 progress=32% iterations_per_second=49773 elapsed=166.6s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=edgeSolver steps=14 progress=32% iterations_per_second=7286 elapsed=211.2s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityForceImproveSolver steps=17 progress=57% iterations_per_second=10996 elapsed=272.5s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=37 progress=84% iterations_per_second=168 elapsed=293.8s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=55 progress=84% iterations_per_second=1718 elapsed=304.3s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=74 progress=84% iterations_per_second=1769 elapsed=314.9s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=105 progress=84% iterations_per_second=2235 elapsed=325.0s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=130 progress=84% iterations_per_second=7402 elapsed=335.1s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=155 progress=84% iterations_per_second=11494 elapsed=345.1s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=185 progress=84% iterations_per_second=9776 elapsed=355.4s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=214 progress=85% iterations_per_second=8429 elapsed=365.7s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=236 progress=85% iterations_per_second=7477 elapsed=376.0s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=256 progress=85% iterations_per_second=7908 elapsed=386.1s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=280 progress=85% iterations_per_second=5209 elapsed=396.4s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=304 progress=85% iterations_per_second=6311 elapsed=406.7s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=328 progress=85% iterations_per_second=3333 elapsed=416.9s
+  phase 1/1 progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=354 progress=85% iterations_per_second=12396 elapsed=427.2s
+  phase 1/1 done: routed_traces=264, jumpers=0, errors=0, elapsed=435.6s
+Could not save autorouting paths for subcircuit_source_group_5: Saved routes must connect to a PCB port in this phase
+Circuit JSON written to dist/assemblies/power-circuit/power-circuit/circuit.json
+The "Q" prefix is being used with a <chip />, try using it with a <transistor />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+The "F" prefix is being used with a <chip />, try using it with a <fuse />
+<trace#4190(from:.BMM > .BAT to:U1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4191(from:.BMM > .CELL_TAP_0 to:F0.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4192(from:.BMM > .CELL_TAP_1 to:F1.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4193(from:.BMM > .CELL_TAP_2 to:F2.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4194(from:.BMM > .CELL_TAP_3 to:F3.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4195(from:.BMM > .CELL_TAP_4 to:F4.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4196(from:.BMM > .CELL_TAP_5 to:F5.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4197(from:.BMM > .CELL_TAP_6 to:F6.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4198(from:.BMM > .CELL_TAP_7 to:F7.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+<trace#4199(from:.BMM > .CELL_TAP_8 to:F8.pin1) /> is missing a name. Add a name prop to make the trace easier to identify.
+U1 has no pin with requires_power=true
+U1 has no pin with requires_ground=true
+All pins on U1 are underspecified (no pinAttributes set)
+Q1 has no pin with requires_power=true
+Q1 has no pin with requires_ground=true
+All pins on Q1 are underspecified (no pinAttributes set)
+F0 has no pin with requires_power=true
+F0 has no pin with requires_ground=true
+All pins on F0 are underspecified (no pinAttributes set)
+F1 has no pin with requires_power=true
+F1 has no pin with requires_ground=true
+All pins on F1 are underspecified (no pinAttributes set)
+F2 has no pin with requires_power=true
+F2 has no pin with requires_ground=true
+All pins on F2 are underspecified (no pinAttributes set)
+F3 has no pin with requires_power=true
+F3 has no pin with requires_ground=true
+All pins on F3 are underspecified (no pinAttributes set)
+F4 has no pin with requires_power=true
+F4 has no pin with requires_ground=true
+All pins on F4 are underspecified (no pinAttributes set)
+F5 has no pin with requires_power=true
+F5 has no pin with requires_ground=true
+All pins on F5 are underspecified (no pinAttributes set)
+F6 has no pin with requires_power=true
+F6 has no pin with requires_ground=true
+All pins on F6 are underspecified (no pinAttributes set)
+F7 has no pin with requires_power=true
+F7 has no pin with requires_ground=true
+All pins on F7 are underspecified (no pinAttributes set)
+Port HOST_STAT_CHG on J_CTRL is missing a trace
+Port HOST_STAT_DSG on J_CTRL is missing a trace
+No <schematicsheet> was found. Add a <schematicsheet> to define the schematic drawing area.
+chip "U1": 2.94 mm² of the jlcpcb:C544970 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+chip "D3": 0.02 mm² of the jlcpcb:C314265 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+chip "U_CHG": 10.69 mm² of the jlcpcb:C4078 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+chip "U_DSG": 10.69 mm² of the jlcpcb:C4078 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+chip "U1": 0.04 mm² of the jlcpcb:C2869947 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+chip "U1": 5.69 mm² of the jlcpcb:C3682338 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+chip "U3": 0.03 mm² of the jlcpcb:C179174 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+diode "D5": 0.02 mm² of the jlcpcb:C19077423 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+chip "L1": 0.05 mm² of the jlcpcb:C41408560 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+chip "LDO1": 2.30 mm² of the jlcpcb:C7543 reference courtyard lies outside this footprint's courtyard. Check the selected package and courtyard boundary.
+Could not fetch supplier footprint for resistor "R6" (jlcpcb:C2960681).
+Could not fetch supplier footprint for resistor "R5" (jlcpcb:C2960681).
+R3.pin2 to U3.pin3 has a 20.82 mm segment on bottom at 156.58°, 21.58° from the nearest allowed direction (135°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+R3.pin2 to U3.pin3 has a 21.84 mm segment on bottom at 304.27°, 10.73° from the nearest allowed direction (315°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+VIA_Q8_S1.bottom to R_SHUNT.pin1 has a 7.60 mm segment on bottom at 247.36°, 22.36° from the nearest allowed direction (225°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+R_SHUNT.pin1 to R_FILTER_SRP.pin1 has a 5.07 mm segment on bottom at 80.21°, 9.79° from the nearest allowed direction (90°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+R6.pin2 to U3.pin3 has a 6.87 mm segment on top at 238.47°, 13.47° from the nearest allowed direction (225°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+C11.pin1 to U3.pin5 has a 8.92 mm segment on top at 253.39°, 16.61° from the nearest allowed direction (270°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+R_CB16.pin2 to U1.pin2 has a 7.00 mm segment on top at 35.35°, 9.65° from the nearest allowed direction (45°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+R_VC12.pin2 to U1.pin11 has a 6.32 mm segment on top at 52.74°, 7.74° from the nearest allowed direction (45°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+R_CB11.pin2 to U1.pin12 has a 6.03 mm segment on top at 21.10°, 21.10° from the nearest allowed direction (0°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+R_CB10.pin2 to U1.pin14 has a 5.39 mm segment on top at 81.19°, 8.81° from the nearest allowed direction (90°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°).
+… 18 more source_refdes_convention_warning not shown
+… 82 more source_unnamed_trace_warning not shown
+… 29 more source_no_power_pin_defined_warning not shown
+… 29 more source_no_ground_pin_defined_warning not shown
+… 29 more source_component_pins_underspecified_warning not shown
+… 132 more supplier_footprint_mismatch_warning not shown
+… 23 more pcb_trace_style_warning not shown
+Could not resolve pcbPath selector ".R3.pin2" for [object <trace#1802(.CS>.R3_U3_IN_P) />]
+Could not resolve pcbPath selector ".U3.pin3" for [object <trace#1802(.CS>.R3_U3_IN_P) />]
+Port [U3.pin3] on top is not connected to trace [R3.pin2 to U3.pin3] on bottom: missing via connection.
+PCB trace R3.pin2 to U3.pin3 overlaps with pcb_smtpad "R_PU_GPIO1.pin1" (accidental contact)
+PCB trace R3.pin2 to U3.pin3 overlaps with U1.pin51 to R_PU_GPIO1.pin1 (accidental contact)
+PCB trace R3.pin2 to U3.pin3 overlaps with R_CB1.pin2 to U1.pin32 (accidental contact)
+PCB trace R3.pin2 to U3.pin3 overlaps with pcb_smtpad "C_BAT.pin1" (accidental contact)
+PCB trace R3.pin2 to U3.pin3 overlaps with R_VC11.pin2 to U1.pin13 (accidental contact)
+PCB trace R3.pin2 to U3.pin3 overlaps with R_VC5.pin2 to U1.pin25 (accidental contact)
+PCB trace R3.pin2 to U3.pin3 overlaps with R_VC8.pin2 to U1.pin19 (accidental contact)
+PCB trace R3.pin2 to U3.pin3 overlaps with R_CB6.pin2 to U1.pin22 (accidental contact)
+… 9 more pcb_trace_error not shown
+20 error(s), all written to dist/assemblies/power-circuit/power-circuit/errors.json:
+  19  pcb_trace_error
+   1  pcb_port_not_connected_error
+
+Build complete
+  Circuits  0 passed 1 failed
+  Output    dist
+
+⚠ Build completed with errors
+Build exiting with code 1: circuit build errors occurred
